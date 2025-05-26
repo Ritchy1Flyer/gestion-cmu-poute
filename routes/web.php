@@ -1,0 +1,23 @@
+<?php
+
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Dashboard\DashboardController;
+use Illuminate\Support\Facades\Route;
+
+//Authentification
+Route::get('/',[AuthController::class,'show'])->name('login.show');
+Route::post('/login',[AuthController::class,'login'])->name('login');
+Route::post('/logout',[AuthController::class,'logout'])->name('logout');
+
+// Routes CRUD Utilisateurs
+Route::resource('users', AdminController::class);
+Route::post('/admin/users/search', [AdminController::class, 'search'])->name('admin.users.search');
+
+Route::get('/dashboard',[DashboardController::class,'index'])->name('dashboard');
+
+
+
+
+
+

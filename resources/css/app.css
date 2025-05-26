@@ -1,0 +1,17 @@
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities; */
+
+/* tabler */
+@import '@tabler/core/dist/libs/jsvectormap/dist/jsvectormap.css';
+@import '@tabler/core/dist/css/tabler.css';
+@import '@tabler/core/dist/css/tabler-flags.css';
+@import '@tabler/core/dist/css/tabler-socials.css';
+@import '@tabler/core/dist/css/tabler-payments';
+@import '@tabler/core/dist/css/tabler-vendors';
+@import '@tabler/core/dist/css/tabler-marketing';
+@import '@tabler/core/dist/css/tabler-themes';
+
+
+
+
