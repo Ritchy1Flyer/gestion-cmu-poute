@@ -11,6 +11,7 @@
 @import '@tabler/core/dist/css/tabler-vendors';
 @import '@tabler/core/dist/css/tabler-marketing';
 @import '@tabler/core/dist/css/tabler-themes';
+@import './toast.css'
 
 
 

@@ -30,7 +30,7 @@
                     <div class="card-body">
                         <h2 class="h2 text-center mb-4">Connectez-vous à votre compte</h2>
 
-                        <form action="{{route('login')}}" method="POST" >
+                        <form action="{{route('login')}}" method="POST" id="loginForm">
                             @csrf
                             <div class="mb-3">
                                 <label class="form-label">Adresse Email</label>

@@ -17,6 +17,9 @@ import ApexCharts from 'apexcharts';
 import jsVectorMap from 'jsvectormap';
 import 'jsvectormap/dist/maps/world.js';
 import 'jsvectormap/dist/maps/world-merc.js';
+import './toast';
+import './deleteConfirmation'
+//import './pageLoader';
 
 // Alpine.js pour la réactivité
 import Alpine from 'alpinejs';

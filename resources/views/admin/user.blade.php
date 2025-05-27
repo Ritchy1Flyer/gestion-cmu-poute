@@ -3,6 +3,7 @@
 
 @section('contenu')
     <div class="page-wrapper">
+
         {{-- BEGIN PAGE HEADER --}}
         <div class="page-header d-print-none" aria-label="Page header">
             <div class="container-xl">
@@ -65,11 +66,13 @@
             </div>
         </div>
         {{-- END PAGE HEADER --}}
+
+
         {{-- BEGIN PAGE BODY --}}
         <div class="page-body">
             <div class="container-xl">
                 <div class="row row-deck row-cards">
-                    
+
                     <div class="col-sm-6 col-lg-3">
                         <div class="card">
                             <div class="card-body">
@@ -394,190 +397,33 @@
 
         @include('layouts.composants.footer')
 
-    </div>
 
-
-    {{-- < BEGIN PAGE MODALS formulaire d'enregistrement --}}
-     <div class="modal modal-blur fade" id="modal-users" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Nouvel(le) utilisateur(rice)</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <form action="{{ route('users.store') }}" method="POST">
-                        {{-- name username --}}
-                        @csrf
-                        <div class="row">
-                            <div class="col-lg-6">
-                                <div class="input-icon mb-3">
-                                    <span class="input-icon-addon">
-                                        <!-- Download SVG icon from http://tabler.io/icons/icon/user -->
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round" class="icon icon-1">
-                                            <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
-                                            <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
-                                        </svg>
-                                    </span>
-                                    <input type="text" name="nom" value="{{ old('nom') }}" class="form-control"
-                                        placeholder="Nom" />
-                                </div>
-                                @error('nom')
-                                    <div class="text-danger small mt-1">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="input-icon mb-3">
-                                    <span class="input-icon-addon">
-                                        <!-- Download SVG icon from http://tabler.io/icons/icon/user -->
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round" class="icon icon-1">
-                                            <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
-                                            <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
-                                        </svg>
-                                    </span>
-                                    <input type="text" name="prenom" value="{{ old('prenom') }}" class="form-control"
-                                        placeholder="Prénom" />
-                                </div>
-                                @error('prenom')
-                                    <div class="text-danger small mt-1">{{ $message }}</div>
-                                @enderror
-                            </div>
-                        </div>
-                        {{-- end name username --}}
-
-                        {{-- mail and profil --}}
-                        <div class="row">
-                            <div class="col-lg-8">
-                                <div class="input-icon mb-3">
-                                    <span class="input-icon-addon">
-                                        <!-- Download SVG icon from http://tabler.io/icons/icon/user -->
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            class="icon icon-tabler icons-tabler-outline icon-tabler-mail">
-                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                            <path
-                                                d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" />
-                                            <path d="M3 7l9 6l9 -6" />
-                                        </svg>
-                                    </span>
-                                    <input type="text" name="email" value="{{ old('email') }}" class="form-control"
-                                        placeholder="Email" />
-                                </div>
-                                @error('email')
-                                    <div class="text-danger small mt-1">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="col-lg-4">
-                                <div class="mb-3">
-                                    <select name="profil" class="form-select">
-                                        @foreach ($allowedProfils as $profil)
-                                            <option value="{{ $profil->value }}">{{ $profil->name }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                        {{-- end mail and profil --}}
-                        {{-- password --}}
-                        <div class="row">
-                            <div class="col-lg-6">
-                                <div class="input-icon mb-3">
-                                    <span class="input-icon-addon">
-                                        <!-- Download SVG icon from http://tabler.io/icons/icon/user -->
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            class="icon icon-tabler icons-tabler-outline icon-tabler-lock">
-                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                            <path
-                                                d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z" />
-                                            <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
-                                            <path d="M8 11v-4a4 4 0 1 1 8 0v4" />
-                                        </svg>
-                                    </span>
-
-                                    <input type="password" name="password" class="form-control"
-                                        placeholder="Mot de passe" />
-                                </div>
-                                @error('password')
-                                    <div class="text-danger small mt-1">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="input-icon mb-3">
-                                    <span class="input-icon-addon">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            class="icon icon-tabler icons-tabler-outline icon-tabler-lock">
-                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                            <path
-                                                d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z" />
-                                            <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
-                                            <path d="M8 11v-4a4 4 0 1 1 8 0v4" />
-                                        </svg>
-                                    </span>
-                                    <input type="password" name="password_confirmation" class="form-control"
-                                        placeholder="Mot de passe" />
-                                </div>
-                            </div>
-                        </div>
-                        {{-- end password --}}
-
-                </div>
-                <div class="modal-footer">
-                    <button type="submit" class="btn btn-primary btn-5 ms-auto">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                            class="icon icon-tabler icons-tabler-outline icon-tabler-users-plus">
-                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                            <path d="M5 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
-                            <path d="M3 21v-2a4 4 0 0 1 4 -4h4c.96 0 1.84 .338 2.53 .901" />
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                            <path d="M16 19h6" />
-                            <path d="M19 16v6" />
-                        </svg>
-                        Enregistrer
-                    </button>
-                </div>
-                </form>
-            </div>
-        </div>
-    </div>
-        {{-- <!-- END PAGE MODALS  formulaire d'enregistrement--> --}}
-
-        {{-- form updatte --}}
-        <div class="modal modal-blur fade" id="modal-edit-user" tabindex="-1" role="dialog" aria-hidden="true">
+        {{-- < BEGIN PAGE MODALS formulaire d'enregistrement --}} <div class="modal modal-blur fade" id="modal-users"
+            tabindex="-1" role="dialog" aria-hidden="true">
             <div class="modal-dialog modal-lg" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title">Modifier un(e) utilisateur(rice)</h5>
+                        <h5 class="modal-title">Nouvel(le) utilisateur(rice)</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <form id="edit-user-form" action="" method="POST">
+                        <form action="{{ route('users.store') }}" method="POST">
+                            {{-- name username --}}
                             @csrf
-                            @method('PUT') {{-- méthode HTTP PATCH ou PUT --}}
-                            <input type="hidden" name="id" id="edit-user-id">
-                            {{-- nom --}}
                             <div class="row">
                                 <div class="col-lg-6">
                                     <div class="input-icon mb-3">
                                         <span class="input-icon-addon">
+                                            <!-- Download SVG icon from http://tabler.io/icons/icon/user -->
                                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                                stroke-linecap="round" stroke-linejoin="round"
-                                                class="icon icon-tabler icons-tabler-outline icon-tabler-user">
-                                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                                stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
                                                 <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
                                                 <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
-                                            </svg> </span>
-                                        <input type="text" class="form-control" placeholder="Nom" name="nom" id="edit-nom" />
+                                            </svg>
+                                        </span>
+                                        <input type="text" name="nom" value="{{ old('nom') }}" class="form-control"
+                                            placeholder="Nom" />
                                     </div>
                                     @error('nom')
                                         <div class="text-danger small mt-1">{{ $message }}</div>
@@ -586,29 +432,30 @@
                                 <div class="col-lg-6">
                                     <div class="input-icon mb-3">
                                         <span class="input-icon-addon">
+                                            <!-- Download SVG icon from http://tabler.io/icons/icon/user -->
                                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                                stroke-linecap="round" stroke-linejoin="round"
-                                                class="icon icon-tabler icons-tabler-outline icon-tabler-user">
-                                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                                stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
                                                 <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
                                                 <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
                                             </svg>
                                         </span>
-                                        <input type="text" name="prenom" class="form-control" placeholder="Prénom"
-                                            id="edit-prenom" />
+                                        <input type="text" name="prenom" value="{{ old('prenom') }}" class="form-control"
+                                            placeholder="Prénom" />
                                     </div>
                                     @error('prenom')
                                         <div class="text-danger small mt-1">{{ $message }}</div>
                                     @enderror
                                 </div>
                             </div>
+                            {{-- end name username --}}
 
-                            {{-- email et profil --}}
+                            {{-- mail and profil --}}
                             <div class="row">
                                 <div class="col-lg-8">
                                     <div class="input-icon mb-3">
                                         <span class="input-icon-addon">
+                                            <!-- Download SVG icon from http://tabler.io/icons/icon/user -->
                                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                                 stroke-linecap="round" stroke-linejoin="round"
@@ -619,8 +466,8 @@
                                                 <path d="M3 7l9 6l9 -6" />
                                             </svg>
                                         </span>
-                                        <input type="text" name="email" class="form-control" placeholder="Email"
-                                            id="edit-email" />
+                                        <input type="text" name="email" value="{{ old('email') }}" class="form-control"
+                                            placeholder="Email" />
                                     </div>
                                     @error('email')
                                         <div class="text-danger small mt-1">{{ $message }}</div>
@@ -628,35 +475,35 @@
                                 </div>
                                 <div class="col-lg-4">
                                     <div class="mb-3">
-                                        <select name="profil" class="form-select" id="edit-profil">
+                                        <select name="profil" class="form-select">
                                             @foreach ($allowedProfils as $profil)
-                                                <option value="{{ $profil->value }}">{{ $profil->name }} </option>
+                                                <option value="{{ $profil->value }}">{{ $profil->name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                 </div>
                             </div>
-
-                            {{-- mot de passe (facultatif en mise à jour) --}}
+                            {{-- end mail and profil --}}
+                            {{-- password --}}
                             <div class="row">
                                 <div class="col-lg-6">
                                     <div class="input-icon mb-3">
                                         <span class="input-icon-addon">
+                                            <!-- Download SVG icon from http://tabler.io/icons/icon/user -->
                                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                                 stroke-linecap="round" stroke-linejoin="round"
-                                                class="icon icon-tabler icons-tabler-outline icon-tabler-lock-password">
+                                                class="icon icon-tabler icons-tabler-outline icon-tabler-lock">
                                                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                                                 <path
-                                                    d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+                                                    d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z" />
+                                                <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
                                                 <path d="M8 11v-4a4 4 0 1 1 8 0v4" />
-                                                <path d="M15 16h.01" />
-                                                <path d="M12.01 16h.01" />
-                                                <path d="M9.02 16h.01" />
                                             </svg>
                                         </span>
+
                                         <input type="password" name="password" class="form-control"
-                                            placeholder="Nouveau mot de passe (laisser vide si inchangé)" />
+                                            placeholder="Mot de passe" />
                                     </div>
                                     @error('password')
                                         <div class="text-danger small mt-1">{{ $message }}</div>
@@ -668,245 +515,416 @@
                                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                                 stroke-linecap="round" stroke-linejoin="round"
-                                                class="icon icon-tabler icons-tabler-outline icon-tabler-lock-password">
+                                                class="icon icon-tabler icons-tabler-outline icon-tabler-lock">
                                                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                                                 <path
-                                                    d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+                                                    d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z" />
+                                                <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
                                                 <path d="M8 11v-4a4 4 0 1 1 8 0v4" />
-                                                <path d="M15 16h.01" />
-                                                <path d="M12.01 16h.01" />
-                                                <path d="M9.02 16h.01" />
                                             </svg>
                                         </span>
                                         <input type="password" name="password_confirmation" class="form-control"
-                                            placeholder="Confirmer le mot de passe" />
+                                            placeholder="Mot de passe" />
                                     </div>
                                 </div>
                             </div>
+                            {{-- end password --}}
 
                     </div>
                     <div class="modal-footer">
                         <button type="submit" class="btn btn-primary btn-5 ms-auto">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                class="icon icon-tabler icons-tabler-outline icon-tabler-replace-user">
+                                class="icon icon-tabler icons-tabler-outline icon-tabler-users-plus">
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                <path
-                                    d="M21 11v-3c0 -.53 -.211 -1.039 -.586 -1.414c-.375 -.375 -.884 -.586 -1.414 -.586h-6m0 0l3 3m-3 -3l3 -3" />
-                                <path
-                                    d="M3 13.013v3c0 .53 .211 1.039 .586 1.414c.375 .375 .884 .586 1.414 .586h6m0 0l-3 -3m3 3l-3 3" />
-                                <path
-                                    d="M16 16.502c0 .53 .211 1.039 .586 1.414c.375 .375 .884 .586 1.414 .586c.53 0 1.039 -.211 1.414 -.586c.375 -.375 .586 -.884 .586 -1.414c0 -.53 -.211 -1.039 -.586 -1.414c-.375 -.375 -.884 -.586 -1.414 -.586c-.53 0 -1.039 .211 -1.414 .586c-.375 .375 -.586 .884 -.586 1.414z" />
-                                <path
-                                    d="M4 4.502c0 .53 .211 1.039 .586 1.414c.375 .375 .884 .586 1.414 .586c.53 0 1.039 -.211 1.414 -.586c.375 -.375 .586 -.884 .586 -1.414c0 -.53 -.211 -1.039 -.586 -1.414c-.375 -.375 -.884 -.586 -1.414 -.586c-.53 0 -1.039 .211 -1.414 .586c-.375 .375 -.586 .884 -.586 1.414z" />
-                                <path
-                                    d="M21 21.499c0 -.53 -.211 -1.039 -.586 -1.414c-.375 -.375 -.884 -.586 -1.414 -.586h-2c-.53 0 -1.039 .211 -1.414 .586c-.375 .375 -.586 .884 -.586 1.414" />
-                                <path
-                                    d="M9 9.499c0 -.53 -.211 -1.039 -.586 -1.414c-.375 -.375 -.884 -.586 -1.414 -.586h-2c-.53 0 -1.039 .211 -1.414 .586c-.375 .375 -.586 .884 -.586 1.414" />
+                                <path d="M5 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+                                <path d="M3 21v-2a4 4 0 0 1 4 -4h4c.96 0 1.84 .338 2.53 .901" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                <path d="M16 19h6" />
+                                <path d="M19 16v6" />
                             </svg>
-                            Mettre à jour
+                            Enregistrer
                         </button>
                     </div>
                     </form>
                 </div>
             </div>
+    </div>
+    {{-- <!-- END PAGE MODALS  formulaire d'enregistrement--> --}}
+
+    {{-- form updatte --}}
+    <div class="modal modal-blur fade" id="modal-edit-user" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Modifier un(e) utilisateur(rice)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="edit-user-form" action="" method="POST">
+                        @csrf
+                        @method('PUT') {{-- méthode HTTP PATCH ou PUT --}}
+                        <input type="hidden" name="id" id="edit-user-id">
+                        {{-- nom --}}
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="input-icon mb-3">
+                                    <span class="input-icon-addon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            class="icon icon-tabler icons-tabler-outline icon-tabler-user">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                            <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+                                            <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+                                        </svg> </span>
+                                    <input type="text" class="form-control" placeholder="Nom" name="nom" id="edit-nom" />
+                                </div>
+                                @error('nom')
+                                    <div class="text-danger small mt-1">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="input-icon mb-3">
+                                    <span class="input-icon-addon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            class="icon icon-tabler icons-tabler-outline icon-tabler-user">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                            <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+                                            <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+                                        </svg>
+                                    </span>
+                                    <input type="text" name="prenom" class="form-control" placeholder="Prénom"
+                                        id="edit-prenom" />
+                                </div>
+                                @error('prenom')
+                                    <div class="text-danger small mt-1">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
+
+                        {{-- email et profil --}}
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <div class="input-icon mb-3">
+                                    <span class="input-icon-addon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            class="icon icon-tabler icons-tabler-outline icon-tabler-mail">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                            <path
+                                                d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" />
+                                            <path d="M3 7l9 6l9 -6" />
+                                        </svg>
+                                    </span>
+                                    <input type="text" name="email" class="form-control" placeholder="Email"
+                                        id="edit-email" />
+                                </div>
+                                @error('email')
+                                    <div class="text-danger small mt-1">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="mb-3">
+                                    <select name="profil" class="form-select" id="edit-profil">
+                                        @foreach ($allowedProfils as $profil)
+                                            <option value="{{ $profil->value }}">{{ $profil->name }} </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- mot de passe (facultatif en mise à jour) --}}
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="input-icon mb-3">
+                                    <span class="input-icon-addon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            class="icon icon-tabler icons-tabler-outline icon-tabler-lock-password">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                            <path
+                                                d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+                                            <path d="M8 11v-4a4 4 0 1 1 8 0v4" />
+                                            <path d="M15 16h.01" />
+                                            <path d="M12.01 16h.01" />
+                                            <path d="M9.02 16h.01" />
+                                        </svg>
+                                    </span>
+                                    <input type="password" name="password" class="form-control"
+                                        placeholder="Nouveau mot de passe (laisser vide si inchangé)" />
+                                </div>
+                                @error('password')
+                                    <div class="text-danger small mt-1">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="input-icon mb-3">
+                                    <span class="input-icon-addon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            class="icon icon-tabler icons-tabler-outline icon-tabler-lock-password">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                            <path
+                                                d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+                                            <path d="M8 11v-4a4 4 0 1 1 8 0v4" />
+                                            <path d="M15 16h.01" />
+                                            <path d="M12.01 16h.01" />
+                                            <path d="M9.02 16h.01" />
+                                        </svg>
+                                    </span>
+                                    <input type="password" name="password_confirmation" class="form-control"
+                                        placeholder="Confirmer le mot de passe" />
+                                </div>
+                            </div>
+                        </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary btn-5 ms-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="icon icon-tabler icons-tabler-outline icon-tabler-replace-user">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path
+                                d="M21 11v-3c0 -.53 -.211 -1.039 -.586 -1.414c-.375 -.375 -.884 -.586 -1.414 -.586h-6m0 0l3 3m-3 -3l3 -3" />
+                            <path
+                                d="M3 13.013v3c0 .53 .211 1.039 .586 1.414c.375 .375 .884 .586 1.414 .586h6m0 0l-3 -3m3 3l-3 3" />
+                            <path
+                                d="M16 16.502c0 .53 .211 1.039 .586 1.414c.375 .375 .884 .586 1.414 .586c.53 0 1.039 -.211 1.414 -.586c.375 -.375 .586 -.884 .586 -1.414c0 -.53 -.211 -1.039 -.586 -1.414c-.375 -.375 -.884 -.586 -1.414 -.586c-.53 0 -1.039 .211 -1.414 .586c-.375 .375 -.586 .884 -.586 1.414z" />
+                            <path
+                                d="M4 4.502c0 .53 .211 1.039 .586 1.414c.375 .375 .884 .586 1.414 .586c.53 0 1.039 -.211 1.414 -.586c.375 -.375 .586 -.884 .586 -1.414c0 -.53 -.211 -1.039 -.586 -1.414c-.375 -.375 -.884 -.586 -1.414 -.586c-.53 0 -1.039 .211 -1.414 .586c-.375 .375 -.586 .884 -.586 1.414z" />
+                            <path
+                                d="M21 21.499c0 -.53 -.211 -1.039 -.586 -1.414c-.375 -.375 -.884 -.586 -1.414 -.586h-2c-.53 0 -1.039 .211 -1.414 .586c-.375 .375 -.586 .884 -.586 1.414" />
+                            <path
+                                d="M9 9.499c0 -.53 -.211 -1.039 -.586 -1.414c-.375 -.375 -.884 -.586 -1.414 -.586h-2c-.53 0 -1.039 .211 -1.414 .586c-.375 .375 -.586 .884 -.586 1.414" />
+                        </svg>
+                        Mettre à jour
+                    </button>
+                </div>
+                </form>
+            </div>
         </div>
-        {{-- end form updatte --}}
-
-
-
+    </div>
+    {{-- end form updatte --}}
 
 @endsection
 
-    @section('scripts')
+@section('scripts')
 
-        {{-- Scripte pour afficher le formulaire d'ajout utilisateur apres une erreur de validation --}}
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                @if ($errors->any())
-                    var modal = new bootstrap.Modal(document.getElementById('modal-users'));
-                    modal.show();
-                @endif
-                            });
-        </script>
-        {{-- Scripte pour afficher le formulaire d'ajout utilisateur apres une erreur de validation --}}
-        
-        {{-- Scripte pour le formulaire de mis a jour --}}
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                // Quand on clique sur "Modifier"
-                document.querySelectorAll(".edit-user-btn").forEach(button => {
-                    button.addEventListener("click", function (e) {
-                        e.preventDefault();
-                        const userId = this.dataset.id;
+    {{-- Scripte pour afficher le formulaire d'ajout utilisateur apres une erreur de validation --}}
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            @if ($errors->any())
+                var modal = new bootstrap.Modal(document.getElementById('modal-users'));
+                modal.show();
+            @endif
+                                        });
+    </script>
+    {{-- Scripte pour afficher le formulaire d'ajout utilisateur apres une erreur de validation --}}
 
-                        // Requête AJAX pour obtenir les infos
-                        fetch(`/users/${userId}/edit`)
-                            .then(response => response.json())
-                            .then(data => {
-                                // Remplir les champs du formulaire
-                                document.getElementById("edit-user-id").value = data.id;
-                                document.getElementById("edit-nom").value = data.nom;
-                                document.getElementById("edit-prenom").value = data.prenom;
-                                document.getElementById("edit-email").value = data.email;
-                                document.getElementById("edit-profil").value = data.profil;
+    {{-- Scripte pour le formulaire de mis a jour --}}
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Quand on clique sur "Modifier"
+            document.querySelectorAll(".edit-user-btn").forEach(button => {
+                button.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    const userId = this.dataset.id;
 
-                                // IMPORTANT : Définir l'action du formulaire
-                                const form = document.getElementById("edit-user-form");
-                                form.action = "{{ route('users.update', ['user' => ':userId']) }}".replace(':userId', userId);
+                    // Requête AJAX pour obtenir les infos
+                    fetch(`/users/${userId}/edit`)
+                        .then(response => response.json())
+                        .then(data => {
+                            // Remplir les champs du formulaire
+                            document.getElementById("edit-user-id").value = data.id;
+                            document.getElementById("edit-nom").value = data.nom;
+                            document.getElementById("edit-prenom").value = data.prenom;
+                            document.getElementById("edit-email").value = data.email;
+                            document.getElementById("edit-profil").value = data.profil;
 
-                                // Optionnel : Ouvrir le modal automatiquement
-                                const modal = new bootstrap.Modal(document.getElementById('modal-edit-user'));
-                                modal.show();
+                            // IMPORTANT : Définir l'action du formulaire
+                            const form = document.getElementById("edit-user-form");
+                            form.action = "{{ route('users.update', ['user' => ':userId']) }}".replace(':userId', userId);
 
-                                // Tu peux ajouter d'autres champs ici
-                            })
-                            .catch(error => console.error("Erreur:", error));
-                    });
+                            // Tu peux ajouter d'autres champs ici
+                        })
+                        .catch(error => console.error("Erreur:", error));
                 });
             });
-        </script>
-        {{--Fin  Scripte pour le formulaire de mis a jour --}}
+        });
+    </script>
+    {{--Fin Scripte pour le formulaire de mis a jour --}}
 
-        {{-- Script pour la recherche a temps reeel --}}
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                const searchInput = document.getElementById('searchInput');
-                const usersTableBody = document.getElementById('usersTableBody');
-                const loadingSpinner = document.getElementById('loadingSpinner');
-                const userCount = document.getElementById('userCount');
-                const totalCount = document.getElementById('totalCount');
-                const displayCount = document.getElementById('displayCount');
-                let searchTimeout;
+    {{-- Script pour la recherche a temps reeel --}}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.getElementById('searchInput');
+            const usersTableBody = document.getElementById('usersTableBody');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const userCount = document.getElementById('userCount');
+            const totalCount = document.getElementById('totalCount');
+            const displayCount = document.getElementById('displayCount');
+            let searchTimeout;
 
-                // Vérifier que le token CSRF existe
-                const csrfToken = document.querySelector('meta[name="csrf-token"]');
-                if (!csrfToken) {
-                    console.error('Token CSRF manquant. Ajoutez <meta name="csrf-token" content="{{ csrf_token() }}"> dans votre <head>');
-                    return;
+            // Vérifier que le token CSRF existe
+            const csrfToken = document.querySelector('meta[name="csrf-token"]');
+            if (!csrfToken) {
+                console.error('Token CSRF manquant. Ajoutez <meta name="csrf-token" content="{{ csrf_token() }}"> dans votre <head>');
+                return;
+            }
+
+            // Debug: afficher le token récupéré
+            const tokenValue = csrfToken.getAttribute('content');
+            console.log('Token CSRF récupéré:', tokenValue);
+
+            if (!tokenValue || tokenValue === 'ie=edge') {
+                console.error('Token CSRF invalide récupéré:', tokenValue);
+                alert('Erreur de configuration du token CSRF. Vérifiez votre balise meta.');
+                return;
+            }
+
+            function performSearch() {
+                const query = searchInput.value.trim();
+
+                // Afficher le loading
+                if (loadingSpinner) {
+                    loadingSpinner.style.display = 'block';
                 }
 
-                // Debug: afficher le token récupéré
-                const tokenValue = csrfToken.getAttribute('content');
-                console.log('Token CSRF récupéré:', tokenValue);
+                // Préparer les données avec debugging
+                const formData = new FormData();
+                formData.append('query', query);
+                formData.append('_token', tokenValue);
 
-                if (!tokenValue || tokenValue === 'ie=edge') {
-                    console.error('Token CSRF invalide récupéré:', tokenValue);
-                    alert('Erreur de configuration du token CSRF. Vérifiez votre balise meta.');
-                    return;
-                }
+                console.log('Envoi de la requête de recherche:', {
+                    query: query,
+                    token: tokenValue.substring(0, 10) + '...'
+                });
 
-                function performSearch() {
-                    const query = searchInput.value.trim();
-
-                    // Afficher le loading
-                    if (loadingSpinner) {
-                        loadingSpinner.style.display = 'block';
+                // Faire la requête AJAX
+                fetch('/admin/users/search', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'application/json'
                     }
+                })
+                    .then(response => {
+                        console.log('Statut de la réponse:', response.status);
 
-                    // Préparer les données avec debugging
-                    const formData = new FormData();
-                    formData.append('query', query);
-                    formData.append('_token', tokenValue);
+                        if (response.status === 419) {
+                            throw new Error('Token CSRF invalide ou expiré. Rechargez la page.');
+                        }
 
-                    console.log('Envoi de la requête de recherche:', {
-                        query: query,
-                        token: tokenValue.substring(0, 10) + '...'
-                    });
+                        if (response.status === 500) {
+                            throw new Error('Erreur serveur interne. Vérifiez les logs Laravel.');
+                        }
 
-                    // Faire la requête AJAX
-                    fetch('/admin/users/search', {
-                        method: 'POST',
-                        body: formData,
-                        headers: {
-                            'X-Requested-With': 'XMLHttpRequest',
-                            'Accept': 'application/json'
+                        if (!response.ok) {
+                            throw new Error(`Erreur HTTP: ${response.status} ${response.statusText}`);
+                        }
+
+                        // Vérifier le type de contenu
+                        const contentType = response.headers.get('content-type');
+                        if (!contentType || !contentType.includes('application/json')) {
+                            throw new Error('Réponse non-JSON reçue du serveur');
+                        }
+
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log('Données reçues:', data);
+
+                        if (data.success) {
+                            // Mettre à jour le contenu du tableau
+                            usersTableBody.innerHTML = data.html;
+
+                            // Mettre à jour les compteurs
+                            if (userCount) userCount.textContent = data.count;
+                            if (totalCount) totalCount.textContent = data.count;
+                            if (displayCount) displayCount.textContent = data.count;
+
+                            console.log('Recherche réussie:', data.count, 'résultats');
+                        } else {
+                            console.error('Erreur dans la réponse du serveur:', data.message || 'Erreur inconnue');
+                            usersTableBody.innerHTML = `<tr><td colspan="7" class="text-center text-danger">Erreur: ${data.message || 'Erreur lors de la recherche'}</td></tr>`;
                         }
                     })
-                        .then(response => {
-                            console.log('Statut de la réponse:', response.status);
+                    .catch(error => {
+                        console.error('Erreur complète:', error);
 
-                            if (response.status === 419) {
-                                throw new Error('Token CSRF invalide ou expiré. Rechargez la page.');
-                            }
-
-                            if (response.status === 500) {
-                                throw new Error('Erreur serveur interne. Vérifiez les logs Laravel.');
-                            }
-
-                            if (!response.ok) {
-                                throw new Error(`Erreur HTTP: ${response.status} ${response.statusText}`);
-                            }
-
-                            // Vérifier le type de contenu
-                            const contentType = response.headers.get('content-type');
-                            if (!contentType || !contentType.includes('application/json')) {
-                                throw new Error('Réponse non-JSON reçue du serveur');
-                            }
-
-                            return response.json();
-                        })
-                        .then(data => {
-                            console.log('Données reçues:', data);
-
-                            if (data.success) {
-                                // Mettre à jour le contenu du tableau
-                                usersTableBody.innerHTML = data.html;
-
-                                // Mettre à jour les compteurs
-                                if (userCount) userCount.textContent = data.count;
-                                if (totalCount) totalCount.textContent = data.count;
-                                if (displayCount) displayCount.textContent = data.count;
-
-                                console.log('Recherche réussie:', data.count, 'résultats');
-                            } else {
-                                console.error('Erreur dans la réponse du serveur:', data.message || 'Erreur inconnue');
-                                usersTableBody.innerHTML = `<tr><td colspan="7" class="text-center text-danger">Erreur: ${data.message || 'Erreur lors de la recherche'}</td></tr>`;
-                            }
-                        })
-                        .catch(error => {
-                            console.error('Erreur complète:', error);
-
-                            let errorMessage = 'Erreur de connexion';
-                            if (error.message.includes('CSRF')) {
-                                errorMessage = 'Session expirée. Rechargez la page.';
-                            } else if (error.message.includes('500')) {
-                                errorMessage = 'Erreur serveur. Contactez l\'administrateur.';
-                            }
-
-                            usersTableBody.innerHTML = `<tr><td colspan="7" class="text-center text-danger">${errorMessage}</td></tr>`;
-                        })
-                        .finally(() => {
-                            // Cacher le loading
-                            if (loadingSpinner) {
-                                loadingSpinner.style.display = 'none';
-                            }
-                        });
-                }
-
-                // Événement de saisie avec debounce (attendre 500ms après la dernière frappe)
-                if (searchInput) {
-                    searchInput.addEventListener('input', function () {
-                        clearTimeout(searchTimeout);
-                        searchTimeout = setTimeout(performSearch, 500);
-                    });
-                } else {
-                    console.error('Élément searchInput non trouvé');
-                }
-
-                // Raccourci clavier Ctrl+K pour focus sur la recherche
-                document.addEventListener('keydown', function (e) {
-                    if (e.ctrlKey && e.key === 'k') {
-                        e.preventDefault();
-                        if (searchInput) {
-                            searchInput.focus();
+                        let errorMessage = 'Erreur de connexion';
+                        if (error.message.includes('CSRF')) {
+                            errorMessage = 'Session expirée. Rechargez la page.';
+                        } else if (error.message.includes('500')) {
+                            errorMessage = 'Erreur serveur. Contactez l\'administrateur.';
                         }
-                    }
+
+                        usersTableBody.innerHTML = `<tr><td colspan="7" class="text-center text-danger">${errorMessage}</td></tr>`;
+                    })
+                    .finally(() => {
+                        // Cacher le loading
+                        if (loadingSpinner) {
+                            loadingSpinner.style.display = 'none';
+                        }
+                    });
+            }
+
+            // Événement de saisie avec debounce (attendre 500ms après la dernière frappe)
+            if (searchInput) {
+                searchInput.addEventListener('input', function () {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = setTimeout(performSearch, 500);
                 });
+            } else {
+                console.error('Élément searchInput non trouvé');
+            }
 
-                console.log('Script de recherche initialisé avec debugging amélioré');
+            // Raccourci clavier Ctrl+K pour focus sur la recherche
+            document.addEventListener('keydown', function (e) {
+                if (e.ctrlKey && e.key === 'k') {
+                    e.preventDefault();
+                    if (searchInput) {
+                        searchInput.focus();
+                    }
+                }
             });
-        </script>
-        {{-- fin Script pour la recherche a temps reeel --}}
 
-    @endsection
+            console.log('Script de recherche initialisé avec debugging amélioré');
+        });
+    </script>
+    {{-- fin Script pour la recherche a temps reeel --}}
+
+    {{-- <script>
+        function confirmDelete() {
+            Swal.fire({
+                title: 'Êtes-vous sûr?',
+                text: "Vous ne pourrez pas revenir en arrière!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Oui, supprimez-le!',
+                cancelButtonText: 'Annuler'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById('deleteForm').submit();
+                    Swal.fire(
+                        'Supprimé!',
+                        'L\'utilisateur a été supprimé.',
+                        'success'
+                    );
+                }
+            });
+        }
+     </script> --}}
+
+@endsection

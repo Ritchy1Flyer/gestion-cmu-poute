@@ -69,7 +69,7 @@ class AdminController extends Controller
             'password' => bcrypt($validated['password']),
         ]);
 
-        return redirect()->back()->with('success', 'Utilisateur créé avec succès');
+        return redirect()->back()->with('success', 'Compte créé avec succès!');
 
     }
 
