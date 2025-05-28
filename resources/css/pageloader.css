@@ -54,7 +54,7 @@
 }
 
 .spinner-ring:nth-child(2) {
-    border-right-color: #FF6B6B;
+    border-right-color: #0ca678;
     animation-delay: -0.4s;
     width: 85%;
     height: 85%;
@@ -63,7 +63,7 @@
 }
 
 .spinner-ring:nth-child(3) {
-    border-bottom-color: #4ECDC4;
+    border-bottom-color: #FF6B6B;
     animation-delay: -0.8s;
     width: 70%;
     height: 70%;

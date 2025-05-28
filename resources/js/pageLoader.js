@@ -14,13 +14,11 @@ console.log('🔄 Loader script chargé');
 
 // Fonction pour afficher le loader
 function showLoader() {
-    console.log('🟢 showLoader() appelée');
     
     const loaderOverlay = document.getElementById('loader-overlay');
     //const percentageElement = document.getElementById('loading-percentage');
     
     if (!loaderOverlay) {
-        console.error('❌ Element loader-overlay non trouvé');
         return;
     }
     
@@ -32,7 +30,6 @@ function showLoader() {
     
     // Afficher le loader
     loaderOverlay.classList.add('active');
-    console.log('✅ Loader affiché');
     
     // Animation du pourcentage
     // if (percentageElement) {
@@ -49,7 +46,7 @@ function showLoader() {
 
 // Fonction pour masquer le loader
 function hideLoader() {
-    console.log('🔴 hideLoader() appelée');
+    console.log(' hideLoader() appelée');
     
     const loaderOverlay = document.getElementById('loader-overlay');
     const percentageElement = document.getElementById('loading-percentage');
@@ -70,13 +67,11 @@ function hideLoader() {
     loaderTimeout = setTimeout(() => {
         loaderOverlay.classList.remove('active');
         isLoaderActive = false;
-        console.log('✅ Loader masqué');
     }, delay);
 }
 
 // Fonction pour masquer immédiatement
 function hideLoaderImmediately() {
-    console.log('⚡ hideLoaderImmediately() appelée');
     
     const loaderOverlay = document.getElementById('loader-overlay');
     
@@ -88,12 +83,11 @@ function hideLoaderImmediately() {
     }
     
     isLoaderActive = false;
-    console.log('✅ Loader masqué immédiatement');
+    console.log(' Loader masqué immédiatement');
 }
 
 // Fonction de test (pour debug)
 function testLoader() {
-    console.log('🧪 Test du loader');
     showLoader();
     setTimeout(hideLoaderImmediately, 3000);
 }
@@ -106,16 +100,14 @@ if (document.readyState === 'loading') {
 }
 
 function initLoader() {
-    console.log('🚀 Initialisation du loader');
     
     // Vérifier que l'élément existe
     const loaderOverlay = document.getElementById('loader-overlay');
     if (!loaderOverlay) {
-        console.error('❌ Element #loader-overlay non trouvé dans le DOM');
+        console.error('Element #loader-overlay non trouvé dans le DOM');
         return;
     }
     
-    console.log('✅ Element loader trouvé');
     
     // Afficher le loader au chargement initial si configuré
     if (LOADER_CONFIG.showOnPageLoad && document.readyState !== 'complete') {
@@ -127,7 +119,7 @@ function initLoader() {
         const link = e.target.closest('a');
         if (link) {
             const href = link.getAttribute('href');
-            console.log('🔗 Clic sur lien:', href);
+            //console.log(' Clic sur lien:', href);
             
             if (href && 
                 !href.startsWith('#') && 
@@ -158,7 +150,6 @@ function initLoader() {
         setTimeout(hideLoaderImmediately, 100);
     } else {
         window.addEventListener('load', function() {
-            console.log('📄 Page complètement chargée');
             setTimeout(hideLoaderImmediately, 200);
         });
     }
@@ -166,7 +157,6 @@ function initLoader() {
     // Navigation avec le bouton précédent
     window.addEventListener('pageshow', function(e) {
         if (e.persisted) {
-            console.log('🔙 Page restaurée depuis le cache');
             hideLoaderImmediately();
         }
     });
@@ -174,7 +164,6 @@ function initLoader() {
     // Sécurité: masquer le loader après 10 secondes max
     setTimeout(() => {
         if (isLoaderActive) {
-           // console.log('⏰ Timeout sécurité - masquage forcé du loader');
             hideLoaderImmediately();
         }
     }, 10000);
