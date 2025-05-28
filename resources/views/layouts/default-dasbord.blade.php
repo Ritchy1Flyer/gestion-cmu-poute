@@ -18,7 +18,6 @@
 
     <div class="page">
 
-
         @if(auth()->user()->hasProfil(Profil::Admin))
             @include('layouts.composants.sidebar-admin')
             @include('layouts.composants.navbar-admin')
@@ -71,11 +70,13 @@
             </div>
         @endif
 
+    {{-- animation de chargment de la page --}}
+    @include('layouts.composants.page.pageloader')
+
         @yield('contenu')
 
-        
     </div>
-   
+
     <!-- END PAGE MODALS -->
     <div class="settings">
         <a href="#" class="btn btn-floating btn-icon btn-primary" data-bs-toggle="offcanvas"
@@ -382,6 +383,9 @@
     </div>
     @yield('scripts')
     <!-- BEGIN PAGE SCRIPTS -->
+
+
+   
 
     <script>
         document.addEventListener("DOMContentLoaded", function () {

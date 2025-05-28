@@ -395,6 +395,7 @@
         </div>
         {{-- END PAGE BODY --}}
 
+       
         @include('layouts.composants.footer')
 
 
@@ -903,28 +904,6 @@
     </script>
     {{-- fin Script pour la recherche a temps reeel --}}
 
-    {{-- <script>
-        function confirmDelete() {
-            Swal.fire({
-                title: 'Êtes-vous sûr?',
-                text: "Vous ne pourrez pas revenir en arrière!",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Oui, supprimez-le!',
-                cancelButtonText: 'Annuler'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    document.getElementById('deleteForm').submit();
-                    Swal.fire(
-                        'Supprimé!',
-                        'L\'utilisateur a été supprimé.',
-                        'success'
-                    );
-                }
-            });
-        }
-     </script> --}}
+   
 
 @endsection

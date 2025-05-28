@@ -1,0 +1,168 @@
+/* Loader Overlay - TOUJOURS visible par défaut pour le debug */
+.loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(12, 166, 120, 0.9) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease-in-out;
+}
+
+.loader-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Loader Container */
+.loader-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    text-align: center;
+}
+
+/* Modern Spinner */
+.modern-spinner {
+    position: relative;
+    width: 70px;
+    height: 70px;
+}
+
+.spinner-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    animation: spin 1.5s linear infinite;
+}
+
+.spinner-ring:nth-child(1) {
+    border-top-color: #0ca678;
+    animation-delay: 0s;
+}
+
+.spinner-ring:nth-child(2) {
+    border-right-color: #FF6B6B;
+    animation-delay: -0.4s;
+    width: 85%;
+    height: 85%;
+    top: 7.5%;
+    left: 7.5%;
+}
+
+.spinner-ring:nth-child(3) {
+    border-bottom-color: #4ECDC4;
+    animation-delay: -0.8s;
+    width: 70%;
+    height: 70%;
+    top: 15%;
+    left: 15%;
+}
+
+.spinner-ring:nth-child(4) {
+    border-left-color: #FFE66D;
+    animation-delay: -1.2s;
+    width: 55%;
+    height: 55%;
+    top: 22.5%;
+    left: 22.5%;
+}
+
+/* Central Pulse */
+.spinner-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    background: #0ca678;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 1s linear infinite;
+}
+
+/* Loading Text */
+.loading-text {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* Progress Bar */
+/* .progress-container {
+    width: 250px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+} */
+
+/* .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #00D4FF 0%, #FF6B6B 50%, #4ECDC4 100%);
+    border-radius: 2px;
+    width: 0%;
+    animation: progressFill 2.5s ease-out forwards;
+} */
+
+/* Percentage Counter */
+/* .loading-percentage {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    font-weight: 400;
+    margin: 0;
+} */
+
+/* Animations */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        transform: translate(-50%, -50%) scale(1); 
+        opacity: 1; 
+    }
+    50% { 
+        transform: translate(-50%, -50%) scale(1.3); 
+        opacity: 0.7; 
+    }
+}
+
+/* @keyframes progressFill {
+    0% { width: 0%; }
+    100% { width: 100%; }
+} */
+
+/* Responsive */
+@media (max-width: 768px) {
+    .modern-spinner {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .loading-text {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+    
+    .progress-container {
+        width: 200px;
+    }
+}

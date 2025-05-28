@@ -1,267 +1,189 @@
-// resources/js/pageLoader.js
+// Variables globales
+let loaderTimeout;
+let percentageInterval;
+let isLoaderActive = false;
 
-class PageLoader {
-    constructor() {
-        this.loaderHtml = `
-            <div id="page-loader" class="page-loader">
-                <div class="page page-center">
-                    <div class="container container-slim py-4">
-                        <div class="text-center">
-                            <div class="mb-3">
-                                <a href="." class="navbar-brand navbar-brand-autodark">
-                                    <img src="/images/logo-small.svg" height="36" alt="" />
-                                </a>
-                            </div>
-                            <div class="text-secondary mb-3" id="loader-message">Chargement en cours...</div>
-                            <div class="progress progress-sm">
-                                <div class="progress-bar progress-bar-indeterminate"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        `;
+// Configuration
+const LOADER_CONFIG = {
+    minDuration: 1500,
+    maxDuration: 3500,
+    showOnPageLoad: true
+};
 
-        this.messages = {
-            loading: 'Chargement en cours...',
-            login: 'Connexion en cours...',
-            logout: 'Déconnexion en cours...',
-            register: 'Création du compte...',
-            update: 'Mise à jour en cours...',
-            delete: 'Suppression en cours...',
-            save: 'Enregistrement en cours...',
-            upload: 'Téléchargement en cours...',
-            processing: 'Traitement en cours...',
-            redirect: 'Redirection...'
-        };
+console.log('🔄 Loader script chargé');
 
-        this.init();
+// Fonction pour afficher le loader
+function showLoader() {
+    console.log('🟢 showLoader() appelée');
+    
+    const loaderOverlay = document.getElementById('loader-overlay');
+    //const percentageElement = document.getElementById('loading-percentage');
+    
+    if (!loaderOverlay) {
+        console.error('❌ Element loader-overlay non trouvé');
+        return;
     }
-
-    init() {
-        // Créer le loader au chargement initial
-        this.createLoader();
-
-        // Intercepter les requêtes Axios
-        this.setupAxiosInterceptors();
-
-        // Intercepter les soumissions de formulaires
-        this.setupFormInterceptors();
-
-        // Intercepter la navigation
-        this.setupNavigationInterceptors();
-
-        // Cacher le loader quand la page est entièrement chargée
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', () => {
-                setTimeout(() => this.hide(), 500);
-            });
-        } else {
-            this.hide();
-        }
-    }
-
-    createLoader() {
-        // Supprimer l'ancien loader s'il existe
-        const existingLoader = document.getElementById('page-loader');
-        if (existingLoader) {
-            existingLoader.remove();
-        }
-
-        // Créer le nouveau loader
-        const loaderElement = document.createElement('div');
-        loaderElement.innerHTML = this.loaderHtml;
-        document.body.appendChild(loaderElement.firstElementChild);
-
-        // Ajouter les styles CSS
-        this.addStyles();
-    }
-
-    addStyles() {
-        if (!document.getElementById('page-loader-styles')) {
-            const styles = `
-                <style id="page-loader-styles">
-                    .page-loader {
-                        position: fixed;
-                        top: 0;
-                        left: 0;
-                        width: 100%;
-                        height: 100%;
-                        background: rgba(255, 255, 255, 0.95);
-                        backdrop-filter: blur(5px);
-                        z-index: 9999;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        opacity: 1;
-                        visibility: visible;
-                        transition: opacity 0.3s ease, visibility 0.3s ease;
-                    }
-
-                    .page-loader.hidden {
-                        opacity: 0;
-                        visibility: hidden;
-                    }
-
-                    .page-loader .page {
-                        background: transparent;
-                    }
-
-                    body.dark .page-loader {
-                        background: rgba(26, 32, 44, 0.95);
-                    }
-
-                    .progress-bar-indeterminate {
-                        animation: indeterminate 2s infinite linear;
-                        background: linear-gradient(90deg, transparent, #0969da, transparent);
-                        background-size: 50% 100%;
-                    }
-
-                    @keyframes indeterminate {
-                        0% { transform: translateX(-100%); }
-                        100% { transform: translateX(200%); }
-                    }
-                </style>
-            `;
-            document.head.insertAdjacentHTML('beforeend', styles);
-        }
-    }
-
-    show(message = 'loading') {
-        const loader = document.getElementById('page-loader');
-        const messageElement = document.getElementById('loader-message');
-
-        if (loader) {
-            messageElement.textContent = this.messages[message] || message;
-            loader.classList.remove('hidden');
-        } else {
-            this.createLoader();
-            this.show(message);
-        }
-    }
-
-    hide() {
-        const loader = document.getElementById('page-loader');
-        if (loader) {
-            loader.classList.add('hidden');
-            setTimeout(() => {
-                if (loader.classList.contains('hidden')) {
-                    loader.style.display = 'none';
-                }
-            }, 300);
-        }
-    }
-
-    setupAxiosInterceptors() {
-        if (typeof axios !== 'undefined') {
-            // Intercepteur de requête
-            axios.interceptors.request.use(
-                (config) => {
-                    // Déterminer le type de requête pour afficher le bon message
-                    let message = 'processing';
-
-                    if (config.url?.includes('/login')) message = 'login';
-                    else if (config.url?.includes('/logout')) message = 'logout';
-                    else if (config.url?.includes('/register')) message = 'register';
-                    else if (config.method === 'post') message = 'save';
-                    else if (config.method === 'put' || config.method === 'patch') message = 'update';
-                    else if (config.method === 'delete') message = 'delete';
-
-                    this.show(message);
-                    return config;
-                },
-                (error) => {
-                    this.hide();
-                    return Promise.reject(error);
-                }
-            );
-
-            // Intercepteur de réponse
-            axios.interceptors.response.use(
-                (response) => {
-                    this.hide();
-                    return response;
-                },
-                (error) => {
-                    this.hide();
-                    return Promise.reject(error);
-                }
-            );
-        }
-    }
-
-    setupFormInterceptors() {
-        // Intercepter toutes les soumissions de formulaires
-        document.addEventListener('submit', (e) => {
-            const form = e.target;
-            if (form.tagName === 'FORM') {
-                let message = 'processing';
-
-                // Déterminer le type d'action basé sur les classes ou attributs du formulaire
-                if (form.classList.contains('login-form') || form.action.includes('/login')) {
-                    message = 'login';
-                } else if (form.classList.contains('register-form') || form.action.includes('/register')) {
-                    message = 'register';
-                } else if (form.classList.contains('delete-form') || form.querySelector('input[name="_method"][value="DELETE"]')) {
-                    message = 'delete';
-                } else if (form.querySelector('input[name="_method"][value="PUT"], input[name="_method"][value="PATCH"]')) {
-                    message = 'update';
-                } else {
-                    message = 'save';
-                }
-
-                this.show(message);
-            }
-        });
-    }
-
-    setupNavigationInterceptors() {
-        // Intercepter les clics sur les liens
-        document.addEventListener('click', (e) => {
-            const link = e.target.closest('a');
-            if (link && link.href && !link.href.startsWith('#') && !link.hasAttribute('download')) {
-                // Vérifier si c'est un lien externe
-                if (link.hostname !== window.location.hostname) return;
-
-                // Vérifier si c'est un lien de déconnexion
-                if (link.href.includes('/logout') || link.classList.contains('logout-link')) {
-                    this.show('logout');
-                } else if (!link.classList.contains('no-loader')) {
-                    this.show('loading');
-                }
-            }
-        });
-
-        // Intercepter le bouton retour du navigateur
-        window.addEventListener('popstate', () => {
-            this.show('loading');
-        });
-    }
-
-    // Méthodes publiques pour un contrôle manuel
-    showLogin() { this.show('login'); }
-    showLogout() { this.show('logout'); }
-    showRegister() { this.show('register'); }
-    showUpdate() { this.show('update'); }
-    showDelete() { this.show('delete'); }
-    showSave() { this.show('save'); }
-    showUpload() { this.show('upload'); }
-    showProcessing() { this.show('processing'); }
-    showRedirect() { this.show('redirect'); }
-
-    // Méthode pour personnaliser les messages
-    setMessage(key, message) {
-        this.messages[key] = message;
-    }
-
-    // Méthode pour ajouter de nouveaux types de messages
-    addMessage(key, message) {
-        this.messages[key] = message;
-    }
+    
+    // Nettoyer les anciens timeouts
+    if (loaderTimeout) clearTimeout(loaderTimeout);
+    if (percentageInterval) clearInterval(percentageInterval);
+    
+    isLoaderActive = true;
+    
+    // Afficher le loader
+    loaderOverlay.classList.add('active');
+    console.log('✅ Loader affiché');
+    
+    // Animation du pourcentage
+    // if (percentageElement) {
+    //     let percentage = 0;
+    //     percentageElement.textContent = '0%';
+        
+    //     percentageInterval = setInterval(() => {
+    //         percentage += Math.random() * 10 + 2;
+    //         if (percentage > 90) percentage = 90;
+    //         percentageElement.textContent = Math.round(percentage) + '%';
+    //     }, 150);
+    // }
 }
 
-// Initialiser le loader
-const pageLoader = new PageLoader();
+// Fonction pour masquer le loader
+function hideLoader() {
+    console.log('🔴 hideLoader() appelée');
+    
+    const loaderOverlay = document.getElementById('loader-overlay');
+    const percentageElement = document.getElementById('loading-percentage');
+    
+    if (!loaderOverlay || !isLoaderActive) return;
+    
+    // Terminer l'animation du pourcentage
+    // if (percentageInterval) {
+    //     clearInterval(percentageInterval);
+    //     if (percentageElement) {
+    //         percentageElement.textContent = '100%';
+    //     }
+    // }
+    
+    // Délai aléatoire
+    const delay = Math.random() * (LOADER_CONFIG.maxDuration - LOADER_CONFIG.minDuration) + LOADER_CONFIG.minDuration;
+    
+    loaderTimeout = setTimeout(() => {
+        loaderOverlay.classList.remove('active');
+        isLoaderActive = false;
+        console.log('✅ Loader masqué');
+    }, delay);
+}
 
-// Exporter pour utilisation dans d'autres modules
-export default pageLoader;
+// Fonction pour masquer immédiatement
+function hideLoaderImmediately() {
+    console.log('⚡ hideLoaderImmediately() appelée');
+    
+    const loaderOverlay = document.getElementById('loader-overlay');
+    
+    if (loaderTimeout) clearTimeout(loaderTimeout);
+    //if (percentageInterval) clearInterval(percentageInterval);
+    
+    if (loaderOverlay) {
+        loaderOverlay.classList.remove('active');
+    }
+    
+    isLoaderActive = false;
+    console.log('✅ Loader masqué immédiatement');
+}
+
+// Fonction de test (pour debug)
+function testLoader() {
+    console.log('🧪 Test du loader');
+    showLoader();
+    setTimeout(hideLoaderImmediately, 3000);
+}
+
+// Initialisation quand le DOM est prêt
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLoader);
+} else {
+    initLoader();
+}
+
+function initLoader() {
+    console.log('🚀 Initialisation du loader');
+    
+    // Vérifier que l'élément existe
+    const loaderOverlay = document.getElementById('loader-overlay');
+    if (!loaderOverlay) {
+        console.error('❌ Element #loader-overlay non trouvé dans le DOM');
+        return;
+    }
+    
+    console.log('✅ Element loader trouvé');
+    
+    // Afficher le loader au chargement initial si configuré
+    if (LOADER_CONFIG.showOnPageLoad && document.readyState !== 'complete') {
+        showLoader();
+    }
+    
+    // Gestion des liens
+    document.addEventListener('click', function(e) {
+        const link = e.target.closest('a');
+        if (link) {
+            const href = link.getAttribute('href');
+            console.log('🔗 Clic sur lien:', href);
+            
+            if (href && 
+                !href.startsWith('#') && 
+                !href.startsWith('javascript:') && 
+                !href.startsWith('mailto:') && 
+                !href.startsWith('tel:')) {
+                
+               // console.log('📤 Affichage loader pour navigation');
+                showLoader();
+            }
+        }
+    });
+    
+    // Gestion des formulaires
+    document.addEventListener('submit', function(e) {
+        const form = e.target;
+        const action = form.getAttribute('action');
+        //console.log('📋 Soumission formulaire:', action);
+        
+        if (action && action !== '#' && !action.startsWith('javascript:')) {
+            //console.log('📤 Affichage loader pour formulaire');
+            showLoader();
+        }
+    });
+    
+    // Masquer le loader quand la page est chargée
+    if (document.readyState === 'complete') {
+        setTimeout(hideLoaderImmediately, 100);
+    } else {
+        window.addEventListener('load', function() {
+            console.log('📄 Page complètement chargée');
+            setTimeout(hideLoaderImmediately, 200);
+        });
+    }
+    
+    // Navigation avec le bouton précédent
+    window.addEventListener('pageshow', function(e) {
+        if (e.persisted) {
+            console.log('🔙 Page restaurée depuis le cache');
+            hideLoaderImmediately();
+        }
+    });
+    
+    // Sécurité: masquer le loader après 10 secondes max
+    setTimeout(() => {
+        if (isLoaderActive) {
+           // console.log('⏰ Timeout sécurité - masquage forcé du loader');
+            hideLoaderImmediately();
+        }
+    }, 10000);
+}
+
+// Exposition des fonctions pour debug
+window.showLoader = showLoader;
+window.hideLoader = hideLoader;
+window.hideLoaderImmediately = hideLoaderImmediately;
+window.testLoader = testLoader;
+
+//console.log('✅ Fonctions loader exposées dans window');
