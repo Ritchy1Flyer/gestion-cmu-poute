@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Carnet\CarnetController;
 use App\Http\Controllers\Dashboard\DashboardController;
 use Illuminate\Support\Facades\Route;
 
@@ -13,6 +14,9 @@ Route::post('/logout',[AuthController::class,'logout'])->name('logout');
 // Routes CRUD Utilisateurs
 Route::resource('users', AdminController::class);
 Route::post('/admin/users/search', [AdminController::class, 'search'])->name('admin.users.search');
+
+//route CRUD Carnet
+Route::resource('carnet', CarnetController::class);
 
 Route::get('/dashboard',[DashboardController::class,'index'])->name('dashboard');
 

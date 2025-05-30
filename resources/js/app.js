@@ -18,9 +18,6 @@ import './toast';
 import './deleteConfirmation';
 import './pageLoader';
 
-// Alpine.js pour la réactivité
-import Alpine from 'alpinejs';
-
 // ================================
 // CONFIGURATION GLOBALE
 // ================================
@@ -58,9 +55,3 @@ window.reinitializeDropdown = function (element) {
 // Fonction pour réinitialiser tous les dropdowns
 window.reinitializeAllDropdowns = initializeDropdowns;
 
-// ================================
-// DÉMARRAGE DE L'APPLICATION
-// ================================
-
-// Démarrer Alpine.js
-Alpine.start();

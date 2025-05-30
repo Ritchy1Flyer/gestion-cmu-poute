@@ -1,0 +1,372 @@
+<div id="loader-overlay" class="loader-overlay">
+    <div class="loader-container">
+        <div class="modern-spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <div class="spinner-center"></div>
+        </div>
+        
+        {{-- <div class="loading-text">Chargement</div> --}}
+        
+        {{-- <div class="progress-container">
+            <div class="progress-bar"></div>
+        </div>
+        
+        <div class="loading-percentage" id="loading-percentage">0%</div> --}}
+    </div>
+</div>
+
+<style>
+    /* Loader Overlay - TOUJOURS visible par défaut pour le debug */
+.loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(12, 166, 120, 0.9) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease-in-out;
+}
+
+.loader-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Loader Container */
+.loader-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    text-align: center;
+}
+
+/* Modern Spinner */
+.modern-spinner {
+    position: relative;
+    width: 70px;
+    height: 70px;
+}
+
+.spinner-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    animation: spin 1.5s linear infinite;
+}
+
+.spinner-ring:nth-child(1) {
+    border-top-color: #0ca678;
+    animation-delay: 0s;
+}
+
+.spinner-ring:nth-child(2) {
+    border-right-color: #0ca678;
+    animation-delay: -0.4s;
+    width: 85%;
+    height: 85%;
+    top: 7.5%;
+    left: 7.5%;
+}
+
+.spinner-ring:nth-child(3) {
+    border-bottom-color: #FF6B6B;
+    animation-delay: -0.8s;
+    width: 70%;
+    height: 70%;
+    top: 15%;
+    left: 15%;
+}
+
+.spinner-ring:nth-child(4) {
+    border-left-color: #FFE66D;
+    animation-delay: -1.2s;
+    width: 55%;
+    height: 55%;
+    top: 22.5%;
+    left: 22.5%;
+}
+
+/* Central Pulse */
+.spinner-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    background: #0ca678;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 1s linear infinite;
+}
+
+/* Loading Text */
+.loading-text {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* Progress Bar */
+/* .progress-container {
+    width: 250px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+} */
+
+/* .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #00D4FF 0%, #FF6B6B 50%, #4ECDC4 100%);
+    border-radius: 2px;
+    width: 0%;
+    animation: progressFill 2.5s ease-out forwards;
+} */
+
+/* Percentage Counter */
+/* .loading-percentage {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    font-weight: 400;
+    margin: 0;
+} */
+
+/* Animations */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        transform: translate(-50%, -50%) scale(1); 
+        opacity: 1; 
+    }
+    50% { 
+        transform: translate(-50%, -50%) scale(1.3); 
+        opacity: 0.7; 
+    }
+}
+
+/* @keyframes progressFill {
+    0% { width: 0%; }
+    100% { width: 100%; }
+} */
+
+/* Responsive */
+@media (max-width: 768px) {
+    .modern-spinner {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .loading-text {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+    
+    .progress-container {
+        width: 200px;
+    }
+}
+</style>
+
+<script>
+
+    // Variables globales
+let loaderTimeout;
+let percentageInterval;
+let isLoaderActive = false;
+
+// Configuration
+const LOADER_CONFIG = {
+    minDuration: 1500,
+    maxDuration: 3500,
+    showOnPageLoad: true
+};
+
+console.log('🔄 Loader script chargé');
+
+// Fonction pour afficher le loader
+function showLoader() {
+    
+    const loaderOverlay = document.getElementById('loader-overlay');
+    //const percentageElement = document.getElementById('loading-percentage');
+    
+    if (!loaderOverlay) {
+        return;
+    }
+    
+    // Nettoyer les anciens timeouts
+    if (loaderTimeout) clearTimeout(loaderTimeout);
+    if (percentageInterval) clearInterval(percentageInterval);
+    
+    isLoaderActive = true;
+    
+    // Afficher le loader
+    loaderOverlay.classList.add('active');
+    
+    // Animation du pourcentage
+    // if (percentageElement) {
+    //     let percentage = 0;
+    //     percentageElement.textContent = '0%';
+        
+    //     percentageInterval = setInterval(() => {
+    //         percentage += Math.random() * 10 + 2;
+    //         if (percentage > 90) percentage = 90;
+    //         percentageElement.textContent = Math.round(percentage) + '%';
+    //     }, 150);
+    // }
+}
+
+// Fonction pour masquer le loader
+function hideLoader() {
+    console.log(' hideLoader() appelée');
+    
+    const loaderOverlay = document.getElementById('loader-overlay');
+    const percentageElement = document.getElementById('loading-percentage');
+    
+    if (!loaderOverlay || !isLoaderActive) return;
+    
+    // Terminer l'animation du pourcentage
+    // if (percentageInterval) {
+    //     clearInterval(percentageInterval);
+    //     if (percentageElement) {
+    //         percentageElement.textContent = '100%';
+    //     }
+    // }
+    
+    // Délai aléatoire
+    const delay = Math.random() * (LOADER_CONFIG.maxDuration - LOADER_CONFIG.minDuration) + LOADER_CONFIG.minDuration;
+    
+    loaderTimeout = setTimeout(() => {
+        loaderOverlay.classList.remove('active');
+        isLoaderActive = false;
+    }, delay);
+}
+
+// Fonction pour masquer immédiatement
+function hideLoaderImmediately() {
+    
+    const loaderOverlay = document.getElementById('loader-overlay');
+    
+    if (loaderTimeout) clearTimeout(loaderTimeout);
+    //if (percentageInterval) clearInterval(percentageInterval);
+    
+    if (loaderOverlay) {
+        loaderOverlay.classList.remove('active');
+    }
+    
+    isLoaderActive = false;
+    console.log(' Loader masqué immédiatement');
+}
+
+// Fonction de test (pour debug)
+function testLoader() {
+    showLoader();
+    setTimeout(hideLoaderImmediately, 3000);
+}
+
+// Initialisation quand le DOM est prêt
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLoader);
+} else {
+    initLoader();
+}
+
+function initLoader() {
+    
+    // Vérifier que l'élément existe
+    const loaderOverlay = document.getElementById('loader-overlay');
+    if (!loaderOverlay) {
+        console.error('Element #loader-overlay non trouvé dans le DOM');
+        return;
+    }
+    
+    
+    // Afficher le loader au chargement initial si configuré
+    if (LOADER_CONFIG.showOnPageLoad && document.readyState !== 'complete') {
+        showLoader();
+    }
+    
+    // Gestion des liens
+    document.addEventListener('click', function(e) {
+        const link = e.target.closest('a');
+        if (link) {
+            const href = link.getAttribute('href');
+            //console.log(' Clic sur lien:', href);
+            
+            if (href && 
+                !href.startsWith('#') && 
+                !href.startsWith('javascript:') && 
+                !href.startsWith('mailto:') && 
+                !href.startsWith('tel:')) {
+                
+               // console.log('📤 Affichage loader pour navigation');
+                showLoader();
+            }
+        }
+    });
+    
+    // Gestion des formulaires
+    document.addEventListener('submit', function(e) {
+        const form = e.target;
+        const action = form.getAttribute('action');
+        //console.log('📋 Soumission formulaire:', action);
+        
+        if (action && action !== '#' && !action.startsWith('javascript:')) {
+            //console.log('📤 Affichage loader pour formulaire');
+            showLoader();
+        }
+    });
+    
+    // Masquer le loader quand la page est chargée
+    if (document.readyState === 'complete') {
+        setTimeout(hideLoaderImmediately, 100);
+    } else {
+        window.addEventListener('load', function() {
+            setTimeout(hideLoaderImmediately, 200);
+        });
+    }
+    
+    // Navigation avec le bouton précédent
+    window.addEventListener('pageshow', function(e) {
+        if (e.persisted) {
+            hideLoaderImmediately();
+        }
+    });
+    
+    // Sécurité: masquer le loader après 10 secondes max
+    setTimeout(() => {
+        if (isLoaderActive) {
+            hideLoaderImmediately();
+        }
+    }, 10000);
+}
+
+// Exposition des fonctions pour debug
+window.showLoader = showLoader;
+window.hideLoader = hideLoader;
+window.hideLoaderImmediately = hideLoaderImmediately;
+window.testLoader = testLoader;
+
+//console.log('✅ Fonctions loader exposées dans window');
+</script>

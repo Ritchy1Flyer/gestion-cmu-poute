@@ -11,7 +11,8 @@ Application web Laravel pour la gestion de la Couverture Maladie Universelle (CM
 - Bootstrap 5
 - [Tabler UI](https://tabler.io/)
 - MySQL
-- SweetAlert2 (bibliothèque JavaScript populaire qui permet de créer des boîtes de dialogue modales)          
+- SweetAlert2 (bibliothèque JavaScript populaire qui permet de créer des boîtes de dialogue modales)   
+- GSAP est une bibliothèque JavaScript ultra-performante utilisée pour créer des animations fluides,    complexes et hautement personnalisables sur le web. Elle fonctionne parfaitement avec HTML, CSS, SVG et JavaScript.       
 
 ## 🚀 Fonctionnalités développées
 
@@ -21,10 +22,14 @@ Application web Laravel pour la gestion de la Couverture Maladie Universelle (CM
 - Architecture MVC propre
 - Gestion des rôles et permissions de base
 - Connexion de tout les profil de la mutuelle exepter les adherants(voir default-dasbord.blade.php)
+- Affichage des messages toast (notification)
+- le page loader(animation de chargement de page)
 
 🛠️ *À venir* :
-- Affichage des messages toast (notification)
+
 - Tableau de bord  Admin
+-creer carnet
+-ajouter aherant
 
 ---
 

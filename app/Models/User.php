@@ -56,4 +56,21 @@ class User extends Authenticatable
         return $this->profil === $profil;
     }
 
+    //les differentes relations
+    public function adherentPrincipal()
+    {
+        return $this->hasOne(AdherantPrincipal::class);
+    }
+
+    public function adherentSimple()
+    {
+        return $this->hasOne(Adherant::class);
+    }
+
+    public function carnetsCrees() // pour le gérant
+    {
+        return $this->hasMany(Carnet::class, 'gerant_id');
+    }
+
+
 }
