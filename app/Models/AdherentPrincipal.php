@@ -4,21 +4,23 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class AdherantPrincipal extends Model
+class AdherentPrincipal extends Model
 {
     //
 
     protected $fillable = [
-    'user_id',
-    'date_ajout',
-    'numCni',
-    'photoProfil',
-    'date_naissance',
-    'adresse',
-    'telephone'
+        'user_id',
+        'date_entree',
+        'numCni',
+        'photoProfil',
+        'date_naissance',
+        'lieu_naissance',
+        'telephone'
     ];
 
-
+    protected $casts = [
+        'date_entree' => 'datetime',
+    ];
 
     public function user()
     {
@@ -29,5 +31,4 @@ class AdherantPrincipal extends Model
     {
         return $this->hasOne(Carnet::class);
     }
-
 }

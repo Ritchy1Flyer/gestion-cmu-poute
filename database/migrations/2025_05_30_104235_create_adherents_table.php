@@ -18,8 +18,6 @@ return new class extends Migration
             $table->date('date_ajout');
             $table->string('photoProfil');
             $table->date('date_naissance');
-            $table->string('adresse');
-            $table->string('telephone'); 
             $table->timestamps();
         });
     }

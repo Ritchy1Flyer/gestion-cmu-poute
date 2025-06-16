@@ -14,11 +14,11 @@ return new class extends Migration
         Schema::create('adherent_principals', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->date('date_ajout');
+            $table->date('date_entree');
             $table->string('numCni');
             $table->string('photoProfil');
             $table->date('date_naissance');
-            $table->string('adresse');
+            $table->string('lieu_naissance');
             $table->string('telephone'); 
             $table->timestamps();
         });

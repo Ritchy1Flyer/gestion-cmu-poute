@@ -17,12 +17,11 @@ class Carnet extends Model
 
     public function adherentPrincipal()
     {
-        return $this->belongsTo(AdherantPrincipal::class);
+        return $this->belongsTo(AdherentPrincipal::class);
     }
 
     public function adherentsSimples()
     {
-        return $this->hasMany(Adherant::class);
+        return $this->hasMany(Adherent::class);
     }
-
 }

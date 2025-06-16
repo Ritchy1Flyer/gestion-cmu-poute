@@ -40,8 +40,8 @@
                                 </svg>
                                 Creer un utilisateur
                             </a>
-                            {{-- <a href="#" class="btn btn-primary btn-6 d-sm-none btn-icon" data-bs-toggle="modal"
-                                data-bs-target="#modal-users" aria-label="Create new users">
+                            <a href="#" class="btn btn-primary btn-6 d-sm-none btn-icon" data-bs-toggle="modal"
+                                data-bs-target="#modal-users" aria-label="Creer un utilisateur">
                                 <-- Download SVG icon from http://tabler.io/icons/icon/plus -->
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -49,7 +49,7 @@
                                         <path d="M12 5l0 14" />
                                         <path d="M5 12l14 0" />
                                     </svg>
-                            </a> --}}
+                            </a>
                         </div>
 
                         <!-- BEGIN MODAL -->
@@ -395,11 +395,12 @@
         </div>
         {{-- END PAGE BODY --}}
 
-       
+
         @include('layouts.composants.footer')
 
 
-        {{-- < BEGIN PAGE MODALS formulaire d'enregistrement --}} <div class="modal modal-blur fade" id="modal-users"
+        {{-- < BEGIN PAGE MODALS formulaire d'enregistrement --}} 
+    <div class="modal modal-blur fade" id="modal-users"
             tabindex="-1" role="dialog" aria-hidden="true">
             <div class="modal-dialog modal-lg" role="document">
                 <div class="modal-content">
@@ -726,7 +727,7 @@
                 var modal = new bootstrap.Modal(document.getElementById('modal-users'));
                 modal.show();
             @endif
-                                        });
+                                            });
     </script>
     {{-- Scripte pour afficher le formulaire d'ajout utilisateur apres une erreur de validation --}}
 
@@ -904,6 +905,6 @@
     </script>
     {{-- fin Script pour la recherche a temps reeel --}}
 
-   
+
 
 @endsection

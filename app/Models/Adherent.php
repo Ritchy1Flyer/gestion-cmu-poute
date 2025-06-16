@@ -4,16 +4,22 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Adherant extends Model
+class Adherent extends Model
 {
 
     protected $fillable = [
-    'user_id', 
-    'carnet_id',
-    'date_ajout',
-    'date_naissance', 'adresse', 'telephone', 'photoProfil'
+        'user_id',
+        'carnet_id',
+        'date_ajout',
+        'date_naissance',
+        'adresse',
+        'telephone',
+        'photoProfil'
     ];
 
+    protected $casts = [
+        'date_ajout' => 'datetime',
+    ];
 
     public function user()
     {
@@ -24,5 +30,4 @@ class Adherant extends Model
     {
         return $this->belongsTo(Carnet::class);
     }
-
 }

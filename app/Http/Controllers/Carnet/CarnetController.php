@@ -2,9 +2,14 @@
 
 namespace App\Http\Controllers\Carnet;
 
+use App\Enums\Profil;
 use App\Http\Controllers\Controller;
+use App\Models\Adherent;
+use App\Models\AdherentPrincipal;
 use App\Models\Carnet;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class CarnetController extends Controller
 {
@@ -13,7 +18,8 @@ class CarnetController extends Controller
      */
     public function index()
     {
-        //
+        $carnets = Carnet::with('adherentPrincipal.user')->paginate(10); // eager loading
+        return view('gerant.adherents.carnet.index', compact('carnets'));
     }
 
     /**
@@ -21,15 +27,15 @@ class CarnetController extends Controller
      */
     public function create()
     {
-        //
+        return view('gerant.adherents.carnet.infoCarnet');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-        public function store(Request $request)
+    public function store(Request $request)
     {
-        $gerant = auth()->user(); // le gérant connecté
+        //$gerant = auth()->user(); // le gérant connecté
 
         // 📋 Validation des données du nouvel adhérent principal
         $validated = $request->validate([
@@ -38,11 +44,11 @@ class CarnetController extends Controller
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:6|confirmed',
             'date_naissance' => 'required|date',
-            'adresse' => 'required|string|max:255',
+            'lieu_naissance' => 'required|string|max:30',
             'telephone' => 'required|string|max:20',
-            'numCni' => 'required|string|max:20',
-            'photoProfil' => 'required|string', // ou file si upload
+            'numCni' => 'required|string|max:13',
         ]);
+        $validated['photoProfil'] = $request->file('photoProfil')->store('photoProfil', 'public');
 
         // 1️⃣ Créer le User
         $user = User::create([
@@ -50,15 +56,15 @@ class CarnetController extends Controller
             'prenom' => $validated['prenom'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
-            'profil' => Profil::Adherent->value, // Profil enum
+            'profil' => Profil::AdherantPrincipal->value, // Profil enum
         ]);
 
         // 2️⃣ Créer l’AdherentPrincipal
         $adherentPrincipal = AdherentPrincipal::create([
             'user_id' => $user->id,
-            'date_ajout' => now(),
+            'date_entree' => now(),
             'date_naissance' => $validated['date_naissance'],
-            'adresse' => $validated['adresse'],
+            'lieu_naissance' => $validated['lieu_naissance'],
             'telephone' => $validated['telephone'],
             'numCni' => $validated['numCni'],
             'photoProfil' => $validated['photoProfil'],
@@ -72,30 +78,40 @@ class CarnetController extends Controller
         ]);
 
         // 4️⃣ Ajouter comme AdherentSimple dans ce carnet
-        AdherentSimple::create([
+        Adherent::create([
             'user_id' => $user->id,
             'carnet_id' => $carnet->id,
             'date_ajout' => now(),
             'date_naissance' => $validated['date_naissance'],
-            'adresse' => $validated['adresse'],
-            'telephone' => $validated['telephone'],
             'photoProfil' => $validated['photoProfil'],
         ]);
 
-        return response()->json([
-            'message' => 'Carnet et adhérent principal créés avec succès.',
-            'carnet' => $carnet,
-        ], 201);
+        return redirect()->back()->with('success', 'Compte créé avec succès!');
     }
-    
+
 
     /**
      * Display the specified resource.
      */
-    public function show(Carnet $carnet)
+
+    public function show($id)
     {
-        //
+        $carnet = Carnet::with(['adherentPrincipal.user'])->findOrFail($id);
+
+        // Tous les adhérents simples liés à ce carnet
+        $adherents = Adherent::with('user')
+            ->where('carnet_id', $carnet->id)
+            ->get();
+
+        return view('gerant.adherents.carnet.infoCarnet', compact('carnet', 'adherents'));
     }
+
+    // public function show(Carnet $id)
+    // {
+    //     $carnet = Carnet::with(['adherentPrincipal.user', 'adherentsSimples.user'])->findOrFail($id);
+    //     return view('gerant.adherents.carnet.infoCarnet', compact('carnet'));
+    // }
+
 
     /**
      * Show the form for editing the specified resource.

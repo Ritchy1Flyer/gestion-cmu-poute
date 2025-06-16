@@ -59,12 +59,12 @@ class User extends Authenticatable
     //les differentes relations
     public function adherentPrincipal()
     {
-        return $this->hasOne(AdherantPrincipal::class);
+        return $this->hasOne(AdherentPrincipal::class);
     }
 
     public function adherentSimple()
     {
-        return $this->hasOne(Adherant::class);
+        return $this->hasOne(Adherent::class);
     }
 
     public function carnetsCrees() // pour le gérant
