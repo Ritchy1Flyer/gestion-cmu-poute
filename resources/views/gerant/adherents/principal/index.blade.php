@@ -1,6 +1,6 @@
 @extends('layouts.default-dasbord')
 @section('contenu')
-    <div class="page-wrapper">s
+    <div class="page-wrapper">
 
         <div class="page-header d-print-none" aria-label="Page header">
             <div class="container-xl">

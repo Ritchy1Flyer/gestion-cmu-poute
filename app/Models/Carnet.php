@@ -8,7 +8,7 @@ class Carnet extends Model
 {
     //
 
-    protected $fillable = ['adherent_principal_id', 'date_creation', 'date_expiration'];
+    protected $fillable = ['adherent_principal_id', 'date_creation', 'numero_carnet', 'date_expiration'];
 
     public function gerant()
     {

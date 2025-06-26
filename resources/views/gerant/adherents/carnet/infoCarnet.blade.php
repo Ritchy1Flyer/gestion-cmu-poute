@@ -14,7 +14,7 @@
                                     Gestion des carnets
                                 </div>
                                 <h2 class="page-title">
-                                    Détails du Carnet #CNT-2024-001
+                                    Détails du Carnet {{ $carnet->numero_carnet }}
                                 </h2>
                             </div>
                             <div class="col-auto ms-auto d-print-none">
@@ -67,11 +67,11 @@
                                                     <div class="col-md-6">
                                                         <p class="text-white mb-1">
                                                             <i class="ti ti-calendar me-1"></i>
-                                                            Date d'adhésion: 15 Mars 2024
+                                                            Date d'adhésion: {{ $carnet->date_creation }}
                                                         </p>
                                                         <p class="text-white mb-0">
                                                             <i class="ti ti-map-pin me-1"></i>
-                                                            Dakar, Sénégal
+                                                            {{ $carnet->adherentPrincipal->lieu_naissance }}, Sénégal
                                                         </p>
                                                     </div>
                                                 </div>
@@ -81,7 +81,7 @@
                                                     <i class="ti ti-check me-1"></i>
                                                     ACTIF
                                                 </span>
-                                                <h5 class="text-white mb-0">Carnet #CNT-2024-001</h5>
+                                                <h5 class="text-white mb-0">Carnet {{ $carnet->numero_carnet }}</h5>
                                             </div>
                                         </div>
                                     </div>
@@ -106,7 +106,7 @@
                                             </div>
                                         </div>
                                         <div class="d-flex align-items-baseline">
-                                            <div class="h1 mb-0 me-2">5</div>
+                                            <div class="h1 mb-0 me-2">{{ $nombreAdherents }}</div>
                                             <div class="me-auto">
                                                 <span class="text-green d-inline-flex align-items-center lh-1">
                                                     <i class="ti ti-arrow-up-right me-1"></i>
@@ -177,7 +177,7 @@
                                                 <h3 class="card-title mb-0">Utilisateurs</h3>
                                                 <p class="text-secondary m-0">
                                                     <span id="userCount"></span>
-                                                    utilisateur(s) affiché(s), hors Adhérents et Élèves.
+                                                    {{ $nombreAdherents }} Beneficiaires affichés
                                                 </p>
                                             </div>
                                             <div class="col-md-auto col-sm-12">
@@ -241,11 +241,11 @@
                                             <thead>
                                                 <tr>
                                                     <th>Bénéficiaire</th>
-                                                    <th>Relation</th>
+                                                    <th>Code Beneficiaires</th>
                                                     <th>Date de naissance</th>
-                                                    <th>Téléphone</th>
+                                                    <th>Lieu de Naissance</th>
                                                     <th>Statut</th>
-                                                    <th>Date d'ajout</th>
+                                                    <th>Date d' entree</th>
                                                     <th class="w-1">Actions</th>
                                                 </tr>
                                             </thead>
@@ -254,30 +254,30 @@
                                                     <tr>
                                                         <td>
                                                             <div class="d-flex py-1 align-items-center">
-                                                                <span class="avatar me-2"
-                                                                    style="background-image: url('https://via.placeholder.com/32')"></span>
+                                                                <img class="avatar me-2"
+                                                                    alt="photo profil"src="{{ asset('storage/' . $adherent->photoProfil) }}" />
                                                                 <div class="flex-fill">
-                                                                    <div class="font-weight-medium">
+                                                                    <div class="font-weight-bolder fs-4">
                                                                         {{ $adherent->user->nom }}
-                                                                        {{ $adherent->user->prenom }}</div>
-                                                                    <div class="text-muted">Principal</div>
+                                                                        {{ $adherent->user->prenom }}
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </td>
                                                         <td>
-                                                            <span class="badge bg-primary">Titulaire</span>
+                                                            {{ $adherent->code_beneficiaire }}
                                                         </td>
-                                                        <td class="text-muted">
-                                                            15/05/1985
+                                                        <td class="font-weight-bolder fs-4">
+                                                            {{ $adherent->date_naissance }}
                                                         </td>
-                                                        <td class="text-muted">
-                                                            +221 77 123 45 67
+                                                        <td class="font-weight-bolder fs-4">
+                                                            {{ $adherent->lieu_naissance }}
                                                         </td>
                                                         <td>
                                                             <span class="badge bg-success">Actif</span>
                                                         </td>
-                                                        <td class="text-muted">
-                                                            15/03/2024
+                                                        <td class="font-weight-bolder fs-4">
+                                                            {{ $adherent->date_entree }}
                                                         </td>
                                                         <td>
                                                             <div class="btn-list flex-nowrap">
@@ -441,7 +441,7 @@
                                     <input type="file" name="photoProfil" class="form-control"
                                         value="{{ old('photoProfil') }}" />
                                 </div>
-                                @error('type_carnet')
+                                @error('photoProfil')
                                     <div class="text-danger small mt-1">{{ $message }}</div>
                                 @enderror
                             </div>
@@ -517,4 +517,14 @@
 @endsection
 
 @section('scripts')
+    {{-- Scripte pour afficher le formulaire d'ajout utilisateur apres une erreur de validation --}}
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            @if ($errors->any())
+                var modal = new bootstrap.Modal(document.getElementById('modal-users'));
+                modal.show();
+            @endif
+        });
+    </script>
+    {{-- Scripte pour afficher le formulaire d'ajout utilisateur apres une erreur de validation --}}
 @endsection

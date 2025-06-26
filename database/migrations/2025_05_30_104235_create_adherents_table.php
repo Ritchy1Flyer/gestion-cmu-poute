@@ -13,11 +13,14 @@ return new class extends Migration
     {
         Schema::create('adherents', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id') ->constrained('users')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('carnet_id')->constrained('carnets')->onDelete('cascade');
-            $table->date('date_ajout');
-            $table->string('photoProfil');
+            $table->date('date_entree');
+            $table->string('code_beneficiaire');
+            $table->string('lieu_naissance');
             $table->date('date_naissance');
+            $table->string('photoProfil');
+            $table->date('valide')->nullable();
             $table->timestamps();
         });
     }

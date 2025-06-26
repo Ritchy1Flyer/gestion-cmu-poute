@@ -10,10 +10,10 @@ class Adherent extends Model
     protected $fillable = [
         'user_id',
         'carnet_id',
-        'date_ajout',
+        'date_entree',
+        'code_beneficiaire',
+        'lieu_naissance',
         'date_naissance',
-        'adresse',
-        'telephone',
         'photoProfil'
     ];
 

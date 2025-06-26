@@ -11,6 +11,7 @@ use App\Models\Carnet;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Carbon;
 
 class AdherentPrincipalController extends Controller
 {
@@ -55,11 +56,16 @@ class AdherentPrincipalController extends Controller
             'lieu_naissance' => 'required|string|max:30',
             'telephone' => 'required|string|max:20',
             'numCni' => 'required|string|max:13',
-            'photoProfil' => 'required|image|mimes:jpeg,png,jpg|max:2048', // ajouté
+            'photoProfil' => 'required|image|mimes:jpeg,png,jpg|max:4048',
         ]);
-        $validated['photoProfil'] = $request->file('photoProfil')->store('photoProfil', 'public');
+        if ($request->hasFile('photoProfil')) {
+            $photoPath = $request->file('photoProfil')->store('photoProfil', 'public');
+            $validated['photoProfil'] = $photoPath;
+        } else {
+            return back()->withErrors(['photoProfil' => 'Le fichier n’a pas été détecté.'])->withInput();
+        }
 
-        // 1️⃣ Créer le User
+        //  Créer le User
         $user = User::create([
             'nom' => $validated['nom'],
             'prenom' => $validated['prenom'],
@@ -68,7 +74,7 @@ class AdherentPrincipalController extends Controller
             'profil' => Profil::AdherantPrincipal->value, // Profil enum
         ]);
 
-        // 2️⃣ Créer l’AdherentPrincipal
+        //  Créer l’AdherentPrincipal
         $adherentPrincipal = AdherentPrincipal::create([
             'user_id' => $user->id,
             'date_entree' => now(),
@@ -79,19 +85,53 @@ class AdherentPrincipalController extends Controller
             'photoProfil' => $validated['photoProfil'],
         ]);
 
-        // 3️⃣ Créer le Carnet lié
+        // === Génération du numéro de carnet ===
+        $prefixe = '#POUT-';
+        $annee = Carbon::now()->year;
+
+        // Compter les carnets déjà créés dans cette année
+        $nbCarnets = Carnet::whereYear('created_at', $annee)->count() + 1;
+
+        // Formater l'incrément : 1 => "001", 12 => "012"
+        $numero = str_pad($nbCarnets, 3, '0', STR_PAD_LEFT);
+
+        $numero_carnet = $prefixe . $annee . '-' . $numero;
+
+        //  Créer le Carnet lié
         $carnet = Carnet::create([
             'adherent_principal_id' => $adherentPrincipal->id,
+            'numero_carnet' => $numero_carnet,
             'date_creation' => now(),
             'date_expiration' => now()->addYear(),
         ]);
 
-        // 4️⃣ Ajouter comme AdherentSimple dans ce carnet
+        // === Construction du code_beneficiaire ===
+        $prefixe = '07TH';          // Fixe
+        $position = '02';           // Toujours "02"
+        $idCarnet = '01';           // Toujours "01"
+        // Génération automatique de la partie centrale via date + heure
+        $now = Carbon::now(); // tu peux aussi utiliser now()
+        $jour = $now->format('d');      // Ex: 04
+        $mois = $now->format('m');      // Ex: 06
+        $heure = $now->format('H');     // Ex: 14
+        $minute = $now->format('i');    // Ex: 50
+        $seconde = $now->format('s');   // Ex: 18
+        // Optionnel : compteur global ou ID auto pour éviter doublon
+        $globalId = str_pad(Adherent::count() + 1, 2, '0', STR_PAD_LEFT); // Ex: 46
+
+        $partieVariable = $jour . $mois . $heure . $minute . $seconde . $globalId;
+        // Ex : "040614501846"
+        // Final
+        $code_beneficiaire = "$prefixe$partieVariable $position $idCarnet";
+
+        //  Ajouter comme AdherentSimple dans ce carnet
         Adherent::create([
             'user_id' => $user->id,
             'carnet_id' => $carnet->id,
-            'date_ajout' => now(),
+            'date_entree' => now(),
             'date_naissance' => $validated['date_naissance'],
+            'lieu_naissance' => $validated['lieu_naissance'],
+            'code_beneficiaire' => $code_beneficiaire,
             'photoProfil' => $validated['photoProfil'],
         ]);
 

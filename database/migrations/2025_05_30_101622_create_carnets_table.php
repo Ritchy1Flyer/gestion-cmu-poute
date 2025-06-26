@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreignId('adherent_principal_id')->constrained('adherent_principals')->onDelete('cascade');
             $typeCarnet = array_column(CarnetType::cases(), 'value');
             $table->enum('type_carnet', $typeCarnet)->default(CarnetType::Famille->value);
+            $table->string('numero_carnet');
             $table->date('date_creation');
             $table->date('date_expiration');
             $table->timestamps();

@@ -102,8 +102,9 @@ class CarnetController extends Controller
         $adherents = Adherent::with('user')
             ->where('carnet_id', $carnet->id)
             ->get();
+        $nombreAdherents = $adherents->count();
 
-        return view('gerant.adherents.carnet.infoCarnet', compact('carnet', 'adherents'));
+        return view('gerant.adherents.carnet.infoCarnet', compact('carnet', 'adherents', 'nombreAdherents'));
     }
 
     // public function show(Carnet $id)

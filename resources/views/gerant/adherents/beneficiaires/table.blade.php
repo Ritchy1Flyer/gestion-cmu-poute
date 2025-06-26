@@ -6,7 +6,7 @@
         <td>{{ $adherent->date_naissance }}</td>
         <td>Dakar</td>
         <td>code Beneficiaire</td>
-        <td class="sort-date">{{ $adherent->date_ajout->format('d/m/Y') }}</td>
+        <td class="sort-date">{{ $adherent->date_entree }}</td>
         <td>
             <div class="btn-list flex-nowrap">
                 <div class="dropdown">

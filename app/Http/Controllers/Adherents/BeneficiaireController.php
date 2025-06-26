@@ -8,6 +8,7 @@ use App\Models\Adherent;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Carbon;
 
 class BeneficiaireController extends Controller
 {
@@ -42,7 +43,7 @@ class BeneficiaireController extends Controller
             'carnet_id' => 'required|exists:carnets,id',
             'date_naissance' => 'required|date',
             'lieu_naissance' => 'required|string|max:30',
-            'photoProfil' => 'required|image|mimes:jpeg,png,jpg|max:2048', // ajouté
+            'photoProfil' => 'required|image|mimes:jpeg,png,jpg|max:4048',
         ]);
         $validated['photoProfil'] = $request->file('photoProfil')->store('photoProfil', 'public');
 
@@ -53,12 +54,37 @@ class BeneficiaireController extends Controller
             'password' => Hash::make($validated['password']),
             'profil' => Profil::Default->value,
         ]);
+        // === Construction du code_beneficiaire ===
+
+        $prefixe = '07TH';          // Fixe
+        $position = '02';           // Toujours "02"
+        $idCarnet = '01';           // Toujours "01"
+
+        // Génération automatique de la partie centrale via date + heure
+        $now = Carbon::now(); // tu peux aussi utiliser now()
+
+        $jour = $now->format('d');      // Ex: 04
+        $mois = $now->format('m');      // Ex: 06
+        $heure = $now->format('H');     // Ex: 14
+        $minute = $now->format('i');    // Ex: 50
+        $seconde = $now->format('s');   // Ex: 18
+
+        // Optionnel : compteur global ou ID auto pour éviter doublon
+        $globalId = str_pad(Adherent::count() + 1, 2, '0', STR_PAD_LEFT); // Ex: 46
+
+        $partieVariable = $jour . $mois . $heure . $minute . $seconde . $globalId;
+        // Ex : "040614501846"
+
+        // Final
+        $code_beneficiaire = "$prefixe$partieVariable $position $idCarnet";
 
         Adherent::create([
             'user_id' => $user->id,
             'carnet_id' => $validated['carnet_id'],
-            'date_ajout' => now(),
+            'date_entree' => now(),
             'date_naissance' => $validated['date_naissance'],
+            'lieu_naissance' => $validated['lieu_naissance'],
+            'code_beneficiaire' => $code_beneficiaire,
             'photoProfil' => $validated['photoProfil'],
         ]);
 

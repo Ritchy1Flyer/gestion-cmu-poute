@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('photoProfil');
             $table->date('date_naissance');
             $table->string('lieu_naissance');
-            $table->string('telephone'); 
+            $table->string('telephone');
             $table->timestamps();
         });
     }
