@@ -15,11 +15,11 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->date('date_entree');
-            $table->string('numCni');
+            $table->string('numCni')->unique();
             $table->string('photoProfil');
             $table->date('date_naissance');
             $table->string('lieu_naissance');
-            $table->string('telephone');
+            $table->string('telephone')->unique();
             $table->timestamps();
         });
     }

@@ -524,8 +524,11 @@
                                 <div class="mb-3">
                                     <label class="form-label">Type de Carnet</label>
                                     <select name="type_carnet" class="form-select">
+                                        <option value="">--Selectionner le Type de Carnet---</option>
                                         @foreach ($typeCarnet as $type)
-                                            <option value="{{ $type->value }}">{{ $type->name }}</option>
+                                            <option value="{{ $type->value }}"
+                                                {{ old('type_carnet') == $type->value ? 'selected' : '' }}>
+                                                {{ $type->name }}</option>
                                         @endforeach
                                     </select>
                                 </div>

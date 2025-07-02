@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class Carnet extends Model
 {
@@ -23,5 +24,17 @@ class Carnet extends Model
     public function adherentsSimples()
     {
         return $this->hasMany(Adherent::class);
+    }
+
+    public function cotisations()
+    {
+        return $this->hasMany(Cotisation::class);
+    }
+
+    protected function status(): Attribute
+    {
+        return Attribute::get(function () {
+            return $this->adherentsSimples()->count() >= 3 ? 'actif' : 'inactif';
+        });
     }
 }

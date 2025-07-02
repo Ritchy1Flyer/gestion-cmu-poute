@@ -46,16 +46,15 @@ class AdherentPrincipalController extends Controller
     {
         // $gerant = auth()->user(); // le gérant connecté
 
-        // 📋 Validation des données du nouvel adhérent principal
         $validated = $request->validate([
             'nom' => 'required|string|max:255',
             'prenom' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:6|confirmed',
-            'date_naissance' => 'required|date',
+            'date_naissance' => 'required|date|before:-18 years',
             'lieu_naissance' => 'required|string|max:30',
-            'telephone' => 'required|string|max:20',
-            'numCni' => 'required|string|max:13',
+            'telephone' => 'required|string|max:20|unique:adherent_principals,telephone',
+            'numCni' => 'required|string|max:13|unique:adherent_principals,numCni',
             'photoProfil' => 'required|image|mimes:jpeg,png,jpg|max:4048',
         ]);
         if ($request->hasFile('photoProfil')) {
@@ -65,7 +64,7 @@ class AdherentPrincipalController extends Controller
             return back()->withErrors(['photoProfil' => 'Le fichier n’a pas été détecté.'])->withInput();
         }
 
-        //  Créer le User
+
         $user = User::create([
             'nom' => $validated['nom'],
             'prenom' => $validated['prenom'],
@@ -74,7 +73,7 @@ class AdherentPrincipalController extends Controller
             'profil' => Profil::AdherantPrincipal->value, // Profil enum
         ]);
 
-        //  Créer l’AdherentPrincipal
+
         $adherentPrincipal = AdherentPrincipal::create([
             'user_id' => $user->id,
             'date_entree' => now(),

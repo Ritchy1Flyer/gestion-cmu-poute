@@ -40,6 +40,7 @@
         <div class="page-body">
             <div class="container-xl">
                 <div class="row row-cards">
+                    {{-- carnet s --}}
                     @forelse ($carnets as $carnet)
                         <div class="col-md-6">
                             <div class="cmu-container">

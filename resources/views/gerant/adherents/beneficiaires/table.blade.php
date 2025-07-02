@@ -4,8 +4,8 @@
         <td>{{ $adherent->user->prenom }}</td>
         <td>{{ $adherent->user->email }}</td>
         <td>{{ $adherent->date_naissance }}</td>
-        <td>Dakar</td>
-        <td>code Beneficiaire</td>
+        <td>{{ $adherent->lieu_naissance }}</td>
+        <td>{{ $adherent->code_beneficiaire }}</td>
         <td class="sort-date">{{ $adherent->date_entree }}</td>
         <td>
             <div class="btn-list flex-nowrap">

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('nom');
             $table->string('prenom');
             $profil = array_column(Profil::cases(), 'value');
-            $table->enum('profil', $profil)->default(Profil::Default ->value);
+            $table->enum('profil', $profil)->default(Profil::Default->value);
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');

@@ -77,10 +77,14 @@
                                                 </div>
                                             </div>
                                             <div class="col-md-4 text-end">
-                                                <span class="badge bg-success status-badge text-white mb-2">
-                                                    <i class="ti ti-check me-1"></i>
-                                                    ACTIF
+                                                <span
+                                                    class="badge mb-2 status-badge text-white 
+                                                    {{ $carnet->status === 'actif' ? 'bg-success' : 'bg-danger' }}">
+                                                    <i
+                                                        class="ti {{ $carnet->status === 'actif' ? 'ti-check' : 'ti-x' }} me-1"></i>
+                                                    {{ ucfirst($carnet->status) }}
                                                 </span>
+
                                                 <h5 class="text-white mb-0">Carnet {{ $carnet->numero_carnet }}</h5>
                                             </div>
                                         </div>

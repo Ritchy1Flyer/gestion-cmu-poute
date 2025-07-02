@@ -1,5 +1,5 @@
 .cmu-container .modern-card {
-    background: linear-gradient(135deg, #2fb344 0%, #0c7d1f 100%);
+    background: linear-gradient(135deg, #2fb344 0%, #7d2a0c 100%);
     border: none;
     border-radius: 20px;
     box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15);
@@ -313,7 +313,7 @@
     padding: 0.375rem 0.75rem;
 }
 .info-card {
-    background: linear-gradient(135deg, #2fb344 0%, #caebd0 100%);
+    background: linear-gradient(135deg, #2fb344 0%, #ebdcca 100%);
     color: white;
     border-radius: 12px;
 }

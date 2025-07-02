@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Carnet\CarnetController;
 use App\Http\Controllers\Dashboard\DashboardController;
+use App\Http\Controllers\Paiement\CotisationController;
 use Illuminate\Support\Facades\Route;
 
 //Authentification
@@ -18,11 +19,14 @@ Route::resource('users', AdminController::class);
 Route::post('/admin/users/search', [AdminController::class, 'search'])->name('admin.users.search');
 
 //route CRUD Carnet
-Route::resource('carnet', CarnetController::class);
+Route::resource('carnet', CarnetController::class)->except('create', 'store', 'edit', 'update', 'destroy');
 //route CRUD A.principal
 Route::resource('adherants', AdherentPrincipalController::class);
 //route CRUD Beneficiaires 
 Route::resource('beneficiaires', BeneficiaireController::class);
+//Gestion des cotisations 
+Route::get('/cotisations', [CotisationController::class, 'index'])->name('cotisation.index');
+Route::post('/cotisations', [CotisationController::class, 'store'])->name('cotisation.store');
 
 
 

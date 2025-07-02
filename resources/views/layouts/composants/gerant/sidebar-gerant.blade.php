@@ -1052,11 +1052,10 @@
                     </a>
                 </li>
 
-                <li class="nav-item dropdown {{ request()->routeIs('') ? 'active' : '' }}">
-                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"
-                        data-bs-auto-close="false" role="button" aria-expanded="false">
+                <li class="nav-item  {{ request()->routeIs('cotisation.index') ? 'active' : '' }} ">
+                    <a class="nav-link " href="{{ route('cotisation.index') }}">
                         <span
-                            class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/checkbox -->
+                            class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/home -->
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round"
@@ -1070,20 +1069,9 @@
                             </svg>
                         </span>
                         <span class="nav-link-title">
-                            Vérifier les cotisations
+                            Gestion des Cotisations
                         </span>
                     </a>
-
-                    <div class="dropdown-menu">
-                        <a class="dropdown-item" href="#">
-                            Form elements
-                        </a>
-                        <a class="dropdown-item" href="#">
-                            Form layouts
-                            <span class="badge badge-sm bg-green-lt text-uppercase ms-auto">New</span>
-                        </a>
-                    </div>
-
                 </li>
 
                 <li class="nav-item dropdown {{ request()->routeIs('') ? 'active' : '' }}">

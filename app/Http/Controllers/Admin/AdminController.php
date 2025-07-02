@@ -19,17 +19,17 @@ class AdminController extends Controller
     public function index()
     {
         $users = User::whereNotIn('profil', [
-            Profil::Default ->value,
+            Profil::Default->value,
             Profil::AdherantPrincipal->value,
             Profil::Eleve->value
         ])->paginate(10);
 
-        
+
 
         // Récupérer tous les profils sauf ceux interdits
         $allowedProfils = array_filter(Profil::cases(), function ($profil) {
             return !in_array($profil, [
-                Profil::Default ,
+                Profil::Default,
                 Profil::AdherantPrincipal,
                 Profil::Eleve
             ]);
@@ -46,9 +46,7 @@ class AdminController extends Controller
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -70,30 +68,20 @@ class AdminController extends Controller
         ]);
 
         return redirect()->back()->with('success', 'Compte créé avec succès!');
-
     }
 
-
-
-    /**
-     * Display the specified resource.
-     */
     public function show(User $user)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
+
     public function edit($id)
     {
         $user = User::findOrFail($id);
         return response()->json($user);
     }
-    /**
-     * Update the specified resource in storage.
-     */
+
     public function update(Request $request, User $user)
     {
         $request->validate([
@@ -105,10 +93,10 @@ class AdminController extends Controller
                 Rule::unique('users')->ignore($user->id),
             ],
             'password' => 'nullable|string|min:6|confirmed',
-            'profil' => 'required|string' 
+            'profil' => 'required|string'
         ]);
 
-        
+
 
         $user->nom = $request->nom;
         $user->prenom = $request->prenom;
@@ -122,7 +110,6 @@ class AdminController extends Controller
         $user->save();
 
         return redirect()->back()->with('success', 'Utilisateur mis à jour avec succès.');
-
     }
 
 

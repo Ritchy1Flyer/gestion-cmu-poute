@@ -30,4 +30,9 @@ class Adherent extends Model
     {
         return $this->belongsTo(Carnet::class);
     }
+
+    public function cotisations()
+    {
+        return $this->hasMany(Cotisation::class, 'code_beneficiaire', 'code_beneficiaire');
+    }
 }

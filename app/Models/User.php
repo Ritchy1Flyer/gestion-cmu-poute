@@ -72,5 +72,8 @@ class User extends Authenticatable
         return $this->hasMany(Carnet::class, 'gerant_id');
     }
 
-
+    public function cotisations()
+    {
+        return $this->hasMany(Cotisation::class);
+    }
 }
