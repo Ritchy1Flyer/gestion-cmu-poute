@@ -120,6 +120,14 @@ class BeneficiaireController extends Controller
      */
     public function destroy(Adherent $adherent)
     {
-        //
+        // Vérifier s'il a des cotisations
+        if ($adherent->cotisations()->exists()) {
+            return redirect()->back()->with('error', "Impossible de supprimer cet adhérent : il a déjà effectué des cotisations.");
+        }
+
+        // Supprimer l'adhérent
+        $adherent->delete();
+
+        return redirect()->back()->with('success', "Adhérent supprimé avec succès.");
     }
 }

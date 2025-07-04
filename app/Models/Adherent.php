@@ -35,4 +35,21 @@ class Adherent extends Model
     {
         return $this->hasMany(Cotisation::class, 'code_beneficiaire', 'code_beneficiaire');
     }
+
+    // Adherent.php
+    /**
+     * Relation avec les documents
+     */
+    public function documents()
+    {
+        return $this->hasMany(Document::class, 'user_id', 'user_id');
+    }
+
+    /**
+     * Accesseur pour le nom complet
+     */
+    public function getNomCompletAttribute(): string
+    {
+        return $this->user->nom . ' ' . $this->user->prenom;
+    }
 }

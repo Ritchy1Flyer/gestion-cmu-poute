@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use App\Enums\Cotisations\EnumTypeCotisation;
 use App\Enums\Cotisations\PeriodiciteCotisation;
 use App\Models\Adherent;
+use Carbon\Carbon;
 
 class CotisationController extends Controller
 {
@@ -17,6 +18,16 @@ class CotisationController extends Controller
         $adherents = Adherent::with(['user', 'cotisations'])->get();
         return view('gerant.adherents.cotisation.index', compact('peridicites', 'adherents'));
     }
+
+    public function show($id)
+    {
+        $adherent = Adherent::with(['user', 'cotisations'])->findOrFail($id);
+        return response()->json([
+            'success' => true,
+            'adherent' => $adherent
+        ]);
+    }
+
 
     public function store(Request $request)
     {
@@ -37,7 +48,15 @@ class CotisationController extends Controller
         $validated['carnet_id'] = $adherent->carnet_id;
         $validated['date_paiement'] = now();
         $validated['typePaiement'] = EnumTypeCotisation::Gerant->value;
-        $validated['status'] = $validated['status'] ?? 'payé';
+
+        $periodicite = $validated['periodicite'];
+        $datePaiement = Carbon::parse($validated['date_paiement']);
+
+        if ($periodicite == 'Annuelle') {
+            $validated['date_expirationt'] = $datePaiement->copy()->addYear();
+        } else {
+            $validated['date_expirationt'] = $datePaiement->copy()->addMonths(6);
+        }
 
         Cotisation::create($validated);
         return redirect()->back()->with('success', 'Cotisation enregistrée avec succès.');

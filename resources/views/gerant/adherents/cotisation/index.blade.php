@@ -35,7 +35,7 @@
                                     <path d="M16 19h6" />
                                     <path d="M19 16v6" />
                                 </svg>
-                                Enregister Une Cotisations
+                                Enregister Une Cotisation
                             </a>
                             <a href="#" class="btn btn-primary btn-6 d-sm-none btn-icon" data-bs-toggle="modal"
                                 data-bs-target="#modal-users" aria-label="Creer un utilisateur">
@@ -327,8 +327,7 @@
                                             <th class="w-10">Type Paiement</th>
                                             <th class="w-10">Date de Cotisation</th>
                                             <th class="w-10">Status</th>
-                                            <th class="w-10">Nombre de Cotisation effectuer</th>
-                                            <th class="w-10">Actions</th>
+                                            <th class="w-1"></th>
                                         </tr>
                                     </thead>
                                     <tbody id="usersTableBody">
@@ -389,6 +388,7 @@
         {{-- END PAGE BODY --}}
 
         @include('layouts.composants.footer')
+        {{-- Formulaire de d'enregistrement de paiement --}}
     </div>
     <div class="modal modal-blur fade" id="modal-users" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
@@ -466,6 +466,55 @@
             </div>
         </div>
     </div>
+    {{-- fin de d'enregistrement de paiement --}}
+
+    {{-- Modal infos Cotisation --}}
+    <div class="modal modal-blur fade" id="modal-infos" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Informations Bénéficiaire</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Loader pendant le chargement -->
+                    <div class="text-center" id="loading-spinner">
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Chargement...</span>
+                        </div>
+                    </div>
+
+                    <!-- Contenu qui sera chargé dynamiquement -->
+                    <div id="adherent-content" style="display: none;">
+                        <h4 class="mb-3" id="adherent-title">
+                            Cotisations de <span id="adherent-nom-prenom"></span>
+                        </h4>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Périodicité</th>
+                                    <th>Montant</th>
+                                    <th>Date paiement</th>
+                                    <th>Date expiration</th>
+                                    <th>Type</th>
+
+                                </tr>
+                            </thead>
+                            <tbody id="cotisations-tbody">
+                                <!-- Les cotisations seront ajoutées ici -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Message d'erreur -->
+                    <div id="error-message" style="display: none;">
+                        <div class="alert alert-danger">Erreur lors du chargement des données.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{-- Fin Modal infos Cotisation --}}
 @endsection
 
 @section('scripts')
@@ -476,5 +525,88 @@
                 modal.show();
             @endif
         });
+    </script>
+    <script>
+        function loadAdherentInfo(adherentId) {
+            // Réinitialiser l'affichage
+            document.getElementById('loading-spinner').style.display = 'block';
+            document.getElementById('adherent-content').style.display = 'none';
+            document.getElementById('error-message').style.display = 'none';
+            // Requête AJAX
+            fetch(`/cotisations/${adherentId}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Remplir le nom dans le titre
+                        const nomComplet = `${data.adherent.user.nom || ''} ${data.adherent.user.prenom || ''}`.trim();
+                        document.getElementById('adherent-nom-prenom').textContent = nomComplet || 'Nom non disponible';
+
+                        // Remplir le tableau des cotisations
+                        const tbody = document.getElementById('cotisations-tbody');
+                        tbody.innerHTML = '';
+
+                        if (data.adherent.cotisations && data.adherent.cotisations.length > 0) {
+                            data.adherent.cotisations.forEach(cotisation => {
+                                const row = document.createElement('tr');
+
+                                // Formatage de la date
+                                let dateFormatee = 'N/A';
+                                if (cotisation.date_paiement) {
+                                    const date = new Date(cotisation.date_paiement);
+                                    dateFormatee = date.toLocaleDateString('fr-FR');
+                                }
+
+                                let dateExpiration = 'N/A';
+                                if (cotisation.date_expirationt) {
+                                    const date = new Date(cotisation.date_expirationt);
+                                    dateExpiration = date.toLocaleDateString('fr-FR');
+                                }
+
+
+
+                                // Formatage du montant
+                                const montantFormate = cotisation.montant ?
+                                    new Intl.NumberFormat('fr-FR').format(cotisation.montant) + ' F' : 'N/A';
+
+                                // Badge pour le statut
+                                // const badgeClass = cotisation.statut === 'payé' ? 'bg-success' : 'bg-danger';
+                                // const statutCapitalize = cotisation.statut ?
+                                //     cotisation.statut.charAt(0).toUpperCase() + cotisation.statut.slice(1) :
+                                //     'N/A';
+
+                                row.innerHTML = `
+                        <td>${cotisation.periodicite || 'N/A'}</td>
+                        <td>${montantFormate}</td>
+                        <td>${dateFormatee}</td>
+                        <td>${dateExpiration}</td>
+                        <td>${cotisation.typePaiement || 'N/A'}</td>
+                    `;
+                                tbody.appendChild(row);
+                            });
+                        } else {
+                            // Aucune cotisation
+                            const row = document.createElement('tr');
+                            row.innerHTML = '<td colspan="5" class="text-center">Aucune cotisation</td>';
+                            tbody.appendChild(row);
+                        }
+
+                        // Afficher le contenu et cacher le loader
+                        document.getElementById('loading-spinner').style.display = 'none';
+                        document.getElementById('adherent-content').style.display = 'block';
+                    }
+                })
+                .catch(error => {
+                    //console.error('Erreur:', error);
+                    document.getElementById('loading-spinner').style.display = 'none';
+                    document.getElementById('error-message').style.display = 'block';
+                });
+        }
     </script>
 @endsection

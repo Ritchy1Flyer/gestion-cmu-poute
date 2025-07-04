@@ -21,7 +21,7 @@
         </td>
         <td class="sort-date">
             @if ($lastCotisation)
-                @if ($lastCotisation->status === 'payé')
+                @if ($lastCotisation->statut === 'payé')
                     <span class="badge bg-success">Payé</span>
                 @else
                     <span class="badge bg-danger">Expiré</span>
@@ -30,24 +30,11 @@
                 <span class="badge bg-secondary">Aucune</span>
             @endif
         </td>
-        <td></td>
         <td>
-            <div class="btn-list flex-nowrap">
-                <div class="dropdown">
-                    <button class="btn dropdown-toggle align-text-top" data-bs-toggle="dropdown">Actions</button>
-                    <div class="dropdown-menu dropdown-menu-end">
-                        <a class="dropdown-item edit-user-btn text-success" href="#" data-bs-toggle="modal"
-                            data-bs-target="#modal-edit-user" data-id="{{ $adherent->id }}">
-                            Modifier
-                        </a>
-                        <form action="" method="POST" id="deleteForm">
-                            @csrf
-                            @method('DELETE')
-                            <button type="button" class="dropdown-item text-danger">Supprimer</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
+            <button type="button" class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#modal-infos"
+                data-adherent-id="{{ $adherent->id }}" onclick="loadAdherentInfo({{ $adherent->id }})">
+                Infos
+            </button>
         </td>
     </tr>
 @empty

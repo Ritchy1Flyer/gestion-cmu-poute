@@ -1,3 +1,12 @@
+@php
+    $dropdownRoutes = [
+        'attestations.index',
+        // 'lettres.index',
+        // 'bons.index',
+    ];
+
+    $isActive = collect($dropdownRoutes)->contains(fn($route) => request()->routeIs($route));
+@endphp
 <aside class="navbar navbar-vertical navbar-expand-lg" data-bs-theme="dark">
     <div class="container-fluid">
         <!-- BEGIN NAVBAR TOGGLER -->
@@ -1074,6 +1083,42 @@
                     </a>
                 </li>
 
+                <li class="nav-item dropdown {{ $isActive ? 'active show' : '' }}">
+                    <a class="nav-link dropdown-toggle {{ $isActive ? 'show' : '' }}" href="#"
+                        data-bs-toggle="dropdown" data-bs-auto-close="false" role="button"
+                        aria-expanded="false">
+                        <span
+                            class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/checkbox -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
+                                <path d="M9 11l3 3l8 -8" />
+                                <path d="M20 12v6a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h9" />
+                            </svg></span>
+                        <span class="nav-link-title">
+                            Gestion des Prestations
+                        </span>
+                    </a>
+
+                    <div class="dropdown-menu {{ $isActive ? 'show' : '' }}">
+                        <a class="dropdown-item {{ request()->routeIs('attestations.index') ? 'active' : '' }}"
+                            href="{{ route('attestations.index') }}">
+                            Attestation de Soins
+                        </a>
+                        <a class="dropdown-item" href="">
+                            Lettre de Garantie
+                            <span class="badge badge-sm bg-green-lt text-uppercase ms-auto">New</span>
+                        </a>
+
+                        <a class="dropdown-item" href="">
+                            Bon de Pharmacie
+                            <span class="badge badge-sm bg-green-lt text-uppercase ms-auto">New</span>
+                        </a>
+
+                    </div>
+
+                </li>
+
                 <li class="nav-item dropdown {{ request()->routeIs('') ? 'active' : '' }}">
                     <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"
                         data-bs-auto-close="false" role="button" aria-expanded="false">
@@ -1101,6 +1146,8 @@
                     </div>
 
                 </li>
+
+
 
                 <li class="nav-item dropdown {{ request()->routeIs('') ? 'active' : '' }}">
                     <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"

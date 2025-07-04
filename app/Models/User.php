@@ -59,13 +59,14 @@ class User extends Authenticatable
     //les differentes relations
     public function adherentPrincipal()
     {
-        return $this->hasOne(AdherentPrincipal::class);
+        return $this->hasMany(AdherentPrincipal::class);
     }
 
-    public function adherentSimple()
+    public function adherents()
     {
-        return $this->hasOne(Adherent::class);
+        return $this->hasMany(Adherent::class);
     }
+
 
     public function carnetsCrees() // pour le gérant
     {
@@ -75,5 +76,10 @@ class User extends Authenticatable
     public function cotisations()
     {
         return $this->hasMany(Cotisation::class);
+    }
+
+    public function documents()
+    {
+        return $this->hasMany(Document::class);
     }
 }

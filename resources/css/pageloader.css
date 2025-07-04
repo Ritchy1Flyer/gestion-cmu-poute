@@ -1,157 +1,154 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-   * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+body {
+    font-family: "Inter", -apple-system, system-ui, sans-serif;
+    overflow: hidden;
+}
 
-        body {
-            font-family: 'Inter', -apple-system, system-ui, sans-serif;
-            overflow: hidden;
-        }
+/* Page Loader */
+#page-loader {
+    position: fixed;
+    inset: 0;
+    /* background: linear-gradient(135deg, #0ca678 0%, #d63939 100%); */
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    flex-direction: column;
+}
 
-        /* Page Loader */
-        #page-loader {
-            position: fixed;
-            inset: 0;
-             background: linear-gradient(135deg, #0ca678 0%, #d63939 100%);
-            /*background-color: rgba(0, 0, 0, 0.4);  Overlay noir semi-transparent */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            flex-direction: column;
-        }
+/* Logo Container */
+.logo-container {
+    position: relative;
+    margin-bottom: 40px;
+}
 
-        /* Logo Container */
-        .logo-container {
-            position: relative;
-            margin-bottom: 40px;
-        }
+/* Medical Cross Icon */
+.medical-cross {
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-        /* Medical Cross Icon */
-        .medical-cross {
-            width: 80px;
-            height: 80px;
-            background: white;
-            border-radius: 50%;
-            position: relative;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+.cross-icon {
+    width: 40px;
+    height: 40px;
+    position: relative;
+}
 
-        .cross-icon {
-            width: 40px;
-            height: 40px;
-            position: relative;
-        }
+.cross-icon::before,
+.cross-icon::after {
+    content: "";
+    position: absolute;
+    background: #0ca678;
+    border-radius: 2px;
+}
 
-        .cross-icon::before,
-        .cross-icon::after {
-            content: '';
-            position: absolute;
-            background: #0ca678;
-            border-radius: 2px;
-        }
+.cross-icon::before {
+    width: 6px;
+    height: 32px;
+    top: 4px;
+    left: 17px;
+}
 
-        .cross-icon::before {
-            width: 6px;
-            height: 32px;
-            top: 4px;
-            left: 17px;
-        }
+.cross-icon::after {
+    width: 32px;
+    height: 6px;
+    top: 17px;
+    left: 4px;
+}
 
-        .cross-icon::after {
-            width: 32px;
-            height: 6px;
-            top: 17px;
-            left: 4px;
-        }
+/* Pulse Animation */
+.pulse-ring {
+    position: absolute;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    animation: pulse 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+}
 
-        /* Pulse Animation */
-        .pulse-ring {
-            position: absolute;
-            border: 3px solid rgba(255,255,255,0.3);
-            border-radius: 50%;
-            animation: pulse 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
-        }
+.pulse-ring:nth-child(1) {
+    width: 100px;
+    height: 100px;
+    animation-delay: 0s;
+}
 
-        .pulse-ring:nth-child(1) {
-            width: 100px;
-            height: 100px;
-            animation-delay: 0s;
-        }
+.pulse-ring:nth-child(2) {
+    width: 120px;
+    height: 120px;
+    animation-delay: 0.5s;
+}
 
-        .pulse-ring:nth-child(2) {
-            width: 120px;
-            height: 120px;
-            animation-delay: 0.5s;
-        }
+.pulse-ring:nth-child(3) {
+    width: 140px;
+    height: 140px;
+    animation-delay: 1s;
+}
 
-        .pulse-ring:nth-child(3) {
-            width: 140px;
-            height: 140px;
-            animation-delay: 1s;
-        }
+@keyframes pulse {
+    0% {
+        transform: scale(0.8);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
 
-        @keyframes pulse {
-            0% {
-                transform: scale(0.8);
-                opacity: 1;
-            }
-            100% {
-                transform: scale(1.4);
-                opacity: 0;
-            }
-        }
+/* Loading Text */
+.loading-text {
+    color: white;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
 
-        /* Loading Text */
-        .loading-text {
-            color: white;
-            font-size: 24px;
-            font-weight: 600;
-            margin-bottom: 20px;
-            letter-spacing: 0.5px;
-        }
+/* Progress Bar */
+.progress-container {
+    width: 280px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
 
-        /* Progress Bar */
-        .progress-container {
-            width: 280px;
-            height: 4px;
-            background: rgba(255,255,255,0.2);
-            border-radius: 2px;
-            overflow: hidden;
-            margin-bottom: 20px;
-        }
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #d63939, #34d399);
+    border-radius: 2px;
+    width: 0%;
+}
 
-        .progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, #d63939, #34D399);
-            border-radius: 2px;
-            width: 0%;
-        }
+/* Loading Steps */
+.loading-steps {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    text-align: center;
+    min-height: 20px;
+}
 
-        /* Loading Steps */
-        .loading-steps {
-            color: rgba(255,255,255,0.8);
-            font-size: 14px;
-            text-align: center;
-            min-height: 20px;
-        }
+/* Floating Elements */
+.floating-elements {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
 
-        /* Floating Elements */
-        .floating-elements {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-        }
-
-        .floating-element {
-            position: absolute;
-            color: rgba(255,255,255,0.1);
-            font-size: 20px;
-        }
-
-  
+.floating-element {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.1);
+    font-size: 20px;
+}

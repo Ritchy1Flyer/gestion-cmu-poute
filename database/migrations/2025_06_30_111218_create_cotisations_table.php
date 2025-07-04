@@ -25,7 +25,7 @@ return new class extends Migration
             $table->enum('typePaiement', $typePaiement);
             $table->decimal('montant', 10, 2);
             $table->date('date_paiement');
-            $table->string('status')->default('payé');
+            $table->date('date_expirationt');
             $table->timestamps();
         });
     }

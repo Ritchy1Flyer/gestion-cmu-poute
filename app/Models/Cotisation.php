@@ -15,7 +15,7 @@ class Cotisation extends Model
         'typePaiement',
         'montant',
         'date_paiement',
-        'status'
+        'date_expirationt'
     ];
 
     public function user()
@@ -38,8 +38,8 @@ class Cotisation extends Model
     {
         $datePaiement = Carbon::parse($this->date_paiement);
         $now = now();
-
-        $expiration = match ($this->periodicite) {
+        $periodicite = strtolower($this->periodicite);
+        $expiration = match ($periodicite) {
             'semestrielle' => $datePaiement->copy()->addMonths(6),
             'annuelle'     => $datePaiement->copy()->addYear(),
             default         => $datePaiement

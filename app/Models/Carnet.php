@@ -11,6 +11,11 @@ class Carnet extends Model
 
     protected $fillable = ['adherent_principal_id', 'date_creation', 'numero_carnet', 'date_expiration'];
 
+    protected $casts = [
+        'date_creation' => 'datetime',
+        'date_expiration' => 'datetime'
+
+    ];
     public function gerant()
     {
         return $this->belongsTo(User::class, 'gerant_id');
@@ -21,7 +26,7 @@ class Carnet extends Model
         return $this->belongsTo(AdherentPrincipal::class);
     }
 
-    public function adherentsSimples()
+    public function adherents()
     {
         return $this->hasMany(Adherent::class);
     }
@@ -34,7 +39,7 @@ class Carnet extends Model
     protected function status(): Attribute
     {
         return Attribute::get(function () {
-            return $this->adherentsSimples()->count() >= 3 ? 'actif' : 'inactif';
+            return $this->adherents()->count() >= 3 ? 'actif' : 'inactif';
         });
     }
 }
