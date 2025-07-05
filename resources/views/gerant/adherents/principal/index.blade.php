@@ -13,6 +13,14 @@
 
 @section('scripts')
     <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            @if ($errors->any())
+                var modal = new bootstrap.Modal(document.getElementById('modal-create-adherent'));
+                modal.show();
+            @endif
+        });
+    </script>
+    <script>
         // Scripts pour les notifications et interactions
         document.addEventListener('livewire:init', () => {
             Livewire.on('filters-reset', () => {
@@ -65,7 +73,7 @@
 
 
 
-    @push('styles')
+    {{-- @push('styles')
         <style>
             .btn-ghost {
                 background: none;
@@ -82,7 +90,7 @@
                 display: block;
             }
         </style>
-    @endpush
+    @endpush --}}
 
     @include('gerant.adherents.principal.components.scripts')
 @endsection

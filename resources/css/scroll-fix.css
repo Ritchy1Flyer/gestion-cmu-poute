@@ -1,0 +1,79 @@
+/* SOLUTION GLOBALE POUR LE SCROLL BLOQUÉ */
+/* Force le scroll sur toute l'application */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    overflow-y: scroll !important;
+    overflow-x: hidden !important;
+    height: 100% !important;
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Empêcher Bootstrap de bloquer le scroll */
+body.modal-open {
+    overflow-y: auto !important;
+    padding-right: 0 !important;
+}
+
+/* Corrections pour les dropdowns */
+.dropdown-menu {
+    position: absolute !important;
+    z-index: 1000 !important;
+}
+
+/* Corrections pour les modals */
+.modal {
+    overflow-y: auto !important;
+}
+
+.modal-backdrop {
+    position: fixed !important;
+}
+
+/* Corrections pour Livewire */
+[wire\:loading] {
+    overflow: visible !important;
+}
+
+/* Force le scroll sur les conteneurs principaux */
+.page,
+.container,
+.container-fluid,
+main,
+.main-content {
+    overflow-y: visible !important;
+    height: auto !important;
+}
+
+/* Corrections d'urgence */
+.scroll-blocked {
+    overflow-y: auto !important;
+    padding-right: 0 !important;
+}
+
+/* Animation de scroll fluide */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+/* Corrections pour les écrans tactiles */
+@media (hover: none) and (pointer: coarse) {
+    body {
+        -webkit-overflow-scrolling: touch;
+        overflow-scrolling: touch;
+    }
+}

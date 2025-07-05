@@ -16,8 +16,8 @@
             <!-- Page title actions -->
             <div class="col-auto ms-auto d-print-none">
                 <div class="d-flex gap-2">
-                    <!-- Recherche rapide avec fix -->
-                    <div class="input-group input-group-flat position-relative livewire-dropdown-fix">
+                    <!-- Recherche rapide -->
+                    <div class="input-group input-group-flat position-relative">
                         <span class="input-group-text">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -32,13 +32,12 @@
                             <kbd>Ctrl+K</kbd>
                         </span>
 
-                        <!-- Suggestions de recherche avec fix -->
+                        <!-- Suggestions de recherche -->
                         @if ($showSuggestions && count($suggestions) > 0)
-                            <div class="dropdown-menu show"
-                                style="position: absolute; top: 100%; left: 0; right: 0; z-index: 1000; max-height: 250px; overflow-y: auto;">
+                            <div class="dropdown-menu show position-absolute w-100" style="top: 100%; z-index: 1000;">
                                 @foreach ($suggestions as $suggestion)
                                     <button class="dropdown-item"
-                                        wire:click="selectSuggestion({{ json_encode($suggestion) }})" type="button">
+                                        wire:click="selectSuggestion({{ json_encode($suggestion) }})">
                                         <strong>{{ $suggestion['name'] }}</strong><br>
                                         <small class="text-muted">{{ $suggestion['code'] }} -
                                             {{ $suggestion['carnet'] }}</small>
@@ -62,10 +61,9 @@
                         @endif
                     </button>
 
-                    <!-- Export avec fix -->
-                    <div class="dropdown livewire-dropdown-fix">
-                        <button class="btn btn-outline-success dropdown-toggle" data-bs-toggle="dropdown"
-                            data-bs-auto-close="outside">
+                    <!-- Export -->
+                    <div class="dropdown">
+                        <button class="btn btn-outline-success dropdown-toggle" data-bs-toggle="dropdown">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round" class="icon me-1">

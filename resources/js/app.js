@@ -16,8 +16,8 @@ import "jsvectormap/dist/maps/world.js";
 import "jsvectormap/dist/maps/world-merc.js";
 import "./toast";
 import "./deleteConfirmation";
-// import "./beneficiaire/dropdown-scroll-fix";
 //import './pageLoader';
+import "./scroll-fix";
 
 // ================================
 // CONFIGURATION GLOBALE
@@ -31,9 +31,6 @@ window.bootstrap = {
     Popover,
     // Ajoutez ici les autres composants si nécessaire
 };
-
-// Rendre Alpine disponible globalement
-window.Alpine = Alpine;
 
 // Fonction pour réinitialiser un dropdown spécifique
 window.reinitializeDropdown = function (element) {

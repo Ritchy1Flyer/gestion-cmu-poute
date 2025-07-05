@@ -1,7 +1,7 @@
 @if ($showFilters)
     <div class="row mb-4">
         <div class="col-12">
-            <div class="card livewire-dropdown-fix">
+            <div class="card">
                 <div class="card-header">
                     <h3 class="card-title">Filtres avancés</h3>
                     <div class="card-actions">
@@ -18,20 +18,18 @@
                 </div>
                 <div class="card-body">
                     <div class="row g-3">
-                        <!-- Filtre par carnet avec fix -->
+                        <!-- Filtre par carnet -->
                         <div class="col-md-4">
                             <label class="form-label">Carnet</label>
-                            <div class="dropdown livewire-dropdown-fix">
-                                <select class="form-select" wire:model.live="filterCarnet" data-bs-auto-close="outside">
-                                    <option value="">Tous les carnets</option>
-                                    @foreach ($carnets as $carnet)
-                                        <option value="{{ $carnet->id }}">
-                                            {{ $carnet->numero_carnet }} - {{ $carnet->adherentPrincipal->user->nom }}
-                                            {{ $carnet->adherentPrincipal->user->prenom }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
+                            <select class="form-select" wire:model.live="filterCarnet">
+                                <option value="">Tous les carnets</option>
+                                @foreach ($carnets as $carnet)
+                                    <option value="{{ $carnet->id }}">
+                                        {{ $carnet->numero_carnet }} - {{ $carnet->adherentPrincipal->user->nom }}
+                                        {{ $carnet->adherentPrincipal->user->prenom }}
+                                    </option>
+                                @endforeach
+                            </select>
                         </div>
 
                         <!-- Date d'inscription -->

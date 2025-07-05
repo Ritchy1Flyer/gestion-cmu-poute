@@ -5,13 +5,13 @@
     <div class="page-body">
         <div class="container-xl">
             <!-- Statistiques -->
-            @include('gerant.adherents.beneficiaires.components.livewire.stats-cards', ['stats' => $stats])
+            @include('gerant.adherents.beneficiaires.components.livewire.stat-cards', ['stats' => $stats])
 
             <!-- Filtres -->
             @include('gerant.adherents.beneficiaires.components.livewire.filters', ['carnets' => $carnets])
 
             <!-- Tableau -->
-            @include('gerant.adherents.beneficiaires.components.livewire.table', [
+            @include('gerant.adherents.beneficiaires.components.livewire.tables', [
                 'beneficiaires' => $beneficiaires,
             ])
         </div>
