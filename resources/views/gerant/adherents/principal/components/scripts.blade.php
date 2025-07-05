@@ -29,33 +29,7 @@
         initPhoneFormatting();
     }
 
-    function setupEventListeners() {
-        // Recherche en temps réel
-        const searchInput = document.getElementById('globalSearch');
-        if (searchInput) {
-            searchInput.addEventListener('input', function() {
-                clearTimeout(searchTimeout);
-                searchTimeout = setTimeout(() => {
-                    performSearch(this.value);
-                }, 300);
-            });
-        }
 
-        // Filtres
-        ['statusFilter', 'carnetTypeFilter', 'dateFrom', 'dateTo', 'ageMin', 'ageMax', 'perPageSelect'].forEach(id => {
-            const element = document.getElementById(id);
-            if (element) {
-                element.addEventListener('change', applyFilters);
-            }
-        });
-
-        // Gestion des checkboxes
-        document.addEventListener('change', function(e) {
-            if (e.target.classList.contains('row-checkbox')) {
-                updateSelectedAdherents();
-            }
-        });
-    }
 
     // Gestion des étapes du formulaire
     function changeStep(direction) {
@@ -135,85 +109,6 @@
 
             e.target.value = formatted;
         });
-    }
-
-    // Recherche et filtres
-    function performSearch(term) {
-        if (term.length < 2) {
-            hideSearchSuggestions();
-            if (term.length === 0) applyFilters();
-            return;
-        }
-
-        // Afficher les suggestions
-        showSearchSuggestions(term);
-        applyFilters();
-    }
-
-    function showSearchSuggestions(term) {
-        // Simuler des suggestions (à remplacer par un appel AJAX)
-        const suggestions = [{
-                name: 'Jean Dupont',
-                email: 'jean@example.com'
-            },
-            {
-                name: 'Marie Martin',
-                email: 'marie@example.com'
-            }
-        ].filter(item =>
-            item.name.toLowerCase().includes(term.toLowerCase()) ||
-            item.email.toLowerCase().includes(term.toLowerCase())
-        );
-
-        const suggestionsContainer = document.getElementById('searchSuggestions');
-        if (suggestions.length > 0) {
-            suggestionsContainer.innerHTML = suggestions.map(item =>
-                `<a class="dropdown-item" href="#" onclick="selectSuggestion('${item.name}')">
-                <div class="d-flex justify-content-between">
-                    <span>${item.name}</span>
-                    <small class="text-muted">${item.email}</small>
-                </div>
-            </a>`
-            ).join('');
-            suggestionsContainer.style.display = 'block';
-        } else {
-            hideSearchSuggestions();
-        }
-    }
-
-    function hideSearchSuggestions() {
-        const suggestionsContainer = document.getElementById('searchSuggestions');
-        if (suggestionsContainer) {
-            suggestionsContainer.style.display = 'none';
-        }
-    }
-
-    function selectSuggestion(name) {
-        document.getElementById('globalSearch').value = name;
-        hideSearchSuggestions();
-        applyFilters();
-    }
-
-    function applyFilters() {
-        showLoading(true);
-
-        const formData = new FormData();
-        formData.append('search', document.getElementById('globalSearch').value);
-        formData.append('status', document.getElementById('statusFilter').value);
-        formData.append('carnet_type', document.getElementById('carnetTypeFilter').value);
-        formData.append('date_from', document.getElementById('dateFrom').value);
-        formData.append('date_to', document.getElementById('dateTo').value);
-        formData.append('age_min', document.getElementById('ageMin').value);
-        formData.append('age_max', document.getElementById('ageMax').value);
-        formData.append('per_page', document.getElementById('perPageSelect').value);
-        formData.append('sort_column', currentSort.column);
-        formData.append('sort_direction', currentSort.direction);
-
-        // Simuler un appel AJAX (à remplacer par un vrai appel)
-        setTimeout(() => {
-            showLoading(false);
-            showNotification('Filtres appliqués avec succès', 'success');
-        }, 1000);
     }
 
     function resetFilters() {
@@ -379,25 +274,6 @@
         showNotification('Génération de la carte en cours...', 'info');
     }
 
-    function sendCredentials(id) {
-        fetch(`/adherents/${id}/send-credentials`, {
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    showNotification('Identifiants envoyés par email', 'success');
-                } else {
-                    showNotification('Erreur lors de l\'envoi', 'error');
-                }
-            })
-            .catch(error => {
-                showNotification('Erreur lors de l\'envoi', 'error');
-            });
-    }
 
     // Export de données
     function exportData(format) {
@@ -485,22 +361,7 @@
         }
     }
 
-    // Sauvegarde des filtres
-    function saveFilters() {
-        const filters = {
-            search: document.getElementById('globalSearch').value,
-            status: document.getElementById('statusFilter').value,
-            carnet_type: document.getElementById('carnetTypeFilter').value,
-            date_from: document.getElementById('dateFrom').value,
-            date_to: document.getElementById('dateTo').value,
-            age_min: document.getElementById('ageMin').value,
-            age_max: document.getElementById('ageMax').value,
-            per_page: document.getElementById('perPageSelect').value
-        };
 
-        localStorage.setItem('adherents_filters', JSON.stringify(filters));
-        showNotification('Filtres sauvegardés', 'success');
-    }
 
     function loadSavedFilters() {
         const savedFilters = localStorage.getItem('adherents_filters');

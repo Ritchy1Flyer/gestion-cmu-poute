@@ -18,37 +18,37 @@
 
     <div class="page">
 
-        @if(auth()->user()->hasProfil(Profil::Admin))
+        @if (auth()->user()->hasProfil(Profil::Admin))
             @include('layouts.composants.sidebar-admin')
             @include('layouts.composants.navbar-admin')
         @endif
 
-        @if(auth()->user()->hasProfil(Profil::Gerant))
+        @if (auth()->user()->hasProfil(Profil::Gerant))
             @include('layouts.composants.gerant.sidebar-gerant')
             @include('layouts.composants.gerant.navbar-gerant')
         @endif
 
-        @if(auth()->user()->hasProfil(Profil::President))
+        @if (auth()->user()->hasProfil(Profil::President))
             @include('layouts.composants.president.sidebar-president')
             @include('layouts.composants.president.navbar-president')
         @endif
 
-        @if(auth()->user()->hasProfil(Profil::VicePresident))
+        @if (auth()->user()->hasProfil(Profil::VicePresident))
             @include('layouts.composants.viceprecident.sidebar-vice-president')
             @include('layouts.composants.viceprecident.navbar-vice-president')
         @endif
 
 
-        @if(auth()->user()->hasProfil(Profil::Eleve))
+        @if (auth()->user()->hasProfil(Profil::Eleve))
             <div>Bievenu l'eleves</div>
         @endif
 
-        @if(auth()->user()->hasProfil(Profil::AdherantPrincipal))
+        @if (auth()->user()->hasProfil(Profil::AdherantPrincipal))
             @include('layouts.composants.adherant.sidebar-adherant-principal')
             @include('layouts.composants.adherant.navbar-adherant-principal')
         @endif
 
-        @if(auth()->user()->hasProfil(Profil::Default))
+        @if (auth()->user()->hasProfil(Profil::Default))
             <div>Bienvenu le Participant</div>
         @endif
 
@@ -60,8 +60,9 @@
                 <button class="toast-close" onclick="closeToast()">&times;</button>
                 <div class="toast-content">
                     <div class="toast-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                            stroke-linejoin="round">
                             <path class="checkmark-animation" d="M5 12l5 5l10 -10" />
                         </svg>
                     </div>
@@ -70,8 +71,8 @@
             </div>
         @endif
 
-    {{-- animation de chargment de la page --}}
-    @include('layouts.composants.page.pageloader')
+        {{-- animation de chargment de la page --}}
+        {{-- @include('layouts.composants.page.pageloader') --}}
 
         @yield('contenu')
 
@@ -232,29 +233,32 @@
 
                             <label class="form-check">
                                 <div class="form-selectgroup-item">
-                                    <input type="radio" name="theme-font" value="sans-serif" class="form-check-input"
-                                        checked />
+                                    <input type="radio" name="theme-font" value="sans-serif"
+                                        class="form-check-input" checked />
                                     <div class="form-check-label">Sans-serif</div>
                                 </div>
                             </label>
 
                             <label class="form-check">
                                 <div class="form-selectgroup-item">
-                                    <input type="radio" name="theme-font" value="serif" class="form-check-input" />
+                                    <input type="radio" name="theme-font" value="serif"
+                                        class="form-check-input" />
                                     <div class="form-check-label">Serif</div>
                                 </div>
                             </label>
 
                             <label class="form-check">
                                 <div class="form-selectgroup-item">
-                                    <input type="radio" name="theme-font" value="monospace" class="form-check-input" />
+                                    <input type="radio" name="theme-font" value="monospace"
+                                        class="form-check-input" />
                                     <div class="form-check-label">Monospace</div>
                                 </div>
                             </label>
 
                             <label class="form-check">
                                 <div class="form-selectgroup-item">
-                                    <input type="radio" name="theme-font" value="comic" class="form-check-input" />
+                                    <input type="radio" name="theme-font" value="comic"
+                                        class="form-check-input" />
                                     <div class="form-check-label">Comic</div>
                                 </div>
                             </label>
@@ -270,7 +274,8 @@
 
                             <label class="form-check">
                                 <div class="form-selectgroup-item">
-                                    <input type="radio" name="theme-base" value="slate" class="form-check-input" />
+                                    <input type="radio" name="theme-base" value="slate"
+                                        class="form-check-input" />
                                     <div class="form-check-label">Slate</div>
                                 </div>
                             </label>
@@ -285,21 +290,24 @@
 
                             <label class="form-check">
                                 <div class="form-selectgroup-item">
-                                    <input type="radio" name="theme-base" value="zinc" class="form-check-input" />
+                                    <input type="radio" name="theme-base" value="zinc"
+                                        class="form-check-input" />
                                     <div class="form-check-label">Zinc</div>
                                 </div>
                             </label>
 
                             <label class="form-check">
                                 <div class="form-selectgroup-item">
-                                    <input type="radio" name="theme-base" value="neutral" class="form-check-input" />
+                                    <input type="radio" name="theme-base" value="neutral"
+                                        class="form-check-input" />
                                     <div class="form-check-label">Neutral</div>
                                 </div>
                             </label>
 
                             <label class="form-check">
                                 <div class="form-selectgroup-item">
-                                    <input type="radio" name="theme-base" value="stone" class="form-check-input" />
+                                    <input type="radio" name="theme-base" value="stone"
+                                        class="form-check-input" />
                                     <div class="form-check-label">Stone</div>
                                 </div>
                             </label>
@@ -317,36 +325,40 @@
 
                             <label class="form-check">
                                 <div class="form-selectgroup-item">
-                                    <input type="radio" name="theme-radius" value="0" class="form-check-input" />
+                                    <input type="radio" name="theme-radius" value="0"
+                                        class="form-check-input" />
                                     <div class="form-check-label">0</div>
                                 </div>
                             </label>
 
                             <label class="form-check">
                                 <div class="form-selectgroup-item">
-                                    <input type="radio" name="theme-radius" value="0.5" class="form-check-input" />
+                                    <input type="radio" name="theme-radius" value="0.5"
+                                        class="form-check-input" />
                                     <div class="form-check-label">0.5</div>
                                 </div>
                             </label>
 
                             <label class="form-check">
                                 <div class="form-selectgroup-item">
-                                    <input type="radio" name="theme-radius" value="1" class="form-check-input"
-                                        checked />
+                                    <input type="radio" name="theme-radius" value="1"
+                                        class="form-check-input" checked />
                                     <div class="form-check-label">1</div>
                                 </div>
                             </label>
 
                             <label class="form-check">
                                 <div class="form-selectgroup-item">
-                                    <input type="radio" name="theme-radius" value="1.5" class="form-check-input" />
+                                    <input type="radio" name="theme-radius" value="1.5"
+                                        class="form-check-input" />
                                     <div class="form-check-label">1.5</div>
                                 </div>
                             </label>
 
                             <label class="form-check">
                                 <div class="form-selectgroup-item">
-                                    <input type="radio" name="theme-radius" value="2" class="form-check-input" />
+                                    <input type="radio" name="theme-radius" value="2"
+                                        class="form-check-input" />
                                     <div class="form-check-label">2</div>
                                 </div>
                             </label>
@@ -358,18 +370,18 @@
                 <div class="mt-auto space-y">
                     <button type="button" class="btn w-100" id="reset-changes">
                         <!-- Download SVG icon from http://tabler.io/icons/icon/rotate -->
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                            class="icon icon-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" class="icon icon-1">
                             <path d="M19.95 11a8 8 0 1 0 -.5 4m.5 5v-5h-5" />
                         </svg>
                         Reset changes
                     </button>
                     <a href="#" class="btn btn-primary w-100" data-bs-dismiss="offcanvas">
                         <!-- Download SVG icon from http://tabler.io/icons/icon/settings -->
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                            class="icon icon-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" class="icon icon-1">
                             <path
                                 d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" />
                             <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
@@ -385,10 +397,10 @@
     <!-- BEGIN PAGE SCRIPTS -->
 
 
-   
+
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
             window.tabler_chart = window.tabler_chart || {};
             window.ApexCharts && (window.tabler_chart["chart-visitors"] = new ApexCharts(document.getElementById(
                 'chart-visitors'), {
@@ -462,58 +474,58 @@
     </script>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
             window.tabler_chart = window.tabler_chart || {};
             window.ApexCharts && (window.tabler_chart["chart-active-users-3"] = new ApexCharts(document
                 .getElementById('chart-active-users-3'), {
-                chart: {
-                    type: "radialBar",
-                    fontFamily: 'inherit',
-                    height: 192,
-                    sparkline: {
-                        enabled: true
-                    },
-                    animations: {
-                        enabled: false
-                    },
-                },
-                plotOptions: {
-                    radialBar: {
-                        startAngle: -120,
-                        endAngle: 120,
-                        hollow: {
-                            margin: 16,
-                            size: "50%"
+                    chart: {
+                        type: "radialBar",
+                        fontFamily: 'inherit',
+                        height: 192,
+                        sparkline: {
+                            enabled: true
                         },
-                        dataLabels: {
-                            show: true,
-                            value: {
-                                offsetY: -8,
-                                fontSize: '24px',
-                            }
+                        animations: {
+                            enabled: false
                         },
                     },
-                },
-                series: [78],
-                labels: [""],
-                tooltip: {
-                    theme: 'dark'
-                },
-                grid: {
-                    strokeDashArray: 4,
-                },
-                colors: [
-                    'color-mix(in srgb, transparent, var(--tblr-primary) 100%)'
-                ],
-                legend: {
-                    show: false,
-                },
-            })).render();
+                    plotOptions: {
+                        radialBar: {
+                            startAngle: -120,
+                            endAngle: 120,
+                            hollow: {
+                                margin: 16,
+                                size: "50%"
+                            },
+                            dataLabels: {
+                                show: true,
+                                value: {
+                                    offsetY: -8,
+                                    fontSize: '24px',
+                                }
+                            },
+                        },
+                    },
+                    series: [78],
+                    labels: [""],
+                    tooltip: {
+                        theme: 'dark'
+                    },
+                    grid: {
+                        strokeDashArray: 4,
+                    },
+                    colors: [
+                        'color-mix(in srgb, transparent, var(--tblr-primary) 100%)'
+                    ],
+                    legend: {
+                        show: false,
+                    },
+                })).render();
         });
     </script>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
             window.tabler_chart = window.tabler_chart || {};
             window.ApexCharts && (window.tabler_chart["chart-revenue-bg"] = new ApexCharts(document.getElementById(
                 'chart-revenue-bg'), {
@@ -591,7 +603,7 @@
     </script>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
             window.tabler_chart = window.tabler_chart || {};
             window.ApexCharts && (window.tabler_chart["chart-new-clients"] = new ApexCharts(document.getElementById(
                 'chart-new-clients'), {
@@ -663,78 +675,78 @@
     </script>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
             window.tabler_chart = window.tabler_chart || {};
             window.ApexCharts && (window.tabler_chart["chart-active-users"] = new ApexCharts(document
                 .getElementById('chart-active-users'), {
-                chart: {
-                    type: "bar",
-                    fontFamily: 'inherit',
-                    height: 40,
-                    sparkline: {
-                        enabled: true
+                    chart: {
+                        type: "bar",
+                        fontFamily: 'inherit',
+                        height: 40,
+                        sparkline: {
+                            enabled: true
+                        },
+                        animations: {
+                            enabled: false
+                        },
                     },
-                    animations: {
-                        enabled: false
+                    plotOptions: {
+                        bar: {
+                            columnWidth: '50%',
+                        }
                     },
-                },
-                plotOptions: {
-                    bar: {
-                        columnWidth: '50%',
-                    }
-                },
-                dataLabels: {
-                    enabled: false,
-                },
-                series: [{
-                    name: "Profits",
-                    data: [37, 35, 44, 28, 36, 24, 65, 31, 37, 39, 62, 51, 35, 41, 35, 27, 93,
-                        53, 61, 27, 54, 43, 19, 46, 39, 62, 51, 35, 41, 67
-                    ]
-                }],
-                tooltip: {
-                    theme: 'dark'
-                },
-                grid: {
-                    strokeDashArray: 4,
-                },
-                xaxis: {
-                    labels: {
-                        padding: 0,
+                    dataLabels: {
+                        enabled: false,
                     },
+                    series: [{
+                        name: "Profits",
+                        data: [37, 35, 44, 28, 36, 24, 65, 31, 37, 39, 62, 51, 35, 41, 35, 27, 93,
+                            53, 61, 27, 54, 43, 19, 46, 39, 62, 51, 35, 41, 67
+                        ]
+                    }],
                     tooltip: {
-                        enabled: false
+                        theme: 'dark'
                     },
-                    axisBorder: {
+                    grid: {
+                        strokeDashArray: 4,
+                    },
+                    xaxis: {
+                        labels: {
+                            padding: 0,
+                        },
+                        tooltip: {
+                            enabled: false
+                        },
+                        axisBorder: {
+                            show: false,
+                        },
+                        type: 'datetime',
+                    },
+                    yaxis: {
+                        labels: {
+                            padding: 4
+                        },
+                    },
+                    labels: [
+                        '2020-06-21', '2020-06-22', '2020-06-23', '2020-06-24', '2020-06-25',
+                        '2020-06-26', '2020-06-27', '2020-06-28', '2020-06-29', '2020-06-30',
+                        '2020-07-01', '2020-07-02', '2020-07-03', '2020-07-04', '2020-07-05',
+                        '2020-07-06', '2020-07-07', '2020-07-08', '2020-07-09', '2020-07-10',
+                        '2020-07-11', '2020-07-12', '2020-07-13', '2020-07-14', '2020-07-15',
+                        '2020-07-16', '2020-07-17', '2020-07-18', '2020-07-19', '2020-07-20'
+                    ],
+                    colors: [
+                        'color-mix(in srgb, transparent, var(--tblr-primary) 100%)'
+                    ],
+                    legend: {
                         show: false,
                     },
-                    type: 'datetime',
-                },
-                yaxis: {
-                    labels: {
-                        padding: 4
-                    },
-                },
-                labels: [
-                    '2020-06-21', '2020-06-22', '2020-06-23', '2020-06-24', '2020-06-25',
-                    '2020-06-26', '2020-06-27', '2020-06-28', '2020-06-29', '2020-06-30',
-                    '2020-07-01', '2020-07-02', '2020-07-03', '2020-07-04', '2020-07-05',
-                    '2020-07-06', '2020-07-07', '2020-07-08', '2020-07-09', '2020-07-10',
-                    '2020-07-11', '2020-07-12', '2020-07-13', '2020-07-14', '2020-07-15',
-                    '2020-07-16', '2020-07-17', '2020-07-18', '2020-07-19', '2020-07-20'
-                ],
-                colors: [
-                    'color-mix(in srgb, transparent, var(--tblr-primary) 100%)'
-                ],
-                legend: {
-                    show: false,
-                },
-            })).render();
+                })).render();
         });
     </script>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
             window.tabler_chart = window.tabler_chart || {};
             window.ApexCharts && (window.tabler_chart["chart-mentions"] = new ApexCharts(document.getElementById(
                 'chart-mentions'), {
@@ -833,7 +845,7 @@
 
     <script>
         window.tabler_map_vector = window.tabler_map_vector || {};
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
             const map = window.tabler_map_vector["map-world"] = new jsVectorMap({
                 selector: '#map-world',
                 map: 'world',
@@ -1056,392 +1068,392 @@
     </script>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
 
             window.tabler_chart = window.tabler_chart || {};
 
 
             window.ApexCharts && (window.tabler_chart["sparkline-activity"] = new ApexCharts(document
                 .getElementById('sparkline-activity'), {
-                chart: {
-                    type: "radialBar",
-                    fontFamily: 'inherit',
-                    height: 40,
+                    chart: {
+                        type: "radialBar",
+                        fontFamily: 'inherit',
+                        height: 40,
 
-                    width: 40,
+                        width: 40,
 
-                    animations: {
-                        enabled: false
-                    },
-                    sparkline: {
-                        enabled: true
-                    },
-                },
-                tooltip: {
-                    enabled: false,
-                },
-
-                plotOptions: {
-                    radialBar: {
-                        hollow: {
-                            margin: 0,
-                            size: '75%'
+                        animations: {
+                            enabled: false
                         },
-                        track: {
-                            margin: 0
+                        sparkline: {
+                            enabled: true
                         },
-                        dataLabels: {
-                            show: false
+                    },
+                    tooltip: {
+                        enabled: false,
+                    },
+
+                    plotOptions: {
+                        radialBar: {
+                            hollow: {
+                                margin: 0,
+                                size: '75%'
+                            },
+                            track: {
+                                margin: 0
+                            },
+                            dataLabels: {
+                                show: false
+                            }
                         }
-                    }
-                },
+                    },
 
 
 
 
 
-                colors: ['var(--tblr-primary)'],
-                series: [35],
+                    colors: ['var(--tblr-primary)'],
+                    series: [35],
 
-            })).render();
+                })).render();
         });
     </script>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
             window.tabler_chart = window.tabler_chart || {};
             window.ApexCharts && (window.tabler_chart["chart-development-activity"] = new ApexCharts(document
                 .getElementById('chart-development-activity'), {
-                chart: {
-                    type: "area",
-                    fontFamily: 'inherit',
-                    height: 192,
-                    sparkline: {
-                        enabled: true
+                    chart: {
+                        type: "area",
+                        fontFamily: 'inherit',
+                        height: 192,
+                        sparkline: {
+                            enabled: true
+                        },
+                        animations: {
+                            enabled: false
+                        },
                     },
-                    animations: {
-                        enabled: false
+                    dataLabels: {
+                        enabled: false,
                     },
-                },
-                dataLabels: {
-                    enabled: false,
-                },
-                fill: {
-                    colors: [
-                        'color-mix(in srgb, transparent, var(--tblr-primary) 16%)',
-                        'color-mix(in srgb, transparent, var(--tblr-primary) 16%)',
-                    ],
-                    type: 'solid'
-                },
-                stroke: {
-                    width: 2,
-                    lineCap: "round",
-                    curve: "smooth",
-                },
-                series: [{
-                    name: "Purchases",
-                    data: [3, 5, 4, 6, 7, 5, 6, 8, 24, 7, 12, 5, 6, 3, 8, 4, 14, 30, 17, 19, 15,
-                        14, 25, 32, 40, 55, 60, 48, 52, 70
-                    ]
-                }],
-                tooltip: {
-                    theme: 'dark'
-                },
-                grid: {
-                    strokeDashArray: 4,
-                },
-                xaxis: {
-                    labels: {
-                        padding: 0,
+                    fill: {
+                        colors: [
+                            'color-mix(in srgb, transparent, var(--tblr-primary) 16%)',
+                            'color-mix(in srgb, transparent, var(--tblr-primary) 16%)',
+                        ],
+                        type: 'solid'
                     },
+                    stroke: {
+                        width: 2,
+                        lineCap: "round",
+                        curve: "smooth",
+                    },
+                    series: [{
+                        name: "Purchases",
+                        data: [3, 5, 4, 6, 7, 5, 6, 8, 24, 7, 12, 5, 6, 3, 8, 4, 14, 30, 17, 19, 15,
+                            14, 25, 32, 40, 55, 60, 48, 52, 70
+                        ]
+                    }],
                     tooltip: {
-                        enabled: false
+                        theme: 'dark'
                     },
-                    axisBorder: {
+                    grid: {
+                        strokeDashArray: 4,
+                    },
+                    xaxis: {
+                        labels: {
+                            padding: 0,
+                        },
+                        tooltip: {
+                            enabled: false
+                        },
+                        axisBorder: {
+                            show: false,
+                        },
+                        type: 'datetime',
+                    },
+                    yaxis: {
+                        labels: {
+                            padding: 4
+                        },
+                    },
+                    labels: [
+                        '2020-06-21', '2020-06-22', '2020-06-23', '2020-06-24', '2020-06-25',
+                        '2020-06-26', '2020-06-27', '2020-06-28', '2020-06-29', '2020-06-30',
+                        '2020-07-01', '2020-07-02', '2020-07-03', '2020-07-04', '2020-07-05',
+                        '2020-07-06', '2020-07-07', '2020-07-08', '2020-07-09', '2020-07-10',
+                        '2020-07-11', '2020-07-12', '2020-07-13', '2020-07-14', '2020-07-15',
+                        '2020-07-16', '2020-07-17', '2020-07-18', '2020-07-19', '2020-07-20'
+                    ],
+                    colors: [
+                        'color-mix(in srgb, transparent, var(--tblr-primary) 100%)'
+                    ],
+                    legend: {
                         show: false,
                     },
-                    type: 'datetime',
-                },
-                yaxis: {
-                    labels: {
-                        padding: 4
+                    point: {
+                        show: false
                     },
-                },
-                labels: [
-                    '2020-06-21', '2020-06-22', '2020-06-23', '2020-06-24', '2020-06-25',
-                    '2020-06-26', '2020-06-27', '2020-06-28', '2020-06-29', '2020-06-30',
-                    '2020-07-01', '2020-07-02', '2020-07-03', '2020-07-04', '2020-07-05',
-                    '2020-07-06', '2020-07-07', '2020-07-08', '2020-07-09', '2020-07-10',
-                    '2020-07-11', '2020-07-12', '2020-07-13', '2020-07-14', '2020-07-15',
-                    '2020-07-16', '2020-07-17', '2020-07-18', '2020-07-19', '2020-07-20'
-                ],
-                colors: [
-                    'color-mix(in srgb, transparent, var(--tblr-primary) 100%)'
-                ],
-                legend: {
-                    show: false,
-                },
-                point: {
-                    show: false
-                },
-            })).render();
+                })).render();
         });
     </script>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
 
             window.tabler_chart = window.tabler_chart || {};
 
 
             window.ApexCharts && (window.tabler_chart["sparkline-bounce-rate-1"] = new ApexCharts(document
                 .getElementById('sparkline-bounce-rate-1'), {
-                chart: {
-                    type: "line",
-                    fontFamily: 'inherit',
-                    height: 24,
+                    chart: {
+                        type: "line",
+                        fontFamily: 'inherit',
+                        height: 24,
 
-                    animations: {
-                        enabled: false
+                        animations: {
+                            enabled: false
+                        },
+                        sparkline: {
+                            enabled: true
+                        },
                     },
-                    sparkline: {
-                        enabled: true
+                    tooltip: {
+                        enabled: false,
                     },
-                },
-                tooltip: {
-                    enabled: false,
-                },
 
 
 
-                stroke: {
-                    width: 2,
-                    lineCap: "round",
-                },
+                    stroke: {
+                        width: 2,
+                        lineCap: "round",
+                    },
 
 
 
-                series: [{
-                    color: 'var(--tblr-primary)',
-                    data: [17, 24, 20, 10, 5, 1, 4, 18, 13]
-                }],
+                    series: [{
+                        color: 'var(--tblr-primary)',
+                        data: [17, 24, 20, 10, 5, 1, 4, 18, 13]
+                    }],
 
-            })).render();
+                })).render();
         });
     </script>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
 
             window.tabler_chart = window.tabler_chart || {};
 
 
             window.ApexCharts && (window.tabler_chart["sparkline-bounce-rate-2"] = new ApexCharts(document
                 .getElementById('sparkline-bounce-rate-2'), {
-                chart: {
-                    type: "line",
-                    fontFamily: 'inherit',
-                    height: 24,
+                    chart: {
+                        type: "line",
+                        fontFamily: 'inherit',
+                        height: 24,
 
-                    animations: {
-                        enabled: false
+                        animations: {
+                            enabled: false
+                        },
+                        sparkline: {
+                            enabled: true
+                        },
                     },
-                    sparkline: {
-                        enabled: true
+                    tooltip: {
+                        enabled: false,
                     },
-                },
-                tooltip: {
-                    enabled: false,
-                },
 
 
 
-                stroke: {
-                    width: 2,
-                    lineCap: "round",
-                },
+                    stroke: {
+                        width: 2,
+                        lineCap: "round",
+                    },
 
 
 
-                series: [{
-                    color: 'var(--tblr-primary)',
-                    data: [13, 11, 19, 22, 12, 7, 14, 3, 21]
-                }],
+                    series: [{
+                        color: 'var(--tblr-primary)',
+                        data: [13, 11, 19, 22, 12, 7, 14, 3, 21]
+                    }],
 
-            })).render();
+                })).render();
         });
     </script>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
 
             window.tabler_chart = window.tabler_chart || {};
 
 
             window.ApexCharts && (window.tabler_chart["sparkline-bounce-rate-3"] = new ApexCharts(document
                 .getElementById('sparkline-bounce-rate-3'), {
-                chart: {
-                    type: "line",
-                    fontFamily: 'inherit',
-                    height: 24,
+                    chart: {
+                        type: "line",
+                        fontFamily: 'inherit',
+                        height: 24,
 
-                    animations: {
-                        enabled: false
+                        animations: {
+                            enabled: false
+                        },
+                        sparkline: {
+                            enabled: true
+                        },
                     },
-                    sparkline: {
-                        enabled: true
+                    tooltip: {
+                        enabled: false,
                     },
-                },
-                tooltip: {
-                    enabled: false,
-                },
 
 
 
-                stroke: {
-                    width: 2,
-                    lineCap: "round",
-                },
+                    stroke: {
+                        width: 2,
+                        lineCap: "round",
+                    },
 
 
 
-                series: [{
-                    color: 'var(--tblr-primary)',
-                    data: [10, 13, 10, 4, 17, 3, 23, 22, 19]
-                }],
+                    series: [{
+                        color: 'var(--tblr-primary)',
+                        data: [10, 13, 10, 4, 17, 3, 23, 22, 19]
+                    }],
 
-            })).render();
+                })).render();
         });
     </script>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
 
             window.tabler_chart = window.tabler_chart || {};
 
 
             window.ApexCharts && (window.tabler_chart["sparkline-bounce-rate-4"] = new ApexCharts(document
                 .getElementById('sparkline-bounce-rate-4'), {
-                chart: {
-                    type: "line",
-                    fontFamily: 'inherit',
-                    height: 24,
+                    chart: {
+                        type: "line",
+                        fontFamily: 'inherit',
+                        height: 24,
 
-                    animations: {
-                        enabled: false
+                        animations: {
+                            enabled: false
+                        },
+                        sparkline: {
+                            enabled: true
+                        },
                     },
-                    sparkline: {
-                        enabled: true
+                    tooltip: {
+                        enabled: false,
                     },
-                },
-                tooltip: {
-                    enabled: false,
-                },
 
 
 
-                stroke: {
-                    width: 2,
-                    lineCap: "round",
-                },
+                    stroke: {
+                        width: 2,
+                        lineCap: "round",
+                    },
 
 
 
-                series: [{
-                    color: 'var(--tblr-primary)',
-                    data: [6, 15, 13, 13, 5, 7, 17, 20, 19]
-                }],
+                    series: [{
+                        color: 'var(--tblr-primary)',
+                        data: [6, 15, 13, 13, 5, 7, 17, 20, 19]
+                    }],
 
-            })).render();
+                })).render();
         });
     </script>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
 
             window.tabler_chart = window.tabler_chart || {};
 
 
             window.ApexCharts && (window.tabler_chart["sparkline-bounce-rate-5"] = new ApexCharts(document
                 .getElementById('sparkline-bounce-rate-5'), {
-                chart: {
-                    type: "line",
-                    fontFamily: 'inherit',
-                    height: 24,
+                    chart: {
+                        type: "line",
+                        fontFamily: 'inherit',
+                        height: 24,
 
-                    animations: {
-                        enabled: false
+                        animations: {
+                            enabled: false
+                        },
+                        sparkline: {
+                            enabled: true
+                        },
                     },
-                    sparkline: {
-                        enabled: true
+                    tooltip: {
+                        enabled: false,
                     },
-                },
-                tooltip: {
-                    enabled: false,
-                },
 
 
 
-                stroke: {
-                    width: 2,
-                    lineCap: "round",
-                },
+                    stroke: {
+                        width: 2,
+                        lineCap: "round",
+                    },
 
 
 
-                series: [{
-                    color: 'var(--tblr-primary)',
-                    data: [2, 11, 15, 14, 21, 20, 8, 23, 18, 14]
-                }],
+                    series: [{
+                        color: 'var(--tblr-primary)',
+                        data: [2, 11, 15, 14, 21, 20, 8, 23, 18, 14]
+                    }],
 
-            })).render();
+                })).render();
         });
     </script>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
 
             window.tabler_chart = window.tabler_chart || {};
 
 
             window.ApexCharts && (window.tabler_chart["sparkline-bounce-rate-6"] = new ApexCharts(document
                 .getElementById('sparkline-bounce-rate-6'), {
-                chart: {
-                    type: "line",
-                    fontFamily: 'inherit',
-                    height: 24,
+                    chart: {
+                        type: "line",
+                        fontFamily: 'inherit',
+                        height: 24,
 
-                    animations: {
-                        enabled: false
+                        animations: {
+                            enabled: false
+                        },
+                        sparkline: {
+                            enabled: true
+                        },
                     },
-                    sparkline: {
-                        enabled: true
+                    tooltip: {
+                        enabled: false,
                     },
-                },
-                tooltip: {
-                    enabled: false,
-                },
 
 
 
-                stroke: {
-                    width: 2,
-                    lineCap: "round",
-                },
+                    stroke: {
+                        width: 2,
+                        lineCap: "round",
+                    },
 
 
 
-                series: [{
-                    color: 'var(--tblr-primary)',
-                    data: [22, 12, 7, 14, 3, 21, 8, 23, 18, 14]
-                }],
+                    series: [{
+                        color: 'var(--tblr-primary)',
+                        data: [22, 12, 7, 14, 3, 21, 8, 23, 18, 14]
+                    }],
 
-            })).render();
+                })).render();
         });
     </script>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
             var themeConfig = {
                 theme: "light",
                 "theme-base": "gray",
@@ -1454,7 +1466,7 @@
             var form = document.getElementById("offcanvasSettings")
             var resetButton = document.getElementById("reset-changes")
 
-            var checkItems = function () {
+            var checkItems = function() {
                 for (var key in themeConfig) {
                     var value = window.localStorage["tabler-" + key] || themeConfig[key]
 
@@ -1470,7 +1482,7 @@
                 }
             }
 
-            form.addEventListener("change", function (event) {
+            form.addEventListener("change", function(event) {
                 var target = event.target,
                     name = target.name,
                     value = target.value
@@ -1486,7 +1498,7 @@
                 window.history.pushState({}, "", url)
             })
 
-            resetButton.addEventListener("click", function () {
+            resetButton.addEventListener("click", function() {
                 for (var key in themeConfig) {
                     var value = themeConfig[key]
                     document.documentElement.removeAttribute("data-bs-" + key)

@@ -17,24 +17,15 @@ class BeneficiaireController extends Controller
      */
     public function index()
     {
-        $adherents = Adherent::with(['user'])->paginate(10);
-        return view('gerant.adherents.beneficiaires.index', compact('adherents'));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
+        return view('gerant.adherents.beneficiaires.index');
     }
 
     /**
      * Store a newly created resource in storage.
+     * Cette méthode sera utilisée au niveau de la page carnet.show
      */
     public function store(Request $request)
     {
-        // $gerant = auth()->user(); // le gérant connecté
         $validated = $request->validate([
             'nom' => 'required|string|max:20',
             'prenom' => 'required|string|max:20',
@@ -45,6 +36,7 @@ class BeneficiaireController extends Controller
             'lieu_naissance' => 'required|string|max:30',
             'photoProfil' => 'required|image|mimes:jpeg,png,jpg|max:4048',
         ]);
+
         $validated['photoProfil'] = $request->file('photoProfil')->store('photoProfil', 'public');
 
         $user = User::create([
@@ -54,15 +46,14 @@ class BeneficiaireController extends Controller
             'password' => Hash::make($validated['password']),
             'profil' => Profil::Default->value,
         ]);
-        // === Construction du code_beneficiaire ===
 
+        // === Construction du code_beneficiaire ===
         $prefixe = '07TH';          // Fixe
         $position = '02';           // Toujours "02"
         $idCarnet = '01';           // Toujours "01"
 
         // Génération automatique de la partie centrale via date + heure
-        $now = Carbon::now(); // tu peux aussi utiliser now()
-
+        $now = Carbon::now();
         $jour = $now->format('d');      // Ex: 04
         $mois = $now->format('m');      // Ex: 06
         $heure = $now->format('H');     // Ex: 14
@@ -71,9 +62,7 @@ class BeneficiaireController extends Controller
 
         // Optionnel : compteur global ou ID auto pour éviter doublon
         $globalId = str_pad(Adherent::count() + 1, 2, '0', STR_PAD_LEFT); // Ex: 46
-
         $partieVariable = $jour . $mois . $heure . $minute . $seconde . $globalId;
-        // Ex : "040614501846"
 
         // Final
         $code_beneficiaire = "$prefixe$partieVariable $position $idCarnet";
@@ -88,11 +77,12 @@ class BeneficiaireController extends Controller
             'photoProfil' => $validated['photoProfil'],
         ]);
 
-        return redirect()->back()->with('success', 'Compte  Bénéficiaires créé avec succès!');
+        return redirect()->back()->with('success', 'Compte Bénéficiaires créé avec succès!');
     }
 
     /**
      * Display the specified resource.
+     * Cette méthode sera utilisée au niveau de la page carnet.show
      */
     public function show(Adherent $adherent)
     {
@@ -101,6 +91,7 @@ class BeneficiaireController extends Controller
 
     /**
      * Show the form for editing the specified resource.
+     * Cette méthode sera utilisée au niveau de la page carnet.show
      */
     public function edit(Adherent $adherent)
     {
@@ -109,6 +100,7 @@ class BeneficiaireController extends Controller
 
     /**
      * Update the specified resource in storage.
+     * Cette méthode sera utilisée au niveau de la page carnet.show
      */
     public function update(Request $request, Adherent $adherent)
     {
@@ -117,6 +109,7 @@ class BeneficiaireController extends Controller
 
     /**
      * Remove the specified resource from storage.
+     * Cette méthode sera utilisée au niveau de la page carnet.show
      */
     public function destroy(Adherent $adherent)
     {

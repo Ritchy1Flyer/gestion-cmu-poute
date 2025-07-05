@@ -1,32 +1,88 @@
 @extends('layouts.default-dasbord')
 
 @section('contenu')
-    <div class="page-wrapper">
-        <!-- Header moderne avec statistiques -->
-        @include('gerant.adherents.principal.components.header', ['stats' => $stats ?? []])
+    <!-- Composant Livewire principal -->
+    @livewire('adherent-principal-manager')
 
-        <div class="page-body">
-            <div class="container-xl">
-                <!-- Statistiques Cards -->
-                @include('gerant.adherents.principal.components.stats-cards', ['stats' => $stats ?? []])
-
-                <!-- Filtres et recherche avancés -->
-                @include('gerant.adherents.principal.components.advanced-filters')
-
-                <!-- Tableau moderne -->
-                @include('gerant.adherents.principal.components.modern-table', ['adherents' => $adherents])
-            </div>
-        </div>
-
-        @include('layouts.composants.footer')
-    </div>
 
     <!-- Modals -->
-    @include('gerant.adherents.principal.components.create-modal', ['typeCarnet' => $typeCarnet])
-    {{-- @include('gerant.adherents.principal.components.edit-modal')
-    @include('gerant.adherents.principal.components.view-modal') --}}
+    @include('gerant.adherents.principal.components.create-modal', [
+        'typeCarnet' => \App\Enums\CarnetType::cases(),
+    ])
 @endsection
 
 @section('scripts')
+    <script>
+        // Scripts pour les notifications et interactions
+        document.addEventListener('livewire:init', () => {
+            Livewire.on('filters-reset', () => {
+                if (typeof toastr !== 'undefined') {
+                    toastr.info('Filtres réinitialisés');
+                }
+            });
+
+            Livewire.on('filters-saved', (event) => {
+                if (typeof toastr !== 'undefined') {
+                    toastr.success(event.message);
+                }
+            });
+
+            Livewire.on('show-alert', (event) => {
+                if (typeof toastr !== 'undefined') {
+                    toastr[event.type](event.message);
+                }
+            });
+        });
+
+        // Fonctions pour les actions individuelles
+        function viewAdherent(id) {
+            // Logique pour voir les détails
+            console.log('Voir adhérent:', id);
+        }
+
+        function editAdherent(id) {
+            // Logique pour modifier
+            console.log('Modifier adhérent:', id);
+        }
+
+        function deleteAdherent(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cet adhérent ?')) {
+                // Logique pour supprimer
+                console.log('Supprimer adhérent:', id);
+            }
+        }
+
+        function generateCard(id) {
+            // Logique pour générer la carte
+            console.log('Générer carte pour:', id);
+        }
+
+        function sendCredentials(id) {
+            // Logique pour envoyer les identifiants
+            console.log('Envoyer identifiants pour:', id);
+        }
+    </script>
+
+
+
+    @push('styles')
+        <style>
+            .btn-ghost {
+                background: none;
+                border: none;
+                color: inherit;
+                text-decoration: none;
+            }
+
+            .btn-ghost:hover {
+                background-color: rgba(0, 0, 0, 0.05);
+            }
+
+            .position-relative .dropdown-menu.show {
+                display: block;
+            }
+        </style>
+    @endpush
+
     @include('gerant.adherents.principal.components.scripts')
 @endsection

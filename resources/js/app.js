@@ -3,20 +3,20 @@
 // ================================
 
 // Bootstrap et configuration de base
-import './bootstrap';
-import { Dropdown, Modal, Tooltip, Popover } from 'bootstrap';
+import "./bootstrap";
+import { Dropdown, Modal, Tooltip, Popover } from "bootstrap";
 
 // Tabler UI Framework
-import '@tabler/core/js/tabler-theme.js';
+import "@tabler/core/js/tabler-theme.js";
 
 // Librairies de graphiques et cartes
-import ApexCharts from 'apexcharts';
-import jsVectorMap from 'jsvectormap';
-import 'jsvectormap/dist/maps/world.js';
-import 'jsvectormap/dist/maps/world-merc.js';
-import './toast';
-import './deleteConfirmation';
-import './pageLoader';
+import ApexCharts from "apexcharts";
+import jsVectorMap from "jsvectormap";
+import "jsvectormap/dist/maps/world.js";
+import "jsvectormap/dist/maps/world-merc.js";
+import "./toast";
+import "./deleteConfirmation";
+//import './pageLoader';
 
 // ================================
 // CONFIGURATION GLOBALE
@@ -27,7 +27,7 @@ window.bootstrap = {
     Dropdown,
     Modal,
     Tooltip,
-    Popover
+    Popover,
     // Ajoutez ici les autres composants si nécessaire
 };
 
@@ -36,7 +36,7 @@ window.Alpine = Alpine;
 
 // Fonction pour réinitialiser un dropdown spécifique
 window.reinitializeDropdown = function (element) {
-    if (typeof element === 'string') {
+    if (typeof element === "string") {
         element = document.querySelector(element);
     }
 
@@ -54,4 +54,3 @@ window.reinitializeDropdown = function (element) {
 
 // Fonction pour réinitialiser tous les dropdowns
 window.reinitializeAllDropdowns = initializeDropdowns;
-

@@ -18,7 +18,8 @@ class Adherent extends Model
     ];
 
     protected $casts = [
-        'date_ajout' => 'datetime',
+        'date_entree' => 'datetime',
+        'date_naissance' => 'datetime'
     ];
 
     public function user()

@@ -20,11 +20,11 @@ Route::resource('users', AdminController::class);
 Route::post('/admin/users/search', [AdminController::class, 'search'])->name('admin.users.search');
 
 //route CRUD Carnet
-Route::resource('carnet', CarnetController::class)->except('create', 'store', 'edit', 'update', 'destroy');
+//Route::resource('carnet', CarnetController::class)->except('create', 'store', 'edit', 'update', 'destroy');
 //route CRUD A.principal
 Route::resource('adherants', AdherentPrincipalController::class);
 //route CRUD Beneficiaires 
-Route::resource('beneficiaires', BeneficiaireController::class);
+Route::resource('beneficiaires', BeneficiaireController::class)->except('create', 'edit', 'update');
 //Gestion des cotisations niveau gerant
 Route::get('/cotisations', [CotisationController::class, 'index'])->name('cotisation.index');
 Route::post('/cotisations', [CotisationController::class, 'store'])->name('cotisation.store');
@@ -65,21 +65,7 @@ Route::prefix('attestations')->name('attestations.')->group(function () {
     Route::post('/sort', [AttestationSoinsController::class, 'customSort'])->name('sort');
 });
 
-// Routes API pour les interactions AJAX
-// Route::prefix('api')->name('api.')->group(function () {
 
-// API Carnets
-// Route::prefix('carnets')->name('carnets.')->group(function () {
-//     Route::get('/search', [CarnetController::class, 'apiSearch'])->name('search');
-//     Route::get('/stats', [CarnetController::class, 'apiStats'])->name('stats');
-//     Route::get('/{id}/details', [CarnetController::class, 'apiDetails'])->name('details');
-// });
-
-// API Adhérents
-Route::prefix('adherents')->name('adherents.')->group(function () {
-    Route::get('/search', [AdherentPrincipalController::class, 'apiSearch'])->name('search');
-    Route::get('/without-carnet', [AdherentPrincipalController::class, 'withoutCarnet'])->name('without.carnet');
-});
 
 // API Attestations
 Route::prefix('attestations')->name('attestations.')->group(function () {
@@ -89,36 +75,16 @@ Route::prefix('attestations')->name('attestations.')->group(function () {
 //});
 
 Route::prefix('carnets')->name('carnet.')->group(function () {
-
     // Routes CRUD principales
     Route::get('/', [CarnetController::class, 'index'])->name('index');
-    Route::get('/create', [CarnetController::class, 'create'])->name('create');
-    Route::post('/store', [CarnetController::class, 'store'])->name('store');
     Route::get('/{id}', [CarnetController::class, 'show'])->name('show');
-    Route::get('/{id}/edit', [CarnetController::class, 'edit'])->name('edit');
-    Route::put('/{id}', [CarnetController::class, 'update'])->name('update');
-    Route::delete('/{id}', [CarnetController::class, 'destroy'])->name('destroy');
-
     // Routes AJAX pour recherche et filtrage
-    Route::post('/search', [CarnetController::class, 'search'])->name('search');
-    Route::post('/filter', [CarnetController::class, 'filter'])->name('filter');
-    Route::get('/search/suggestions', [CarnetController::class, 'searchSuggestions'])->name('search.suggestions');
 
     // Routes pour les informations détaillées
     Route::get('/{id}/principal-info', [CarnetController::class, 'principalInfo'])->name('principal.info');
     Route::get('/{id}/beneficiaires', [CarnetController::class, 'beneficiaires'])->name('beneficiaires');
     Route::get('/{id}/beneficiaires/count', [CarnetController::class, 'beneficiairesCount'])->name('beneficiaires.count');
 
-    // Routes d'export
-    Route::post('/export', [CarnetController::class, 'export'])->name('export');
-    Route::get('/export/pdf', [CarnetController::class, 'exportPdf'])->name('export.pdf');
-    Route::get('/export/excel', [CarnetController::class, 'exportExcel'])->name('export.excel');
-    Route::get('/export/csv', [CarnetController::class, 'exportCsv'])->name('export.csv');
-
-    // Routes pour les statistiques
-    Route::get('/stats/dashboard', [CarnetController::class, 'dashboardStats'])->name('stats.dashboard');
-    Route::get('/stats/expiring', [CarnetController::class, 'expiringCarnets'])->name('stats.expiring');
-    Route::get('/stats/monthly', [CarnetController::class, 'monthlyStats'])->name('stats.monthly');
 
     // Routes pour les actions en lot
     Route::post('/bulk/delete', [CarnetController::class, 'bulkDelete'])->name('bulk.delete');

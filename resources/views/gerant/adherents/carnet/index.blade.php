@@ -1,20 +1,69 @@
-@extends('layouts.default-dasbord') @section('contenu')
-    <div class="page-wrapper">
-        @include('gerant.adherents.carnet.components.header')
+@extends('layouts.default-dasbord')
 
-        <!-- BEGIN PAGE BODY -->
-        <div class="page-body">
-            <div class="container-xl">
-                @include('gerant.adherents.carnet.components.filters')
-                @include('gerant.adherents.carnet.components.cards-grid')
-                @include('gerant.adherents.carnet.components.pagination')
-            </div>
-        </div>
-        <!-- END PAGE BODY -->
+@section('contenu')
+    <!-- Composant Livewire principal -->
+    @livewire('carnet-manager')
+@endsection
 
-        @include('layouts.composants.footer')
-        @include('gerant.adherents.carnet.components.modals')
-    </div>
-    @endsection @section('scripts')
-    @include('gerant.adherents.carnet.components.scripts')
+@section('scripts')
+    <script>
+        // Scripts pour les notifications et interactions
+        document.addEventListener('livewire:init', () => {
+            Livewire.on('filters-reset', () => {
+                if (typeof toastr !== 'undefined') {
+                    toastr.info('Filtres réinitialisés');
+                }
+            });
+
+            Livewire.on('filters-saved', (event) => {
+                if (typeof toastr !== 'undefined') {
+                    toastr.success(event.message);
+                }
+            });
+
+            Livewire.on('show-alert', (event) => {
+                if (typeof toastr !== 'undefined') {
+                    toastr[event.type](event.message);
+                }
+            });
+        });
+
+        // Raccourci clavier pour la recherche
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('input[wire\\:model\\.live\\.debounce\\.300ms="quickSearch"]').focus();
+            }
+        });
+
+        // Fonctions pour les actions individuelles
+        function generateCard(id) {
+            console.log('Générer carte pour carnet:', id);
+            // Logique pour générer la carte
+        }
+
+        function deleteCarnet(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce carnet ?')) {
+                console.log('Supprimer carnet:', id);
+                // Logique pour supprimer
+            }
+        }
+    </script>
+
+    @push('styles')
+        <style>
+            .position-relative .dropdown-menu.show {
+                display: block;
+            }
+
+            .card.border-primary {
+                border-color: var(--tblr-primary) !important;
+                box-shadow: 0 0 0 0.125rem rgba(var(--tblr-primary-rgb), 0.25);
+            }
+
+            .empty-img svg {
+                opacity: 0.3;
+            }
+        </style>
+    @endpush
 @endsection
