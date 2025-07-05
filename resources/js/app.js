@@ -16,6 +16,7 @@ import "jsvectormap/dist/maps/world.js";
 import "jsvectormap/dist/maps/world-merc.js";
 import "./toast";
 import "./deleteConfirmation";
+// import "./beneficiaire/dropdown-scroll-fix";
 //import './pageLoader';
 
 // ================================

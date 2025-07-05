@@ -1515,6 +1515,10 @@
         })
     </script>
     <!-- END PAGE SCRIPTS -->
+
+    {{-- Livewire Scripts --}}
+    {{-- @livewireScripts --}}
+
 </body>
 
 </html>
