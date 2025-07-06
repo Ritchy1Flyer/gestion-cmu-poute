@@ -84,69 +84,6 @@ class ExportService
     /**
      * Export vers CSV
      */
-    public function exportCotisationsToCsv(array $adherentIds = [], array $filters = []): string
-    {
-        try {
-            $data = $this->getCotisationsData($adherentIds, $filters);
-
-            $fileName = 'cotisations_' . now()->format('Y-m-d_H-i-s') . '.csv';
-            $filePath = 'exports/' . $fileName;
-
-            // Créer le dossier s'il n'existe pas
-            if (!Storage::exists('exports')) {
-                Storage::makeDirectory('exports');
-            }
-
-            $fullPath = storage_path('app/' . $filePath);
-            $handle = fopen($fullPath, 'w');
-
-            if (!$handle) {
-                throw new \Exception('Impossible de créer le fichier CSV');
-            }
-
-            // Ajouter le BOM UTF-8 pour Excel
-            fwrite($handle, "\xEF\xBB\xBF");
-
-            // En-têtes CSV
-            fputcsv($handle, [
-                'Nom',
-                'Prénom',
-                'Email',
-                'Code Bénéficiaire',
-                'Carnet',
-                'Périodicité',
-                'Montant',
-                'Date Paiement',
-                'Type Paiement',
-                'Statut'
-            ], ';');
-
-            // Données
-            foreach ($data as $row) {
-                fputcsv($handle, [
-                    $row['nom'],
-                    $row['prenom'],
-                    $row['email'],
-                    $row['code_beneficiaire'],
-                    $row['carnet'],
-                    $row['periodicite'],
-                    $row['montant'] !== '—' ? number_format($row['montant'], 0, ',', ' ') . ' F' : '—',
-                    $row['date_paiement'],
-                    $row['type_paiement'],
-                    $row['statut'],
-                ], ';');
-            }
-
-            fclose($handle);
-
-            Log::info('Export CSV généré', ['file' => $filePath, 'records' => count($data)]);
-
-            return $filePath;
-        } catch (\Exception $e) {
-            Log::error('Erreur export CSV', ['error' => $e->getMessage()]);
-            throw new \Exception('Erreur lors de la génération du fichier CSV: ' . $e->getMessage());
-        }
-    }
 
     /**
      * Récupère les données des cotisations avec filtres

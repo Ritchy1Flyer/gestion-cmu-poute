@@ -5,6 +5,7 @@ use App\Http\Controllers\Adherents\BeneficiaireController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Carnet\CarnetController;
+use App\Http\Controllers\Paiement\ExportController;
 use App\Http\Controllers\Dashboard\DashboardController;
 use App\Http\Controllers\Paiement\CotisationController;
 use App\Http\Controllers\Prestations\AttestationSoinsController;
@@ -25,10 +26,7 @@ Route::post('/admin/users/search', [AdminController::class, 'search'])->name('ad
 Route::resource('adherants', AdherentPrincipalController::class);
 //route CRUD Beneficiaires 
 Route::resource('beneficiaires', BeneficiaireController::class)->except('create', 'edit', 'update');
-//Gestion des cotisations niveau gerant
-Route::get('/cotisations', [CotisationController::class, 'index'])->name('cotisation.index');
-Route::post('/cotisations', [CotisationController::class, 'store'])->name('cotisation.store');
-Route::get('/cotisations/{adherent}', [CotisationController::class, 'show'])->name('cotisations.show');
+
 //gestion des prestattion niveau gerant
 Route::get('/attestations', [AttestationSoinsController::class, 'index'])->name('attestations.index');
 Route::post('/attestations', [AttestationSoinsController::class, 'store'])->name('attestations.store');
@@ -121,3 +119,14 @@ Route::prefix('carnets')->name('carnet.')->group(function () {
 });
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+
+
+//  routes Cotisations 
+Route::get('/cotisations', [CotisationController::class, 'index'])->name('cotisation.index');
+Route::post('/cotisations', [CotisationController::class, 'store'])->name('cotisation.store');
+Route::get('/cotisations/{adherent}', [CotisationController::class, 'show'])->name('cotisations.show');
+
+
+// Route de suppression de cotisation
+Route::delete('/cotisations/{cotisation}', [CotisationController::class, 'destroy'])->name('cotisations.destroy');
