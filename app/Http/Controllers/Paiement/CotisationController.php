@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Paiement;
 
+
 use App\Http\Controllers\Controller;
 use App\Models\Cotisation;
 use Illuminate\Http\Request;
@@ -14,20 +15,8 @@ class CotisationController extends Controller
 {
     public function index()
     {
-        $peridicites = PeriodiciteCotisation::cases();
-        $adherents = Adherent::with(['user', 'cotisations'])->get();
-        return view('gerant.adherents.cotisation.index', compact('peridicites', 'adherents'));
+        return view('gerant.adherents.cotisation.index');
     }
-
-    public function show($id)
-    {
-        $adherent = Adherent::with(['user', 'cotisations'])->findOrFail($id);
-        return response()->json([
-            'success' => true,
-            'adherent' => $adherent
-        ]);
-    }
-
 
     public function store(Request $request)
     {
@@ -39,26 +28,51 @@ class CotisationController extends Controller
 
         $adherent = Adherent::where('user_id', $validated['user_id'])->first();
 
-
         if (!$adherent) {
             return back()->withErrors(['user_id' => 'Aucun adhérent trouvé pour cet utilisateur.']);
         }
 
-        $validated['code_beneficiaire'] = $adherent->code_beneficiaire;
-        $validated['carnet_id'] = $adherent->carnet_id;
-        $validated['date_paiement'] = now();
-        $validated['typePaiement'] = EnumTypeCotisation::Gerant->value;
+        // Optimisation : utilisation d'une transaction
+        \DB::transaction(function () use ($validated, $adherent) {
+            $validated['code_beneficiaire'] = $adherent->code_beneficiaire;
+            $validated['carnet_id'] = $adherent->carnet_id;
+            $validated['date_paiement'] = now();
+            $validated['typePaiement'] = EnumTypeCotisation::Gerant->value;
 
-        $periodicite = $validated['periodicite'];
-        $datePaiement = Carbon::parse($validated['date_paiement']);
+            $periodicite = $validated['periodicite'];
+            $datePaiement = Carbon::parse($validated['date_paiement']);
 
-        if ($periodicite == 'Annuelle') {
-            $validated['date_expirationt'] = $datePaiement->copy()->addYear();
-        } else {
-            $validated['date_expirationt'] = $datePaiement->copy()->addMonths(6);
-        }
+            // Calcul optimisé de la date d'expiration
+            $validated['date_expirationt'] = match (strtolower($periodicite)) {
+                'annuelle' => $datePaiement->copy()->addYear(),
+                'semestrielle' => $datePaiement->copy()->addMonths(6),
+                default => $datePaiement->copy()->addMonths(6)
+            };
 
-        Cotisation::create($validated);
+            Cotisation::create($validated);
+        });
+
         return redirect()->back()->with('success', 'Cotisation enregistrée avec succès.');
+    }
+
+    /**
+     * Méthode optimisée pour récupérer les statistiques
+     */
+    public function getStats()
+    {
+        return \Cache::remember('cotisation_stats', 300, function () {
+            return [
+                'total_adherents' => Adherent::count(),
+                'total_cotisations' => Cotisation::count(),
+                'montant_total' => Cotisation::sum('montant'),
+                'cotisations_expires' => Cotisation::whereRaw('
+                    CASE 
+                        WHEN periodicite = "Annuelle" THEN DATE_ADD(date_paiement, INTERVAL 1 YEAR) <= NOW()
+                        WHEN periodicite = "Semestrielle" THEN DATE_ADD(date_paiement, INTERVAL 6 MONTH) <= NOW()
+                        ELSE true
+                    END
+                ')->count()
+            ];
+        });
     }
 }

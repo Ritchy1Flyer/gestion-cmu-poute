@@ -18,6 +18,12 @@ class Cotisation extends Model
         'date_expirationt'
     ];
 
+    protected $casts = [
+        'date_paiement' => 'datetime',
+        'date_expirationt' => 'datetime'
+
+    ];
+
     public function user()
     {
         return $this->belongsTo(User::class);

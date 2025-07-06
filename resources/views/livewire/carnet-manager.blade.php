@@ -1,12 +1,3 @@
-{{-- <div>
-    <!-- Header -->
-
-
-    <!-- Filtres -->
-
-</div> --}}
-
-
 <div class="page-wrapper">
     @include('gerant.adherents.carnet.components.livewire.header', ['carnets' => $carnets])
     <div class="page-body">
