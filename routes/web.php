@@ -5,8 +5,8 @@ use App\Http\Controllers\Adherents\BeneficiaireController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Carnet\CarnetController;
-use App\Http\Controllers\Paiement\ExportController;
 use App\Http\Controllers\Dashboard\DashboardController;
+use App\Http\Controllers\Exports\ExportController;
 use App\Http\Controllers\Paiement\CotisationController;
 use App\Http\Controllers\Prestations\AttestationSoinsController;
 use Illuminate\Support\Facades\Route;
@@ -126,6 +126,34 @@ Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard
 Route::get('/cotisations', [CotisationController::class, 'index'])->name('cotisation.index');
 Route::post('/cotisations', [CotisationController::class, 'store'])->name('cotisation.store');
 Route::get('/cotisations/{adherent}', [CotisationController::class, 'show'])->name('cotisations.show');
+
+// Routes d'export principales
+Route::prefix('exports/cotisations')->name('cotisations.export.')->group(function () {
+    // Export Excel
+    Route::get('/excel', [ExportController::class, 'exportCotisationsExcel'])
+        ->name('excel')
+        ->middleware('throttle:10,1'); // Limite à 10 exports par minute
+    // Export PDF
+    Route::get('/pdf', [ExportController::class, 'exportCotisationsPdf'])
+        ->name('pdf')
+        ->middleware('throttle:10,1');
+    // Export CSV
+    Route::get('/csv', [ExportController::class, 'exportCotisationsCsv'])
+        ->name('csv')
+        ->middleware('throttle:10,1');
+    // Statistiques d'export
+    Route::get('/stats', [ExportController::class, 'getExportStats'])
+        ->name('stats')
+        ->middleware('throttle:30,1');
+    // Test de connectivité
+    Route::get('/test', [ExportController::class, 'testExport'])
+        ->name('test')
+        ->middleware('throttle:5,1');
+    // Nettoyage des fichiers temporaires
+    Route::post('/cleanup', [ExportController::class, 'cleanupTempFiles'])
+        ->name('cleanup')
+        ->middleware('throttle:2,1');
+});
 
 
 // Route de suppression de cotisation

@@ -9,7 +9,7 @@
                         class="icon me-2">
                         <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
                     </svg>
-                    Liste des Adhérents et leurs Cotisations
+                    Liste des Bénéficiaire et leurs Cotisations
                 </h3>
             </div>
             <div class="col-auto">
@@ -67,7 +67,7 @@
                     </th>
                     <th>
                         <button class="btn btn-sm btn-ghost" wire:click="sortBy('nom')">
-                            Adhérent
+                            Adhérent ↑
                             @if ($sortColumn === 'nom')
                                 @if ($sortDirection === 'asc')
                                     ↑
@@ -77,11 +77,11 @@
                             @endif
                         </button>
                     </th>
-                    <th>Code Bénéficiaire</th>
-                    <th>Carnet</th>
-                    <th>Cotisations</th>
-                    <th>Statut Global</th>
-                    <th class="w-1">Actions</th>
+                    <th>CODE BÉNÉFICIAIRE</th>
+                    <th>CARNET</th>
+                    <th>COTISATIONS</th>
+                    <th>STATUT GLOBAL</th>
+                    <th class="w-1">ACTIONS</th>
                 </tr>
             </thead>
             <tbody>
@@ -96,44 +96,54 @@
                                     return $cotisation->statut === 'expiré';
                                 })
                                 ->count() > 0;
+                        $isExpanded = in_array($adherent->id, $expandedRows ?? []);
+                        $rowsToSpan = $isExpanded ? $cotisationsCount + 1 : 1;
                     @endphp
+
+                    {{-- Ligne principale de l'adhérent --}}
                     <tr>
-                        <td rowspan="{{ $cotisationsCount + 1 }}">
+                        <td @if ($rowsToSpan > 1) rowspan="{{ $rowsToSpan }}" @endif>
                             <input class="form-check-input" type="checkbox" value="{{ $adherent->id }}"
                                 wire:model.live="selectedIds">
                         </td>
-                        <td rowspan="{{ $cotisationsCount + 1 }}">
+                        <td @if ($rowsToSpan > 1) rowspan="{{ $rowsToSpan }}" @endif>
                             <div class="d-flex align-items-center">
-                                <span class="avatar avatar-sm me-2">
-                                    {{ substr($adherent->user->nom, 0, 1) }}{{ substr($adherent->user->prenom, 0, 1) }}
+                                <span class="avatar avatar-sm me-2 bg-secondary text-white">
+                                    {{ strtoupper(substr($adherent->user->nom, 0, 1) . substr($adherent->user->prenom, 0, 1)) }}
                                 </span>
                                 <div>
-                                    <strong>{{ $adherent->user->nom }} {{ $adherent->user->prenom }}</strong>
+                                    <div class="fw-bold">{{ $adherent->user->nom }} {{ $adherent->user->prenom }}</div>
                                     <div class="text-muted small">{{ $adherent->user->email }}</div>
                                 </div>
                             </div>
                         </td>
-                        <td rowspan="{{ $cotisationsCount + 1 }}">
-                            <code>{{ $adherent->code_beneficiaire }}</code>
+                        <td @if ($rowsToSpan > 1) rowspan="{{ $rowsToSpan }}" @endif>
+                            <div>
+                                <div class="fw-bold">{{ $adherent->code_beneficiaire }}</div>
+                                <div class="text-muted small">02 01</div>
+                            </div>
                         </td>
-                        <td rowspan="{{ $cotisationsCount + 1 }}">
+                        <td @if ($rowsToSpan > 1) rowspan="{{ $rowsToSpan }}" @endif>
                             @if ($adherent->carnet)
-                                <span class="badge bg-blue-lt">{{ $adherent->carnet->numero_carnet }}</span>
+                                <span class="badge bg-primary">#{{ $adherent->carnet->numero_carnet }}</span>
                             @else
                                 <span class="text-muted">—</span>
                             @endif
                         </td>
-                        <td rowspan="{{ $cotisationsCount + 1 }}">
+                        <td @if ($rowsToSpan > 1) rowspan="{{ $rowsToSpan }}" @endif>
                             @if ($cotisationsCount > 0)
-                                <div class="d-flex flex-column">
-                                    <small class="text-muted">{{ $cotisationsCount }} cotisation(s)</small>
-                                    <strong>{{ number_format($totalMontant, 0, ',', ' ') }} F</strong>
+                                <div>
+                                    <div class="fw-bold">{{ $cotisationsCount }} cotisation(s)</div>
+                                    <div class="fw-bold text-success">{{ number_format($totalMontant, 0, ',', ' ') }} F
+                                    </div>
                                 </div>
                             @else
-                                <span class="text-muted">Aucune cotisation</span>
+                                <div class="text-muted">
+                                    Aucune<br>cotisation
+                                </div>
                             @endif
                         </td>
-                        <td rowspan="{{ $cotisationsCount + 1 }}">
+                        <td @if ($rowsToSpan > 1) rowspan="{{ $rowsToSpan }}" @endif>
                             @if ($cotisationsCount === 0)
                                 <span class="badge bg-secondary">Aucune</span>
                             @elseif($hasExpiredCotisations)
@@ -144,11 +154,11 @@
                                 <span class="badge bg-danger">Expiré</span>
                             @endif
                         </td>
-                        <td rowspan="{{ $cotisationsCount + 1 }}">
-                            <div class="btn-group-vertical">
-                                <button type="button" class="btn btn-sm btn-outline-primary"
+                        <td @if ($rowsToSpan > 1) rowspan="{{ $rowsToSpan }}" @endif>
+                            @if ($cotisationsCount > 0)
+                                <button type="button" class="btn btn-sm btn-outline-success"
                                     wire:click="toggleCotisationsView({{ $adherent->id }})">
-                                    @if (in_array($adherent->id, $expandedRows ?? []))
+                                    @if ($isExpanded)
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                             stroke-linecap="round" stroke-linejoin="round" class="icon">
@@ -163,70 +173,66 @@
                                         </svg>
                                     @endif
                                 </button>
-                            </div>
+                            @else
+                                <button type="button" class="btn btn-sm btn-outline-success" disabled>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                        <polyline points="6,9 12,15 18,9"></polyline>
+                                    </svg>
+                                </button>
+                            @endif
                         </td>
                     </tr>
 
-                    {{-- Lignes des cotisations (affichées si expandées) --}}
-                    @if (in_array($adherent->id, $expandedRows ?? []))
-                        @forelse($adherent->cotisations as $cotisation)
-                            <tr class="table-active">
-                                <td colspan="2">
-                                    <div class="ms-4">
-                                        <div class="d-flex align-items-center">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                                class="icon me-2 text-muted">
-                                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6">
-                                                </path>
-                                            </svg>
-                                            <span class="fw-medium">{{ $cotisation->periodicite }}</span>
+                    {{-- Lignes des cotisations détaillées (affichées si expandées) --}}
+                    @if ($isExpanded && $cotisationsCount > 0)
+                        @foreach ($adherent->cotisations as $cotisation)
+                            @php
+                                $expirationDate = match (strtolower($cotisation->periodicite)) {
+                                    'annuelle' => $cotisation->date_paiement->copy()->addYear(),
+                                    'semestrielle' => $cotisation->date_paiement->copy()->addMonths(6),
+                                    default => $cotisation->date_paiement->copy()->addMonths(6),
+                                };
+                                $isExpired = $expirationDate->isPast();
+                                $daysUntilExpiration = now()->diffInDays($expirationDate, false);
+                            @endphp
+                            <tr class="bg-light">
+                                <td colspan="4" class="ps-5">
+                                    <div class="d-flex align-items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                            class="icon me-2 text-success">
+                                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                        </svg>
+                                        <div>
+                                            <div class="fw-bold">{{ $cotisation->periodicite }}</div>
+                                            <div class="small text-muted">
+                                                {{ $cotisation->date_paiement->format('d/m/Y') }}</div>
                                         </div>
                                     </div>
                                 </td>
                                 <td>
-                                    <strong>{{ number_format($cotisation->montant, 0, ',', ' ') }} F</strong>
+                                    <div class="text-end">
+                                        <div class="fw-bold">{{ number_format($cotisation->montant, 0, ',', ' ') }}
+                                        </div>
+                                        <div class="fw-bold">F</div>
+                                    </div>
                                 </td>
                                 <td>
                                     <div>
-                                        <span
-                                            class="text-muted">{{ $cotisation->date_paiement->format('d/m/Y') }}</span>
+                                        <div class="small text-muted">
+                                            {{ $cotisation->date_paiement->format('d/m/Y') }}</div>
                                         <div class="small text-muted">
                                             {{ $cotisation->date_paiement->diffForHumans() }}</div>
                                     </div>
                                 </td>
                                 <td>
-                                    @if ($cotisation->statut === 'payé')
-                                        <span class="badge bg-success">Payé</span>
-                                    @else
-                                        <span class="badge bg-danger">Expiré</span>
-                                    @endif
-                                    <div class="small text-muted">{{ $cotisation->typePaiement }}</div>
-                                </td>
-                                <td>
-                                    <button type="button" class="btn btn-sm btn-outline-danger"
-                                        wire:click="deleteCotisation({{ $cotisation->id }})"
-                                        onclick="return confirm('Supprimer cette cotisation ?')">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                            class="icon">
-                                            <polyline points="3,6 5,6 21,6"></polyline>
-                                            <path
-                                                d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
-                                            </path>
-                                        </svg>
-                                    </button>
+                                    <span class="badge bg-success">{{ $cotisation->typePaiement ?? 'Gérant' }}</span>
                                 </td>
                             </tr>
-                        @empty
-                            <tr class="table-active">
-                                <td colspan="4" class="text-center text-muted py-3">
-                                    <em>Aucune cotisation enregistrée</em>
-                                </td>
-                            </tr>
-                        @endforelse
+                        @endforeach
                     @endif
                 @empty
                     <tr>
@@ -282,3 +288,80 @@
         </div>
     @endif
 </div>
+
+{{-- CSS personnalisé pour correspondre exactement à l'image --}}
+<style>
+    /* Style pour les avatars avec initiales */
+    .avatar {
+        width: 2rem;
+        height: 2rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.75rem;
+        border-radius: 0.375rem;
+    }
+
+    /* Style pour les lignes expandées */
+    .bg-light {
+        background-color: #f8f9fa !important;
+    }
+
+    /* Améliorer l'espacement des lignes de cotisations */
+    .table tbody tr.bg-light td {
+        border-top: 1px solid #dee2e6;
+        padding: 0.75rem 0.5rem;
+    }
+
+    /* Style pour les badges */
+    .badge {
+        font-size: 0.75rem;
+        font-weight: 500;
+        padding: 0.25rem 0.5rem;
+    }
+
+    /* Style pour les boutons d'action */
+    .btn-outline-success {
+        border-color: #198754;
+        color: #198754;
+    }
+
+    .btn-outline-success:hover {
+        background-color: #198754;
+        border-color: #198754;
+        color: white;
+    }
+
+    /* Améliorer l'affichage des montants */
+    .text-success {
+        color: #198754 !important;
+    }
+
+    /* Style pour les en-têtes de colonnes */
+    .table thead th {
+        font-weight: 600;
+        font-size: 0.875rem;
+        color: #6c757d;
+        text-transform: uppercase;
+        letter-spacing: 0.025em;
+        border-bottom: 2px solid #dee2e6;
+    }
+
+    /* Améliorer l'espacement général */
+    .table td {
+        vertical-align: middle;
+        padding: 1rem 0.75rem;
+    }
+
+    /* Style pour les codes bénéficiaires */
+    .fw-bold {
+        font-weight: 600 !important;
+    }
+
+    /* Style pour les informations secondaires */
+    .text-muted.small {
+        font-size: 0.875rem;
+        color: #6c757d !important;
+    }
+</style>

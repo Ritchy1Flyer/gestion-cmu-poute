@@ -1,5 +1,5 @@
 <div class="page-wrapper">
-    @include('gerant.adherents.cotisation.components.header');
+    @include('gerant.adherents.cotisation.components.header')
 
     <div class="page-body">
         <div class="container-xl">
