@@ -341,7 +341,7 @@ class BeneficiaireManager extends Component
     // Requête principale optimisée
     public function getFilteredBeneficiaires()
     {
-        $query = Adherent::with(['user', 'carnet.adherentPrincipal.user']);
+        $query = Adherent::with(relations: ['user', 'carnet.adherentPrincipal.user']);
 
         // Recherche globale
         if (!empty($this->globalSearch)) {

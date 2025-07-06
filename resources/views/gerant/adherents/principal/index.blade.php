@@ -73,24 +73,5 @@
 
 
 
-    {{-- @push('styles')
-        <style>
-            .btn-ghost {
-                background: none;
-                border: none;
-                color: inherit;
-                text-decoration: none;
-            }
-
-            .btn-ghost:hover {
-                background-color: rgba(0, 0, 0, 0.05);
-            }
-
-            .position-relative .dropdown-menu.show {
-                display: block;
-            }
-        </style>
-    @endpush --}}
-
     @include('gerant.adherents.principal.components.scripts')
 @endsection
