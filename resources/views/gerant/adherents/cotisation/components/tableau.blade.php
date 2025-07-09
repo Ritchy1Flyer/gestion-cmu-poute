@@ -67,7 +67,7 @@
                     </th>
                     <th>
                         <button class="btn btn-sm btn-ghost" wire:click="sortBy('nom')">
-                            Adhérent ↑
+                            BÉNÉFICIAIRE
                             @if ($sortColumn === 'nom')
                                 @if ($sortDirection === 'asc')
                                     ↑

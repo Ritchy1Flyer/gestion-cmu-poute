@@ -31,15 +31,13 @@ class AuthController extends Controller
         $user = Auth::user();
 
         return match ($user->profil) {
-            Profil::Admin => redirect()->route('dashboard'),
+            Profil::Admin => redirect()->route('admin.dashboard'),
             Profil::Gerant => redirect()->route('dashboard'),
             Profil::President => redirect()->route('dashboard'),
-            Profil::VicePresident => redirect()->route('dashboard'),
             Profil::Eleve => redirect()->route('dashboard'),
-            Profil::AdherantPrincipal => redirect()->route('dashboard'),
+            Profil::Adherant => redirect()->route('dashboard'),
             default => redirect()->route('dashboard'),
         };
-
     }
 
     public function logout()
@@ -47,6 +45,4 @@ class AuthController extends Controller
         Auth::logout();
         return redirect()->route('login.show');
     }
-
-    
 }

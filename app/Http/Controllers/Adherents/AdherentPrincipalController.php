@@ -22,7 +22,7 @@ class AdherentPrincipalController extends Controller
     {
         $typeCarnet = CarnetType::cases();
         $allowedProfils = array_filter(Profil::cases(), function ($profil) {
-            return $profil === Profil::AdherantPrincipal;
+            return $profil === Profil::Adherant;
         });
 
         return view('gerant.adherents.principal.index', compact(

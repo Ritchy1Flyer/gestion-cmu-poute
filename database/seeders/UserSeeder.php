@@ -15,7 +15,7 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-                User::create([
+        User::create([
             'nom' => 'Admin',
             'prenom' => 'Principal',
             'email' => 'admin@example.com',
@@ -39,19 +39,13 @@ class UserSeeder extends Seeder
             'password' => Hash::make('password'),
         ]);
 
-        User::create([
-            'nom' => 'Marc',
-            'prenom' => 'Vice',
-            'email' => 'vp@example.com',
-            'profil' => Profil::VicePresident,
-            'password' => Hash::make('password'),
-        ]);
+
 
         User::create([
             'nom' => 'Lina',
             'prenom' => 'AdherantPrincipal',
             'email' => 'adherantP@example.com',
-            'profil' => Profil::AdherantPrincipal,
+            'profil' => Profil::Adherant,
             'password' => Hash::make('password'),
         ]);
 

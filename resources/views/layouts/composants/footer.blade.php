@@ -11,8 +11,8 @@
                 <ul class="list-inline list-inline-dots mb-0">
                     <li class="list-inline-item">
                         Copyright &copy; 2025
-                        <a href="." class="link-secondary">Tabler</a>.
-                        All rights reserved.
+                        <a href="." class="link-secondary">Tacko Ciss & Diegane Seck</a>.
+                        Université Alioune Diop de Bambey.
                     </li>
                     <li class="list-inline-item">
                         Generated 2025-05-21 13:15 +0000

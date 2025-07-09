@@ -23,7 +23,15 @@ class User extends Authenticatable
         'prenom',
         'email',
         'profil',
-        'password'
+        'date_naissance',
+        'adresse',
+        'telephone',
+        'password',
+        'email_verified_at'
+    ];
+
+    protected $casts = [
+        'date_naissance' => 'datetime'
     ];
 
     /**

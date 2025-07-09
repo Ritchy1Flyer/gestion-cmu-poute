@@ -970,7 +970,7 @@
                                 <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
                             </svg></span>
                         <span class="nav-link-title">
-                            Accueil
+                            Tableau de bord
                         </span>
                     </a>
                 </li>
@@ -991,7 +991,7 @@
                             </svg>
                         </span>
                         <span class="nav-link-title">
-                            Gestion des Adhérents
+                            Adhérents
                         </span>
                     </a>
                 </li>
@@ -1014,7 +1014,7 @@
                             </svg>
                         </span>
                         <span class="nav-link-title">
-                            Gestions des Carnets
+                            Carnets médicaux
                         </span>
                     </a>
                 </li>
@@ -1035,7 +1035,7 @@
                             </svg>
                         </span>
                         <span class="nav-link-title">
-                            Gestions des Beneficiaires
+                            Bénéficiaires
                         </span>
                     </a>
                 </li>
@@ -1056,7 +1056,7 @@
                             </svg>
                         </span>
                         <span class="nav-link-title">
-                            Médicaments
+                            Pharmacie
                         </span>
                     </a>
                 </li>
@@ -1078,7 +1078,7 @@
                             </svg>
                         </span>
                         <span class="nav-link-title">
-                            Gestion des Cotisations
+                            Cotisations
                         </span>
                     </a>
                 </li>
@@ -1096,7 +1096,7 @@
                                 <path d="M20 12v6a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h9" />
                             </svg></span>
                         <span class="nav-link-title">
-                            Gestion des Prestations
+                            Services médicaux
                         </span>
                     </a>
 
@@ -1201,7 +1201,7 @@
                                 <path d="M18.35 5.65l-3.35 3.35" />
                             </svg></span>
                         <span class="nav-link-title">
-                            Help
+                            Aide & Support
                         </span>
                     </a>
                     <div class="dropdown-menu">

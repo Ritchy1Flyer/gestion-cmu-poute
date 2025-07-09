@@ -2,13 +2,14 @@
 
 use App\Http\Controllers\Adherents\AdherentPrincipalController;
 use App\Http\Controllers\Adherents\BeneficiaireController;
-use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Carnet\CarnetController;
 use App\Http\Controllers\Dashboard\DashboardController;
 use App\Http\Controllers\Exports\ExportController;
 use App\Http\Controllers\Paiement\CotisationController;
 use App\Http\Controllers\Prestations\AttestationSoinsController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 //Authentification
@@ -16,11 +17,19 @@ Route::get('/', [AuthController::class, 'show'])->name('login.show');
 Route::post('/login', [AuthController::class, 'login'])->name('login');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Routes CRUD Utilisateurs niveau admin
-Route::resource('users', AdminController::class);
-Route::post('/admin/users/search', [AdminController::class, 'search'])->name('admin.users.search');
+// Profil utilisateur
+Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
+Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+Route::patch('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
 
-//route CRUD Carnet
+Route::get('dashdoard', [DashboardController::class, 'index'])->name('dashboard');
+
+// Mot de passe oublié - Utiliser notre contrôleur personnalisé
+Route::get('forgot-password', [ForgotPasswordController::class, 'showLinkRequestForm'])
+    ->name('password.request');
+Route::post('forgot-password', [ForgotPasswordController::class, 'sendResetLinkEmail'])
+    ->name('password.email');
+
 //Route::resource('carnet', CarnetController::class)->except('create', 'store', 'edit', 'update', 'destroy');
 //route CRUD A.principal
 Route::resource('adherants', AdherentPrincipalController::class);
@@ -118,7 +127,7 @@ Route::prefix('carnets')->name('carnet.')->group(function () {
     Route::post('/reports/custom', [CarnetController::class, 'customReport'])->name('reports.custom');
 });
 
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+//Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
 
 
@@ -155,6 +164,6 @@ Route::prefix('exports/cotisations')->name('cotisations.export.')->group(functio
         ->middleware('throttle:2,1');
 });
 
-
 // Route de suppression de cotisation
 Route::delete('/cotisations/{cotisation}', [CotisationController::class, 'destroy'])->name('cotisations.destroy');
+require __DIR__ . '/admin.php';

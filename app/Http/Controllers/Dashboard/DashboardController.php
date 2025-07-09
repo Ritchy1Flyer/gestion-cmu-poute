@@ -9,13 +9,13 @@ use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index():View
+    public function index(): View
     {
-         // Récupérer tous les profils sauf ceux interdits
+        // Récupérer tous les profils sauf ceux interdits
         $allowedProfils = array_filter(Profil::cases(), function ($profil) {
             return !in_array($profil, [
-                Profil::Default ,
-                Profil::AdherantPrincipal,
+                Profil::Default,
+                Profil::Adherant,
                 Profil::Eleve
             ]);
         });

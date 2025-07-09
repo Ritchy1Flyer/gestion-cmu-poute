@@ -10,14 +10,15 @@ import { Dropdown, Modal, Tooltip, Popover } from "bootstrap";
 import "@tabler/core/js/tabler-theme.js";
 
 // Librairies de graphiques et cartes
-import ApexCharts from "apexcharts";
+//import ApexCharts from "apexcharts";
 import jsVectorMap from "jsvectormap";
 import "jsvectormap/dist/maps/world.js";
 import "jsvectormap/dist/maps/world-merc.js";
-import "./toast";
+//import "./toast";
 import "./deleteConfirmation";
 //import './pageLoader';
 import "./scroll-fix";
+import "./graphique/admin/evolutions-users";
 
 // ================================
 // CONFIGURATION GLOBALE
@@ -51,4 +52,4 @@ window.reinitializeDropdown = function (element) {
 };
 
 // Fonction pour réinitialiser tous les dropdowns
-window.reinitializeAllDropdowns = initializeDropdowns;
+//window.reinitializeDropdown = initializeDropdowns;

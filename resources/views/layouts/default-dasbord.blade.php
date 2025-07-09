@@ -33,28 +33,25 @@
             @include('layouts.composants.president.navbar-president')
         @endif
 
-        @if (auth()->user()->hasProfil(Profil::VicePresident))
-            @include('layouts.composants.viceprecident.sidebar-vice-president')
-            @include('layouts.composants.viceprecident.navbar-vice-president')
-        @endif
+
 
 
         @if (auth()->user()->hasProfil(Profil::Eleve))
             <div>Bievenu l'eleves</div>
         @endif
 
-        @if (auth()->user()->hasProfil(Profil::AdherantPrincipal))
+        @if (auth()->user()->hasProfil(Profil::Adherant))
             @include('layouts.composants.adherant.sidebar-adherant-principal')
             @include('layouts.composants.adherant.navbar-adherant-principal')
         @endif
 
         @if (auth()->user()->hasProfil(Profil::Default))
-            <div>Bienvenu le Participant</div>
+            <div>Bienvenu le benef</div>
         @endif
 
 
         {{-- Remplacez votre code actuel par ceci --}}
-        @if (session('success'))
+        {{-- @if (session('success'))
             <div class="toast-overlay"></div>
             <div class="modern-toast">
                 <button class="toast-close" onclick="closeToast()">&times;</button>
@@ -69,7 +66,7 @@
                     <p class="toast-message">{{ session('success') }}</p>
                 </div>
             </div>
-        @endif
+        @endif --}}
 
         {{-- animation de chargment de la page --}}
         {{-- @include('layouts.composants.page.pageloader') --}}
@@ -393,7 +390,7 @@
             </div>
         </form>
     </div>
-    @yield('scripts')
+    {{-- @yield('scripts') --}}
     <!-- BEGIN PAGE SCRIPTS -->
 
 
@@ -1517,7 +1514,9 @@
     <!-- END PAGE SCRIPTS -->
 
     {{-- Livewire Scripts --}}
-    {{-- @livewireScripts --}}
+    @livewireScripts
+    @stack('scripts')
+
 
 </body>
 
