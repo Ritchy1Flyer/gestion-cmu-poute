@@ -33,43 +33,17 @@
             @include('layouts.composants.president.navbar-president')
         @endif
 
-
-
-
         @if (auth()->user()->hasProfil(Profil::Eleve))
-            <div>Bievenu l'eleves</div>
+            @include('layouts.composants.eleve.navbar-eleve')
         @endif
 
         @if (auth()->user()->hasProfil(Profil::Adherant))
-            @include('layouts.composants.adherant.sidebar-adherant-principal')
-            @include('layouts.composants.adherant.navbar-adherant-principal')
+            @include('layouts.composants.adherant.navbar-adherant')
         @endif
 
         @if (auth()->user()->hasProfil(Profil::Default))
-            <div>Bienvenu le benef</div>
+            @include('layouts.composants.beneficiaire.navbar-beneficiare')
         @endif
-
-
-        {{-- Remplacez votre code actuel par ceci --}}
-        {{-- @if (session('success'))
-            <div class="toast-overlay"></div>
-            <div class="modern-toast">
-                <button class="toast-close" onclick="closeToast()">&times;</button>
-                <div class="toast-content">
-                    <div class="toast-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
-                            stroke-linejoin="round">
-                            <path class="checkmark-animation" d="M5 12l5 5l10 -10" />
-                        </svg>
-                    </div>
-                    <p class="toast-message">{{ session('success') }}</p>
-                </div>
-            </div>
-        @endif --}}
-
-        {{-- animation de chargment de la page --}}
-        {{-- @include('layouts.composants.page.pageloader') --}}
 
         @yield('contenu')
 
