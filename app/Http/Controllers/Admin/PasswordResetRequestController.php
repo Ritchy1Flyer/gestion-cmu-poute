@@ -37,7 +37,7 @@ class PasswordResetRequestController extends Controller
             });
         }
 
-        $requests = $query->orderBy('requested_at', 'desc')->paginate(3);
+        $requests = $query->orderBy('requested_at', 'desc')->paginate(10);
 
         return view('admin.password-requests.index', compact('requests'));
     }

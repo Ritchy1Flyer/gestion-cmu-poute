@@ -59,11 +59,11 @@
                     <div class="card-body">
                         <form method="GET" class="row g-3">
                             <div class="col-md-6">
-                                <input type="text" class="form-control" name="search"
+                                <input type="text" class="form-control" name="search" id="searchInput"
                                     placeholder="Rechercher par nom ou email..." value="{{ request('search') }}">
                             </div>
                             <div class="col-md-4">
-                                <select class="form-select" name="status">
+                                <select class="form-select" name="status" id="statusFilter">
                                     <option value="">Tous les statuts</option>
                                     <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>En
                                         attente</option>
@@ -74,7 +74,7 @@
                                 </select>
                             </div>
                             <div class="col-md-2">
-                                <button type="submit" class="btn btn-primary w-100">Filtrer</button>
+                                <button type="submit" class="btn btn-primary w-100" id="resetFilters">Filtrer</button>
                             </div>
                         </form>
                     </div>
@@ -96,7 +96,9 @@
                             </thead>
                             <tbody>
                                 @forelse($requests as $request)
-                                    <tr>
+                                    <tr class="request-row"
+                                        data-name="{{ strtolower($request->user->prenom . ' ' . $request->user->nom) }}"
+                                        data-email="{{ strtolower($request->email) }}" data-status="{{ $request->status }}">
                                         <td>
                                             <div class="d-flex py-1 align-items-center">
                                                 <span class="avatar me-2">
@@ -179,4 +181,52 @@
 
         @include('layouts.composants.footer')
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const statusFilter = document.getElementById('statusFilter');
+            const resetFilters = document.getElementById('resetFilters');
+            const rows = document.querySelectorAll('.request-row');
+
+            function filterTable() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const selectedStatus = statusFilter ? statusFilter.value : '';
+
+                rows.forEach(row => {
+                    const name = row.dataset.name.toLowerCase();
+                    const email = row.dataset.email.toLowerCase();
+                    const status = row.dataset.status;
+
+                    let showRow = true;
+
+                    // Filtre de recherche
+                    if (searchTerm && !name.includes(searchTerm) && !email.includes(searchTerm)) {
+                        showRow = false;
+                    }
+
+                    // Filtre de statut
+                    if (selectedStatus && status !== selectedStatus) {
+                        showRow = false;
+                    }
+
+                    row.style.display = showRow ? '' : 'none';
+                });
+            }
+
+            searchInput.addEventListener('input', filterTable);
+
+            if (statusFilter) {
+                statusFilter.addEventListener('change', filterTable);
+            }
+
+            if (resetFilters) {
+                resetFilters.addEventListener('click', function() {
+                    searchInput.value = '';
+                    if (statusFilter) statusFilter.value = '';
+                    filterTable();
+                });
+            }
+        });
+    </script>
 @endsection

@@ -21,6 +21,7 @@ Route::name('admin.')->group(function () {
     // Route::post('/admin/users/search', [UserController::class, 'search'])->name('admin.users.search');
 
     // Gestion des médicaments
+    Route::get('/admin/medications/download-template', [MedicamentsController::class, 'downloadTemplate'])->name('medications.download-template');
     Route::resource('medications', MedicamentsController::class);
     Route::get('medications-import', [MedicamentsController::class, 'import'])->name('medications.import');
     Route::post('medications-import', [MedicamentsController::class, 'processImport'])->name('medications.process-import');

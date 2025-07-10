@@ -19,6 +19,7 @@ class UserController extends Controller
     /**
      * Display a listing of the resource.
      */
+
     public function index(Request $request)
     {
         $query = User::query();
@@ -33,7 +34,7 @@ class UserController extends Controller
         }
 
         if ($request->filled('profil')) {
-            $query->where('profil', $request->role);
+            $query->where('profil', $request->profil);
         }
 
         if ($request->filled('status')) {
@@ -44,13 +45,17 @@ class UserController extends Controller
             }
         }
 
-        $users = User::whereNotIn('profil', [
-            Profil::Default->value,
-            Profil::Adherant->value,
-            Profil::Eleve->value
-        ])->orderBy('created_at', 'desc')->paginate(10);
+        $profils = array_filter(Profil::cases(), function ($profil) {
+            return !in_array($profil, [Profil::Adherant, Profil::Default]);
+        });
 
-        return view('admin.users.index', compact('users'));
+        // $users = $query->whereNotIn('profil', [
+        //     Profil::Default->value,
+        //     Profil::Adherant->value,
+        //     Profil::Eleve->value
+        // ])->orderBy('created_at', 'desc')->paginate(10);
+        $users = User::orderBy('created_at', 'desc')->paginate(10);
+        return view('admin.users.index', compact('users', 'profils'));
     }
 
     /**

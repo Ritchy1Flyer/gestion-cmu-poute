@@ -150,6 +150,6 @@
                 </div>
             </div>
         </div>
+        @include('layouts.composants.footer')
     </div>
-    @include('layouts.composants.footer')
 @endsection

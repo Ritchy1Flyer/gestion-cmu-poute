@@ -1,6 +1,5 @@
 @extends('layouts.default-dasbord')
 
-
 @section('title', 'Importer des médicaments')
 
 @section('contenu')
@@ -9,25 +8,63 @@
             <div class="container-xl">
                 <div class="row g-2 align-items-center">
                     <div class="col">
-                        <div class="page-pretitle">
-                            Administration
-                        </div>
-                        <h2 class="page-title">
-                            Importer des médicaments
-                        </h2>
+                        <div class="page-pretitle">Administration</div>
+                        <h2 class="page-title">Importer des médicaments</h2>
                     </div>
                     <div class="col-auto ms-auto d-print-none">
                         <div class="btn-list">
-                            <a href="{{ route('admin.medications.index') }}" class="btn">
-                                Retour à la liste
-                            </a>
+                            <a href="{{ route('admin.medications.index') }}" class="btn">Retour à la liste</a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+
         <div class="page-body">
             <div class="container-xl">
+                <!-- Messages d'erreur et de succès -->
+                @if (session('error'))
+                    <div class="alert alert-danger alert-dismissible" role="alert">
+                        <div class="d-flex">
+                            <div>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24"
+                                    height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <circle cx="12" cy="12" r="9" />
+                                    <line x1="12" y1="8" x2="12" y2="12" />
+                                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="alert-title">Erreur!</h4>
+                                <div class="text-muted">{{ session('error') }}</div>
+                            </div>
+                        </div>
+                        <a class="btn-close" data-bs-dismiss="alert" aria-label="close"></a>
+                    </div>
+                @endif
+
+                @if (session('success'))
+                    <div class="alert alert-success alert-dismissible" role="alert">
+                        <div class="d-flex">
+                            <div>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24"
+                                    height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M5 12l5 5l10 -10" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="alert-title">Succès!</h4>
+                                <div class="text-muted">{{ session('success') }}</div>
+                            </div>
+                        </div>
+                        <a class="btn-close" data-bs-dismiss="alert" aria-label="close"></a>
+                    </div>
+                @endif
+
                 <div class="row row-cards">
                     <!-- Instructions -->
                     <div class="col-md-8">
@@ -77,7 +114,7 @@
                                         <div class="text-muted">
                                             Utilisez notre modèle CSV pré-formaté pour éviter les erreurs.
                                             <div class="mt-2">
-                                                <a href="{{ route('admin.medications.import') }}"
+                                                <a href="{{ route('admin.medications.download-template') }}"
                                                     class="btn btn-outline-primary btn-sm">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24"
                                                         height="24" viewBox="0 0 24 24" stroke-width="2"
@@ -86,7 +123,8 @@
                                                         <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                                                         <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
                                                         <polyline points="7,11 12,16 17,11" />
-                                                        <line x1="12" y1="4" x2="12" y2="16" />
+                                                        <line x1="12" y1="4" x2="12"
+                                                            y2="16" />
                                                     </svg>
                                                     Télécharger le modèle CSV
                                                 </a>
@@ -102,13 +140,14 @@
                                 </div>
                             </div>
                         </div>
+
                         <!-- Exemple de données -->
                         <div class="card mt-3">
                             <div class="card-header">
                                 <h3 class="card-title">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="24" height="24"
-                                        viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
-                                        stroke-linecap="round" stroke-linejoin="round">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="24"
+                                        height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+                                        fill="none" stroke-linecap="round" stroke-linejoin="round">
                                         <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                                         <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
                                         <line x1="9" y1="9" x2="15" y2="15" />
@@ -181,6 +220,7 @@
                             </div>
                         </div>
                     </div>
+
                     <!-- Formulaire d'import -->
                     <div class="col-md-4">
                         <div class="card">
@@ -245,6 +285,7 @@
                                 </div>
                             </form>
                         </div>
+
                         <!-- Aide -->
                         <div class="card mt-3">
                             <div class="card-header">
@@ -301,7 +342,7 @@
                                                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                                                 <path d="M5 12l5 5l10 -10" />
                                             </svg>
-                                            Vérifiez les codes uniques
+                                            Vérifiez que toutes les lignes ont le même nombre de colonnes
                                         </li>
                                     </ul>
                                 </div>
@@ -309,6 +350,8 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Résultats de l'import -->
                 @if (session('import_results'))
                     <div class="row mt-3">
                         <div class="col-12">
@@ -328,10 +371,10 @@
                                             </div>
                                         </div>
                                         <div class="col-md-3">
-                                            <div class="card card-sm bg-warning-lt">
+                                            <div class="card card-sm bg-info-lt">
                                                 <div class="card-body text-center">
-                                                    <div class="h1 text-warning">{{ $results['updated'] }}</div>
-                                                    <div class="text-muted">Mis à jour</div>
+                                                    <div class="h1 text-info">{{ $results['skipped'] ?? 0 }}</div>
+                                                    <div class="text-muted">Lignes ignorées</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -344,14 +387,15 @@
                                             </div>
                                         </div>
                                         <div class="col-md-3">
-                                            <div class="card card-sm bg-info-lt">
+                                            <div class="card card-sm bg-secondary-lt">
                                                 <div class="card-body text-center">
-                                                    <div class="h1 text-info">{{ $results['total'] }}</div>
+                                                    <div class="h1 text-secondary">{{ $results['total'] }}</div>
                                                     <div class="text-muted">Total traité</div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+
                                     @if (!empty($results['error_details']))
                                         <div class="mt-3">
                                             <h4>Détails des erreurs</h4>
@@ -384,6 +428,4 @@
         </div>
         @include('layouts.composants.footer')
     </div>
-
-
 @endsection

@@ -1,0 +1,426 @@
+<div class="page-wrapper">
+    <div class="page-header d-print-none">
+        <div class="container-xl">
+            <div class="row g-2 align-items-center">
+                <div class="col">
+                    <div class="page-pretitle">Administration</div>
+                    <h2 class="page-title">Gestion des médicaments</h2>
+                </div>
+                <div class="col-auto ms-auto d-print-none">
+                    <div class="btn-list">
+                        <a href="{{ route('admin.medications.import') }}" class="btn btn-outline-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
+                                viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+                                <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+                                <path d="M12 11v6" />
+                                <path d="M9 14l3 -3l3 3" />
+                            </svg>
+                            Importer CSV
+                        </a>
+                        <a href="{{ route('admin.medications.create') }}" class="btn btn-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
+                                viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                            </svg>
+                            Nouveau médicament
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-body">
+        <div class="container-xl">
+            @if (session()->has('success'))
+                <div class="alert alert-success alert-dismissible" role="alert">
+                    <div class="d-flex">
+                        <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24"
+                                height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M5 12l5 5l10 -10" />
+                            </svg>
+                        </div>
+                        <div>{{ session('success') }}</div>
+                    </div>
+                    <a class="btn-close" data-bs-dismiss="alert" aria-label="close"></a>
+                </div>
+            @endif
+
+            @if (session()->has('error'))
+                <div class="alert alert-danger alert-dismissible" role="alert">
+                    <div class="d-flex">
+                        <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24"
+                                height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M18 6l-12 12" />
+                                <path d="M6 6l12 12" />
+                            </svg>
+                        </div>
+                        <div>{{ session('error') }}</div>
+                    </div>
+                    <a class="btn-close" data-bs-dismiss="alert" aria-label="close"></a>
+                </div>
+            @endif
+
+            <!-- Statistiques -->
+            <div class="row row-cards mb-3">
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card card-sm">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-auto">
+                                    <span class="bg-primary text-white avatar">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24"
+                                            height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+                                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                            <path d="M4.5 12.5l8 -8a4.94 4.94 0 0 1 7 7l-8 8a4.94 4.94 0 0 1 -7 -7" />
+                                            <path d="M8.5 8.5l7 7" />
+                                        </svg>
+                                    </span>
+                                </div>
+                                <div class="col">
+                                    <div class="font-weight-medium">{{ number_format($stats['total']) }}</div>
+                                    <div class="text-muted">Total médicaments</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card card-sm">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-auto">
+                                    <span class="bg-success text-white avatar">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24"
+                                            height="24" viewBox="0 0 24 24" stroke-width="2"
+                                            stroke="currentColor" fill="none" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                            <path d="M5 12l5 5l10 -10" />
+                                        </svg>
+                                    </span>
+                                </div>
+                                <div class="col">
+                                    <div class="font-weight-medium">{{ number_format($stats['available']) }}</div>
+                                    <div class="text-muted">Disponibles</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card card-sm">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-auto">
+                                    <span class="bg-danger text-white avatar">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24"
+                                            height="24" viewBox="0 0 24 24" stroke-width="2"
+                                            stroke="currentColor" fill="none" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                            <path d="M10 14l2 -2m0 0l2 -2m-2 2l-2 -2m2 2l2 2" />
+                                            <path d="M12 3c7.2 0 9 1.8 9 9s-1.8 9 -9 9s-9 -1.8 -9 -9s1.8 -9 9 -9z" />
+                                        </svg>
+                                    </span>
+                                </div>
+                                <div class="col">
+                                    <div class="font-weight-medium">{{ number_format($stats['unavailable']) }}</div>
+                                    <div class="text-muted">Indisponibles</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card card-sm">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-auto">
+                                    <span class="bg-info text-white avatar">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24"
+                                            height="24" viewBox="0 0 24 24" stroke-width="2"
+                                            stroke="currentColor" fill="none" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                            <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+                                            <path d="M12 9h.01" />
+                                            <path d="M11 12h1v4h1" />
+                                        </svg>
+                                    </span>
+                                </div>
+                                <div class="col">
+                                    <div class="font-weight-medium">{{ $medications->total() }}</div>
+                                    <div class="text-muted">Résultats</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtres et recherche -->
+            <div class="row row-cards mb-3">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row g-2">
+                                <div class="col-md-4">
+                                    <div class="input-icon">
+                                        <span class="input-icon-addon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24"
+                                                height="24" viewBox="0 0 24 24" stroke-width="2"
+                                                stroke="currentColor" fill="none" stroke-linecap="round"
+                                                stroke-linejoin="round">
+                                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                                <circle cx="10" cy="10" r="7" />
+                                                <line x1="21" y1="21" x2="15" y2="15" />
+                                            </svg>
+                                        </span>
+                                        <input type="text" wire:model.live.debounce.300ms="search"
+                                            class="form-control" placeholder="Rechercher un médicament...">
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <select wire:model.live="categoryFilter" class="form-select">
+                                        <option value="">Toutes les catégories</option>
+                                        @foreach ($categories as $category)
+                                            <option value="{{ $category }}">{{ $category }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <select wire:model.live="availabilityFilter" class="form-select">
+                                        <option value="">Tous les statuts</option>
+                                        <option value="available">Disponibles</option>
+                                        <option value="unavailable">Non disponibles</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <select wire:model.live="prescriptionFilter" class="form-select">
+                                        <option value="">Prescription</option>
+                                        <option value="required">Requise</option>
+                                        <option value="not_required">Non requise</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <button type="button" wire:click="resetFilters"
+                                        class="btn btn-outline-secondary w-100">
+                                        Réinitialiser
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Liste des médicaments -->
+            <div class="row row-cards">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="table table-vcenter card-table">
+                                <thead>
+                                    <tr>
+                                        <th>Médicament</th>
+                                        <th>Classe thérapeutique</th>
+                                        <th>Prix</th>
+                                        <th>Statut</th>
+                                        <th>Prescription</th>
+                                        <th class="w-1"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse($medications as $medication)
+                                        <tr wire:key="medication-{{ $medication->id }}">
+                                            <td>
+                                                <div class="d-flex py-1 align-items-center">
+                                                    <span class="avatar me-2">
+                                                        {{ strtoupper(substr($medication->nom_commercial, 0, 1) . substr($medication->classe_therapeutique ?? '', 0, 1)) }}
+                                                    </span>
+                                                    <div class="flex-fill">
+                                                        <div class="font-weight-medium">
+                                                            {{ $medication->nom_commercial }}
+                                                        </div>
+                                                        <div class="text-muted">
+                                                            <span>{{ $medication->dci_principe_actif }}</span>
+                                                            @if ($medication->dosage)
+                                                                <span class="ms-1">{{ $medication->dosage }}</span>
+                                                            @endif
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="badge bg-azure-lt">{{ $medication->classe_therapeutique }}</span>
+                                            </td>
+                                            <td>{{ number_format($medication->prix_maj, 0, ',', ' ') }} FCFA</td>
+                                            <td>
+                                                @if ($medication->is_available)
+                                                    <span class="badge bg-success">Disponible</span>
+                                                @else
+                                                    <span class="badge bg-danger">Indisponible</span>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                @if ($medication->requires_prescription)
+                                                    <span class="badge bg-warning">Requise</span>
+                                                @else
+                                                    <span class="badge bg-info">Non requise</span>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <div class="btn-list flex-nowrap">
+                                                    <a href="{{ route('admin.medications.show', $medication) }}"
+                                                        class="btn btn-sm btn-outline-primary">
+                                                        Voir
+                                                    </a>
+                                                    <div class="dropdown">
+                                                        <button class="btn btn-sm dropdown-toggle align-text-top"
+                                                            data-bs-toggle="dropdown">
+                                                            Actions
+                                                        </button>
+                                                        <div class="dropdown-menu dropdown-menu-end">
+                                                            <a class="dropdown-item"
+                                                                href="{{ route('admin.medications.edit', $medication) }}">
+                                                                <svg xmlns="http://www.w3.org/2000/svg"
+                                                                    class="icon dropdown-item-icon" width="24"
+                                                                    height="24" viewBox="0 0 24 24"
+                                                                    stroke-width="2" stroke="currentColor"
+                                                                    fill="none" stroke-linecap="round"
+                                                                    stroke-linejoin="round">
+                                                                    <path stroke="none" d="M0 0h24v24H0z"
+                                                                        fill="none" />
+                                                                    <path
+                                                                        d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" />
+                                                                    <path
+                                                                        d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" />
+                                                                    <path d="M16 5l3 3" />
+                                                                </svg>
+                                                                Modifier
+                                                            </a>
+                                                            <form
+                                                                action="{{ route('admin.medications.destroy', $medication) }}"
+                                                                method="POST" class="d-inline">
+                                                                @csrf
+                                                                @method('DELETE')
+                                                                <button type="button"
+                                                                    class="dropdown-item text-danger"
+                                                                    onclick="deleteMedication({{ $medication->id }})">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                                                        class="icon dropdown-item-icon" width="24"
+                                                                        height="24" viewBox="0 0 24 24"
+                                                                        stroke-width="2" stroke="currentColor"
+                                                                        fill="none" stroke-linecap="round"
+                                                                        stroke-linejoin="round">
+                                                                        <path stroke="none" d="M0 0h24v24H0z"
+                                                                            fill="none" />
+                                                                        <line x1="4" y1="7"
+                                                                            x2="20" y2="7" />
+                                                                        <line x1="10" y1="11"
+                                                                            x2="10" y2="17" />
+                                                                        <line x1="14" y1="11"
+                                                                            x2="14" y2="17" />
+                                                                        <path
+                                                                            d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+                                                                        <path
+                                                                            d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+                                                                    </svg>
+                                                                    Supprimer
+                                                                </button>
+
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="6" class="text-center py-4">
+                                                <div class="empty">
+                                                    <div class="empty-img">
+                                                        <img src="{{ asset('img/undraw_medicine_b1ol.svg') }}"
+                                                            height="128" alt="">
+                                                    </div>
+                                                    <p class="empty-title">Aucun médicament trouvé</p>
+                                                    <p class="empty-subtitle text-muted">
+                                                        @if ($search || $categoryFilter || $availabilityFilter || $prescriptionFilter)
+                                                            Aucun médicament ne correspond à vos critères de recherche.
+                                                        @else
+                                                            Commencez par ajouter votre premier médicament ou importez
+                                                            une liste
+                                                            depuis un fichier CSV.
+                                                        @endif
+                                                    </p>
+                                                    <div class="empty-action">
+                                                        @if ($search || $categoryFilter || $availabilityFilter || $prescriptionFilter)
+                                                            <button wire:click="resetFilters"
+                                                                class="btn btn-outline-primary">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" class="icon"
+                                                                    width="24" height="24" viewBox="0 0 24 24"
+                                                                    stroke-width="2" stroke="currentColor"
+                                                                    fill="none" stroke-linecap="round"
+                                                                    stroke-linejoin="round">
+                                                                    <path stroke="none" d="M0 0h24v24H0z"
+                                                                        fill="none" />
+                                                                    <path
+                                                                        d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" />
+                                                                    <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" />
+                                                                </svg>
+                                                                Réinitialiser les filtres
+                                                            </button>
+                                                        @else
+                                                            <a href="{{ route('admin.medications.create') }}"
+                                                                class="btn btn-primary">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" class="icon"
+                                                                    width="24" height="24" viewBox="0 0 24 24"
+                                                                    stroke-width="2" stroke="currentColor"
+                                                                    fill="none" stroke-linecap="round"
+                                                                    stroke-linejoin="round">
+                                                                    <line x1="12" y1="5"
+                                                                        x2="12" y2="19" />
+                                                                    <line x1="5" y1="12"
+                                                                        x2="19" y2="12" />
+                                                                </svg>
+                                                                Ajouter un médicament
+                                                            </a>
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                        @if ($medications->hasPages())
+                            <div class="card-footer">
+                                {{ $medications->links() }}
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal de confirmation de suppression -->
+
+        </div>
+    </div>
+    @include('layouts.composants.footer')
+</div>

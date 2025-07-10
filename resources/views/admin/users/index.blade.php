@@ -71,20 +71,20 @@
                     <div class="card-body">
                         <form method="GET" class="row g-3">
                             <div class="col-md-4">
-                                <input type="text" class="form-control" name="search"
+                                <input type="text" class="form-control" id="searchInput" name="search"
                                     placeholder="Rechercher par nom ou email..." value="{{ request('search') }}">
                             </div>
                             <div class="col-md-3">
-                                <select class="form-select" name="role">
+                                <select class="form-select" name="profil" id="roleFilter">
                                     <option value="">Tous les rôles</option>
-                                    <option value="user" {{ request('role') === 'user' ? 'selected' : '' }}>Utilisateur
-                                    </option>
-                                    <option value="admin" {{ request('role') === 'admin' ? 'selected' : '' }}>
-                                        Administrateur</option>
+                                    @foreach ($profils as $profil)
+                                        <option value="{{ $profil->value }}">{{ $profil->value }}</option>
+                                    @endforeach
+
                                 </select>
                             </div>
                             <div class="col-md-3">
-                                <select class="form-select" name="status">
+                                <select class="form-select" name="status" id="statusFilter">
                                     <option value="">Tous les statuts</option>
                                     <option value="verified" {{ request('status') === 'verified' ? 'selected' : '' }}>
                                         Vérifié</option>
@@ -93,7 +93,7 @@
                                 </select>
                             </div>
                             <div class="col-md-2">
-                                <button type="submit" class="btn btn-primary w-100">Filtrer</button>
+                                <button type="submit" class="btn btn-primary w-100" id="resetFilters">Filtrer</button>
                             </div>
                         </form>
                     </div>
@@ -114,7 +114,9 @@
                             </thead>
                             <tbody>
                                 @forelse($users as $user)
-                                    <tr>
+                                    <tr class="user-row" data-name="{{ strtolower($user->nom) }}"
+                                        data-email="{{ strtolower($user->email) }}" data-profil="{{ $user->profil }}"
+                                        data-verified="{{ $user->email_verified_at ? 'true' : 'false' }}">
                                         <td>
                                             <div class="d-flex py-1 align-items-center">
                                                 <span
@@ -253,5 +255,73 @@
                 console.error('Erreur:', error);
             });
         }
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const roleFilter = document.getElementById('roleFilter');
+            const statusFilter = document.getElementById('statusFilter');
+            const resetFilters = document.getElementById('resetFilters');
+            const rows = document.querySelectorAll('.user-row');
+
+            function filterTable() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const selectedRole = roleFilter ? roleFilter.value : '';
+                const selectedStatus = statusFilter ? statusFilter.value : '';
+
+                rows.forEach(row => {
+                    const name = row.dataset.name.toLowerCase();
+                    const email = row.dataset.email.toLowerCase();
+                    const role = row.dataset.profil;
+                    const isVerified = row.dataset.verified === 'true';
+
+                    let showRow = true;
+
+                    // Filtre de recherche
+                    if (searchTerm && !name.includes(searchTerm) && !email.includes(searchTerm)) {
+                        showRow = false;
+                    }
+
+                    // Filtre de rôle
+                    if (selectedRole && role !== selectedRole) {
+                        showRow = false;
+                    }
+
+                    // Filtre de statut
+                    if (selectedStatus) {
+                        switch (selectedStatus) {
+                            case 'verified':
+                                if (!isVerified) showRow = false;
+                                break;
+                            case 'unverified':
+                                if (isVerified) showRow = false;
+                                break;
+                        }
+                    }
+
+                    row.style.display = showRow ? '' : 'none';
+                });
+            }
+
+            searchInput.addEventListener('input', filterTable);
+
+            if (roleFilter) {
+                roleFilter.addEventListener('change', filterTable);
+            }
+
+            if (statusFilter) {
+                statusFilter.addEventListener('change', filterTable);
+            }
+
+            if (resetFilters) {
+                resetFilters.addEventListener('click', function() {
+                    searchInput.value = '';
+                    if (roleFilter) roleFilter.value = '';
+                    if (statusFilter) statusFilter.value = '';
+                    filterTable();
+                });
+            }
+        });
     </script>
 @endsection
