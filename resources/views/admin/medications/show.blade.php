@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.default-dasbord')
 
 @section('title', 'Détails du médicament')
 
@@ -12,7 +12,7 @@
                             Administration
                         </div>
                         <h2 class="page-title">
-                            {{ $medication->name }}
+                            {{ $medication->nom_commercial }}
                         </h2>
                     </div>
                     <div class="col-auto ms-auto d-print-none">
@@ -60,7 +60,6 @@
                 </div>
             </div>
         </div>
-
         <div class="page-body">
             <div class="container-xl">
                 <div class="row row-deck row-cards">
@@ -74,15 +73,16 @@
                                 <div class="row">
                                     <div class="col-6">
                                         <div class="mb-3">
-                                            <label class="form-label">Nom</label>
-                                            <div class="form-control-plaintext">{{ $medication->name }}</div>
+                                            <label class="form-label">Nom commercial</label>
+                                            <div class="form-control-plaintext">{{ $medication->nom_commercial }}</div>
                                         </div>
                                     </div>
                                     <div class="col-6">
                                         <div class="mb-3">
-                                            <label class="form-label">Code</label>
+                                            <label class="form-label">DCI / Principe actif</label>
                                             <div class="form-control-plaintext">
-                                                <span class="badge bg-secondary">{{ $medication->code }}</span>
+                                                <span
+                                                    class="badge bg-secondary">{{ $medication->dci_principe_actif }}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -90,50 +90,55 @@
                                 <div class="row">
                                     <div class="col-6">
                                         <div class="mb-3">
-                                            <label class="form-label">Catégorie</label>
-                                            <div class="form-control-plaintext">{{ $medication->category }}</div>
+                                            <label class="form-label">Classe thérapeutique</label>
+                                            <div class="form-control-plaintext">{{ $medication->classe_therapeutique }}
+                                            </div>
                                         </div>
                                     </div>
+                                    <div class="col-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Sous-classe</label>
+                                            <div class="form-control-plaintext">{{ $medication->sous_classe }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
                                     <div class="col-6">
                                         <div class="mb-3">
                                             <label class="form-label">Dosage</label>
                                             <div class="form-control-plaintext">{{ $medication->dosage }}</div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="mb-3">
-                                    <label class="form-label">Description</label>
-                                    <div class="form-control-plaintext">
-                                        {{ $medication->description ?: 'Aucune description' }}</div>
+                                    <div class="col-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Forme galénique</label>
+                                            <div class="form-control-plaintext">{{ $medication->forme_galenique }}</div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-
                     <!-- Stock et disponibilité -->
                     <div class="col-md-6">
                         <div class="card">
                             <div class="card-header">
-                                <h3 class="card-title">Stock et disponibilité</h3>
+                                <h3 class="card-title">Disponibilité</h3>
                             </div>
                             <div class="card-body">
                                 <div class="row">
                                     <div class="col-6">
                                         <div class="mb-3">
-                                            <label class="form-label">Stock actuel</label>
+                                            <label class="form-label">Prix MAJ</label>
                                             <div class="form-control-plaintext">
-                                                <span
-                                                    class="badge bg-{{ $medication->stock_quantity > 10 ? 'success' : ($medication->stock_quantity > 0 ? 'warning' : 'danger') }}">
-                                                    {{ $medication->stock_quantity }} unités
-                                                </span>
-                                            </div>
+                                                {{ number_format($medication->prix_maj, 2) }} €</div>
                                         </div>
                                     </div>
                                     <div class="col-6">
                                         <div class="mb-3">
-                                            <label class="form-label">Prix unitaire</label>
+                                            <label class="form-label">Tarif référence SEN-CSU</label>
                                             <div class="form-control-plaintext">
-                                                {{ number_format($medication->unit_price, 2) }} €</div>
+                                                {{ number_format($medication->tarif_ref_sen_csu, 2) }} €</div>
                                         </div>
                                     </div>
                                 </div>
@@ -166,7 +171,6 @@
                             </div>
                         </div>
                     </div>
-
                     <!-- Statistiques d'utilisation -->
                     <div class="col-12">
                         <div class="card">
@@ -291,7 +295,6 @@
                             </div>
                         </div>
                     </div>
-
                     <!-- Historique des demandes récentes -->
                     <div class="col-12">
                         <div class="card">
@@ -394,5 +397,7 @@
                 </div>
             </div>
         </div>
+        @include('layouts.composants.footer')
     </div>
+
 @endsection

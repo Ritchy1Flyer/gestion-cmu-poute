@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\MedicamentsController;
 use App\Http\Controllers\Admin\PasswordResetRequestController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AdminDashboardController;
@@ -18,4 +19,9 @@ Route::name('admin.')->group(function () {
     Route::post('password-requests/{passwordRequest}/process', [PasswordResetRequestController::class, 'process'])
         ->name('password-requests.process');
     // Route::post('/admin/users/search', [UserController::class, 'search'])->name('admin.users.search');
+
+    // Gestion des médicaments
+    Route::resource('medications', MedicamentsController::class);
+    Route::get('medications-import', [MedicamentsController::class, 'import'])->name('medications.import');
+    Route::post('medications-import', [MedicamentsController::class, 'processImport'])->name('medications.process-import');
 });

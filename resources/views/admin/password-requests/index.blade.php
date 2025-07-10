@@ -170,7 +170,7 @@
                     </div>
                     @if ($requests->hasPages())
                         <div class="card-footer">
-                            {{ $requests->appends(request()->query())->links() }}
+                            {{ $requests->appends(request()->query())->links('pagination::bootstrap-4') }}
                         </div>
                     @endif
                 </div>

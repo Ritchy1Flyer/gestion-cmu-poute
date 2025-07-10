@@ -1,8 +1,9 @@
-@extends('layouts.admin')
+@extends('layouts.default-dasbord')
+
 
 @section('title', 'Importer des médicaments')
 
-@section('content')
+@section('contenu')
     <div class="page-wrapper">
         <div class="page-header d-print-none">
             <div class="container-xl">
@@ -25,7 +26,6 @@
                 </div>
             </div>
         </div>
-
         <div class="page-body">
             <div class="container-xl">
                 <div class="row row-cards">
@@ -52,14 +52,20 @@
                                         <div class="text-muted">
                                             Votre fichier CSV doit contenir les colonnes suivantes dans cet ordre exact :
                                             <ul class="mt-2">
-                                                <li><strong>name</strong> - Nom du médicament (obligatoire)</li>
-                                                <li><strong>code</strong> - Code unique du médicament (obligatoire)</li>
-                                                <li><strong>category</strong> - Catégorie du médicament (obligatoire)</li>
+                                                <li><strong>nom_commercial</strong> - Nom commercial du médicament
+                                                    (obligatoire)</li>
+                                                <li><strong>dci_principe_actif</strong> - DCI / Principe actif (optionnel)
+                                                </li>
+                                                <li><strong>classe_therapeutique</strong> - Classe thérapeutique
+                                                    (obligatoire)</li>
+                                                <li><strong>sous_classe</strong> - Sous-classe (optionnel)</li>
                                                 <li><strong>dosage</strong> - Dosage (optionnel)</li>
-                                                <li><strong>description</strong> - Description (optionnel)</li>
-                                                <li><strong>stock_quantity</strong> - Quantité en stock (obligatoire,
-                                                    nombre)</li>
-                                                <li><strong>unit_price</strong> - Prix unitaire (obligatoire, décimal)</li>
+                                                <li><strong>forme_galenique</strong> - Forme galénique (obligatoire)</li>
+                                                <li><strong>prix_maj</strong> - Prix MAJ (obligatoire, décimal)</li>
+                                                <li><strong>tarif_ref_sen_csu</strong> - Tarif référence SEN-CSU (optionnel,
+                                                    décimal)</li>
+                                                <li><strong>taux_pec_sen_csu</strong> - Taux PEC SEN-CSU (optionnel,
+                                                    décimal)</li>
                                                 <li><strong>is_available</strong> - Disponibilité (1 ou 0)</li>
                                                 <li><strong>requires_prescription</strong> - Prescription requise (1 ou 0)
                                                 </li>
@@ -96,7 +102,6 @@
                                 </div>
                             </div>
                         </div>
-
                         <!-- Exemple de données -->
                         <div class="card mt-3">
                             <div class="card-header">
@@ -117,12 +122,15 @@
                                     <table class="table table-sm">
                                         <thead>
                                             <tr>
-                                                <th>name</th>
-                                                <th>code</th>
-                                                <th>category</th>
+                                                <th>nom_commercial</th>
+                                                <th>dci_principe_actif</th>
+                                                <th>classe_therapeutique</th>
+                                                <th>sous_classe</th>
                                                 <th>dosage</th>
-                                                <th>stock_quantity</th>
-                                                <th>unit_price</th>
+                                                <th>forme_galenique</th>
+                                                <th>prix_maj</th>
+                                                <th>tarif_ref_sen_csu</th>
+                                                <th>taux_pec_sen_csu</th>
                                                 <th>is_available</th>
                                                 <th>requires_prescription</th>
                                             </tr>
@@ -130,31 +138,40 @@
                                         <tbody>
                                             <tr>
                                                 <td>Paracétamol</td>
-                                                <td>PARA500</td>
+                                                <td>Acétaminophène</td>
                                                 <td>Analgésiques</td>
+                                                <td>Antipyrétique</td>
                                                 <td>500mg</td>
-                                                <td>100</td>
+                                                <td>Comprimé</td>
                                                 <td>2.50</td>
+                                                <td>2.20</td>
+                                                <td>90</td>
                                                 <td>1</td>
                                                 <td>0</td>
                                             </tr>
                                             <tr>
                                                 <td>Amoxicilline</td>
-                                                <td>AMOX250</td>
+                                                <td>Amoxicilline</td>
                                                 <td>Antibiotiques</td>
+                                                <td>Pénicilline</td>
                                                 <td>250mg</td>
-                                                <td>50</td>
+                                                <td>Gélule</td>
                                                 <td>8.75</td>
+                                                <td>7.50</td>
+                                                <td>85</td>
                                                 <td>1</td>
                                                 <td>1</td>
                                             </tr>
                                             <tr>
                                                 <td>Ibuprofène</td>
-                                                <td>IBU400</td>
+                                                <td>Ibuprofène</td>
                                                 <td>Anti-inflammatoires</td>
+                                                <td>Anti-inflammatoire non stéroïdien</td>
                                                 <td>400mg</td>
-                                                <td>75</td>
+                                                <td>Comprimé</td>
                                                 <td>3.20</td>
+                                                <td>2.90</td>
+                                                <td>80</td>
                                                 <td>1</td>
                                                 <td>0</td>
                                             </tr>
@@ -164,7 +181,6 @@
                             </div>
                         </div>
                     </div>
-
                     <!-- Formulaire d'import -->
                     <div class="col-md-4">
                         <div class="card">
@@ -196,7 +212,6 @@
                                         @enderror
                                         <small class="form-hint">Formats acceptés : CSV uniquement</small>
                                     </div>
-
                                     <div class="mb-3">
                                         <label class="form-check form-switch">
                                             <input class="form-check-input" type="checkbox" name="update_existing"
@@ -206,7 +221,6 @@
                                         <small class="form-hint">Si coché, les médicaments avec le même code seront mis à
                                             jour</small>
                                     </div>
-
                                     <div class="mb-3">
                                         <label class="form-check form-switch">
                                             <input class="form-check-input" type="checkbox" name="skip_errors"
@@ -231,7 +245,6 @@
                                 </div>
                             </form>
                         </div>
-
                         <!-- Aide -->
                         <div class="card mt-3">
                             <div class="card-header">
@@ -296,7 +309,6 @@
                         </div>
                     </div>
                 </div>
-
                 @if (session('import_results'))
                     <div class="row mt-3">
                         <div class="col-12">
@@ -306,7 +318,6 @@
                                 </div>
                                 <div class="card-body">
                                     @php $results = session('import_results'); @endphp
-
                                     <div class="row">
                                         <div class="col-md-3">
                                             <div class="card card-sm bg-success-lt">
@@ -341,7 +352,6 @@
                                             </div>
                                         </div>
                                     </div>
-
                                     @if (!empty($results['error_details']))
                                         <div class="mt-3">
                                             <h4>Détails des erreurs</h4>
@@ -372,5 +382,8 @@
                 @endif
             </div>
         </div>
+        @include('layouts.composants.footer')
     </div>
+
+
 @endsection

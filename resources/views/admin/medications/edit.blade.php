@@ -1,8 +1,9 @@
-@extends('layouts.admin')
+@extends('layouts.default-dasbord')
+
 
 @section('title', 'Modifier le médicament')
 
-@section('content')
+@section('contenu')
     <div class="page-wrapper">
         <div class="page-header d-print-none">
             <div class="container-xl">
@@ -12,7 +13,7 @@
                             Administration
                         </div>
                         <h2 class="page-title">
-                            Modifier {{ $medication->name }}
+                            Modifier {{ $medication->nom_commercial }}
                         </h2>
                     </div>
                     <div class="col-auto ms-auto d-print-none">
@@ -28,7 +29,6 @@
                 </div>
             </div>
         </div>
-
         <div class="page-body">
             <div class="container-xl">
                 <div class="row row-cards">
@@ -43,74 +43,86 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="mb-3">
-                                            <label class="form-label required">Nom du médicament</label>
-                                            <input type="text" name="name"
-                                                class="form-control @error('name') is-invalid @enderror"
-                                                value="{{ old('name', $medication->name) }}" placeholder="Ex: Paracétamol"
-                                                required>
-                                            @error('name')
+                                            <label class="form-label required">Nom commercial</label>
+                                            <input type="text" name="nom_commercial"
+                                                class="form-control @error('nom_commercial') is-invalid @enderror"
+                                                value="{{ old('nom_commercial', $medication->nom_commercial) }}"
+                                                placeholder="Ex: Paracétamol" required>
+                                            @error('nom_commercial')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="mb-3">
-                                            <label class="form-label required">Code médicament</label>
-                                            <input type="text" name="code"
-                                                class="form-control @error('code') is-invalid @enderror"
-                                                value="{{ old('code', $medication->code) }}" placeholder="Ex: PARA500"
-                                                required>
-                                            @error('code')
+                                            <label class="form-label">DCI / Principe actif</label>
+                                            <input type="text" name="dci_principe_actif"
+                                                class="form-control @error('dci_principe_actif') is-invalid @enderror"
+                                                value="{{ old('dci_principe_actif', $medication->dci_principe_actif) }}"
+                                                placeholder="Ex: Acétaminophène">
+                                            @error('dci_principe_actif')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
-                                            <small class="form-hint">Code unique d'identification du médicament</small>
                                         </div>
                                     </div>
                                 </div>
-
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="mb-3">
-                                            <label class="form-label required">Catégorie</label>
-                                            <select name="category"
-                                                class="form-select @error('category') is-invalid @enderror" required>
-                                                <option value="">Sélectionner une catégorie</option>
+                                            <label class="form-label">Classe thérapeutique</label>
+                                            <select name="classe_therapeutique"
+                                                class="form-select @error('classe_therapeutique') is-invalid @enderror">
+                                                <option value="">Sélectionner une classe thérapeutique</option>
                                                 <option value="Analgésiques"
-                                                    {{ old('category', $medication->category) == 'Analgésiques' ? 'selected' : '' }}>
+                                                    {{ old('classe_therapeutique', $medication->classe_therapeutique) == 'Analgésiques' ? 'selected' : '' }}>
                                                     Analgésiques</option>
                                                 <option value="Antibiotiques"
-                                                    {{ old('category', $medication->category) == 'Antibiotiques' ? 'selected' : '' }}>
+                                                    {{ old('classe_therapeutique', $medication->classe_therapeutique) == 'Antibiotiques' ? 'selected' : '' }}>
                                                     Antibiotiques</option>
                                                 <option value="Anti-inflammatoires"
-                                                    {{ old('category', $medication->category) == 'Anti-inflammatoires' ? 'selected' : '' }}>
+                                                    {{ old('classe_therapeutique', $medication->classe_therapeutique) == 'Anti-inflammatoires' ? 'selected' : '' }}>
                                                     Anti-inflammatoires</option>
                                                 <option value="Cardiovasculaires"
-                                                    {{ old('category', $medication->category) == 'Cardiovasculaires' ? 'selected' : '' }}>
+                                                    {{ old('classe_therapeutique', $medication->classe_therapeutique) == 'Cardiovasculaires' ? 'selected' : '' }}>
                                                     Cardiovasculaires</option>
                                                 <option value="Dermatologiques"
-                                                    {{ old('category', $medication->category) == 'Dermatologiques' ? 'selected' : '' }}>
+                                                    {{ old('classe_therapeutique', $medication->classe_therapeutique) == 'Dermatologiques' ? 'selected' : '' }}>
                                                     Dermatologiques</option>
                                                 <option value="Gastro-intestinaux"
-                                                    {{ old('category', $medication->category) == 'Gastro-intestinaux' ? 'selected' : '' }}>
+                                                    {{ old('classe_therapeutique', $medication->classe_therapeutique) == 'Gastro-intestinaux' ? 'selected' : '' }}>
                                                     Gastro-intestinaux</option>
                                                 <option value="Neurologiques"
-                                                    {{ old('category', $medication->category) == 'Neurologiques' ? 'selected' : '' }}>
+                                                    {{ old('classe_therapeutique', $medication->classe_therapeutique) == 'Neurologiques' ? 'selected' : '' }}>
                                                     Neurologiques</option>
                                                 <option value="Respiratoires"
-                                                    {{ old('category', $medication->category) == 'Respiratoires' ? 'selected' : '' }}>
+                                                    {{ old('classe_therapeutique', $medication->classe_therapeutique) == 'Respiratoires' ? 'selected' : '' }}>
                                                     Respiratoires</option>
                                                 <option value="Vitamines"
-                                                    {{ old('category', $medication->category) == 'Vitamines' ? 'selected' : '' }}>
+                                                    {{ old('classe_therapeutique', $medication->classe_therapeutique) == 'Vitamines' ? 'selected' : '' }}>
                                                     Vitamines</option>
                                                 <option value="Autres"
-                                                    {{ old('category', $medication->category) == 'Autres' ? 'selected' : '' }}>
+                                                    {{ old('classe_therapeutique', $medication->classe_therapeutique) == 'Autres' ? 'selected' : '' }}>
                                                     Autres</option>
                                             </select>
-                                            @error('category')
+                                            @error('classe_therapeutique')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
                                     </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Sous-classe</label>
+                                            <input type="text" name="sous_classe"
+                                                class="form-control @error('sous_classe') is-invalid @enderror"
+                                                value="{{ old('sous_classe', $medication->sous_classe) }}"
+                                                placeholder="Ex: Anti-inflammatoire non stéroïdien">
+                                            @error('sous_classe')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
                                     <div class="col-md-6">
                                         <div class="mb-3">
                                             <label class="form-label">Dosage</label>
@@ -122,60 +134,80 @@
                                             @enderror
                                         </div>
                                     </div>
-                                </div>
-
-                                <div class="mb-3">
-                                    <label class="form-label">Description</label>
-                                    <textarea name="description" rows="3" class="form-control @error('description') is-invalid @enderror"
-                                        placeholder="Description détaillée du médicament...">{{ old('description', $medication->description) }}</textarea>
-                                    @error('description')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
-                                </div>
-
-                                <div class="row">
                                     <div class="col-md-6">
                                         <div class="mb-3">
-                                            <label class="form-label required">Stock actuel</label>
-                                            <input type="number" name="stock_quantity"
-                                                class="form-control @error('stock_quantity') is-invalid @enderror"
-                                                value="{{ old('stock_quantity', $medication->stock_quantity) }}"
-                                                min="0" required>
-                                            @error('stock_quantity')
+                                            <label class="form-label">Forme galénique</label>
+                                            <input type="text" name="forme_galenique"
+                                                class="form-control @error('forme_galenique') is-invalid @enderror"
+                                                value="{{ old('forme_galenique', $medication->forme_galenique) }}"
+                                                placeholder="Ex: Comprimé" required>
+                                            @error('forme_galenique')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
                                     </div>
+                                </div>
+                                <div class="row">
                                     <div class="col-md-6">
                                         <div class="mb-3">
-                                            <label class="form-label required">Prix unitaire (€)</label>
-                                            <input type="number" name="unit_price" step="0.01"
-                                                class="form-control @error('unit_price') is-invalid @enderror"
-                                                value="{{ old('unit_price', $medication->unit_price) }}" min="0"
+                                            <label class="form-label required">Prix MAJ (FCFA)</label>
+                                            <input type="number" name="prix_maj" step="0.01"
+                                                class="form-control @error('prix_maj') is-invalid @enderror"
+                                                value="{{ old('prix_maj', $medication->prix_maj) }}" min="0"
                                                 required>
-                                            @error('unit_price')
+                                            @error('prix_maj')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Tarif référence SEN-CSU (€)</label>
+                                            <input type="number" name="tarif_ref_sen_csu" step="0.01"
+                                                class="form-control @error('tarif_ref_sen_csu') is-invalid @enderror"
+                                                value="{{ old('tarif_ref_sen_csu', $medication->tarif_ref_sen_csu) }}"
+                                                min="0">
+                                            @error('tarif_ref_sen_csu')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
                                     </div>
                                 </div>
-
                                 <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Taux PEC SEN-CSU (%)</label>
+                                            <input type="number" name="taux_pec_sen_csu" step="0.01"
+                                                class="form-control @error('taux_pec_sen_csu') is-invalid @enderror"
+                                                value="{{ old('taux_pec_sen_csu', $medication->taux_pec_sen_csu) }}"
+                                                min="0" max="100">
+                                            @error('taux_pec_sen_csu')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    {{-- Checkbox "Médicament disponible" --}}
                                     <div class="col-md-6">
                                         <div class="mb-3">
                                             <label class="form-check form-switch">
+                                                {{-- Le champ hidden DOIT précéder la checkbox --}}
+                                                <input type="hidden" name="is_available" value="0">
                                                 <input class="form-check-input" type="checkbox" name="is_available"
                                                     value="1"
                                                     {{ old('is_available', $medication->is_available) ? 'checked' : '' }}>
                                                 <span class="form-check-label">Médicament disponible</span>
                                             </label>
-                                            <small class="form-hint">Décochez si le médicament n'est temporairement pas
-                                                disponible</small>
+                                            <small class="form-hint">Décochez si le médicament n'est pas disponible</small>
                                         </div>
                                     </div>
+
+                                    {{-- Checkbox "Prescription requise" --}}
                                     <div class="col-md-6">
                                         <div class="mb-3">
                                             <label class="form-check form-switch">
+                                                <input type="hidden" name="requires_prescription" value="0">
                                                 <input class="form-check-input" type="checkbox"
                                                     name="requires_prescription" value="1"
                                                     {{ old('requires_prescription', $medication->requires_prescription) ? 'checked' : '' }}>
@@ -186,6 +218,8 @@
                                         </div>
                                     </div>
                                 </div>
+
+
                             </div>
                             <div class="card-footer text-end">
                                 <div class="d-flex">
@@ -210,5 +244,7 @@
                 </div>
             </div>
         </div>
+        @include('layouts.composants.footer')
     </div>
+
 @endsection

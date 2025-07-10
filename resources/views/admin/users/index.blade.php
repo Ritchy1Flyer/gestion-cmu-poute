@@ -160,13 +160,6 @@
                                                             Plus
                                                         </button>
                                                         <div class="dropdown-menu">
-                                                            @if (!$user->email_verified_at)
-                                                                <button class="dropdown-item"
-                                                                    onclick="verifyUser({{ $user->id }})">
-                                                                    Marquer comme vérifié
-                                                                </button>
-                                                            @endif
-                                                            <div class="dropdown-divider"></div>
                                                             <button class="dropdown-item text-danger"
                                                                 onclick="deleteUser({{ $user->id }})">
                                                                 Supprimer
@@ -191,7 +184,7 @@
                     </div>
                     @if ($users->hasPages())
                         <div class="card-footer">
-                            {{ $users->appends(request()->query())->links() }}
+                            {{ $users->appends(request()->query())->links('pagination::bootstrap-4') }}
                         </div>
                     @endif
                 </div>
@@ -260,9 +253,5 @@
                 console.error('Erreur:', error);
             });
         }
-
-
-        // Debug: Afficher les routes générées
-        console.log('Route de suppression template:', "{{ route('admin.users.destroy', ':id') }}");
     </script>
 @endsection

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Medicaments;
 use App\Models\PasswordResetRequest;
 use Illuminate\Http\Request;
 use App\Models\User;
@@ -23,7 +24,11 @@ class AdminDashboardController extends Controller
         $stats = [
             'users' => [
                 'total' => User::count(),
+                'totalmd' => Medicaments::count(),
                 'new_this_month' => User::whereMonth('created_at', now()->month)->count(),
+            ],
+            'medicament' => [
+                'total' => Medicaments::count(),
             ],
             'requests' => [
                 'total' => PasswordResetRequest::count(),

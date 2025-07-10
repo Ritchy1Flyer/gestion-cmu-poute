@@ -6,8 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ config('app.name') }}</title>
-
+    <title>@yield('title', 'Admin') - {{ config('app.name', 'CMU-POUT') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
@@ -44,6 +43,8 @@
         @if (auth()->user()->hasProfil(Profil::Default))
             @include('layouts.composants.beneficiaire.navbar-beneficiare')
         @endif
+
+
 
         @yield('contenu')
 

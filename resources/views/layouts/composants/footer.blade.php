@@ -15,7 +15,7 @@
                         Université Alioune Diop de Bambey.
                     </li>
                     <li class="list-inline-item">
-                        Generated 2025-05-21 13:15 +0000
+                        version 1.0
                     </li>
                 </ul>
             </div>
