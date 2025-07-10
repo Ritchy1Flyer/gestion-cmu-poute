@@ -72,10 +72,10 @@
                               <span class="nav-link-title">Pharmacie</span>
                           </a>
                           <div class="dropdown-menu">
-                              <a class="dropdown-item" href="{{ route('mes-demandes') }}">
+                              <a class="dropdown-item" href="">
                                   Mes demandes
                               </a>
-                              <a class="dropdown-item" href="{{ route('pharmacy-requests.create') }}">
+                              <a class="dropdown-item" href="">
                                   Nouvelle demande
                               </a>
                           </div>
