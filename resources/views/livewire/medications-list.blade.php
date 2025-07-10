@@ -269,7 +269,8 @@
                                                 <span
                                                     class="badge bg-azure-lt">{{ $medication->classe_therapeutique }}</span>
                                             </td>
-                                            <td>{{ number_format($medication->prix_maj, 0, ',', ' ') }} FCFA</td>
+                                            <td>{{ number_format($medication->tarif_ref_sen_csu, 0, ',', ' ') }} FCFA
+                                            </td>
                                             <td>
                                                 @if ($medication->is_available)
                                                     <span class="badge bg-success">Disponible</span>

@@ -1,6 +1,9 @@
 {{-- @extends('layouts.default-dasbord') --}}
 @extends('layouts.default-dasbord')
 
+@section('title', 'Mis a jours Utilisateurs')
+
+
 @section('contenu')
     <div class="page-wrapper">
         <div class="page-header d-print-none">

@@ -1,6 +1,8 @@
 {{-- @extends('layouts.default-dasbord') --}}
 @extends('layouts.default-dasbord')
 
+@section('title', 'Creer des utilisateurs')
+
 @section('contenu')
     <div class="page-wrapper">
         <div class="page-header d-print-none">

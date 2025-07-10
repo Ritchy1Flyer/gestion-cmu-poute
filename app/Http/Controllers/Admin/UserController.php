@@ -16,51 +16,13 @@ use Illuminate\Support\Str;
 
 class UserController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
 
-    public function index(Request $request)
+    public function index()
     {
-        $query = User::query();
-
-        // Filtres
-        if ($request->filled('search')) {
-            $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('nom', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%");
-            });
-        }
-
-        if ($request->filled('profil')) {
-            $query->where('profil', $request->profil);
-        }
-
-        if ($request->filled('status')) {
-            if ($request->status === 'verified') {
-                $query->whereNotNull('email_verified_at');
-            } else {
-                $query->whereNull('email_verified_at');
-            }
-        }
-
-        $profils = array_filter(Profil::cases(), function ($profil) {
-            return !in_array($profil, [Profil::Adherant, Profil::Default]);
-        });
-
-        // $users = $query->whereNotIn('profil', [
-        //     Profil::Default->value,
-        //     Profil::Adherant->value,
-        //     Profil::Eleve->value
-        // ])->orderBy('created_at', 'desc')->paginate(10);
-        $users = User::orderBy('created_at', 'desc')->paginate(10);
-        return view('admin.users.index', compact('users', 'profils'));
+        return view('admin.users.index');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+
     public function create()
     {
         // Récupérer tous les profils sauf ceux interdits
@@ -158,10 +120,6 @@ class UserController extends Controller
             ->with('success', 'Utilisateur mis à jour avec succès.');
     }
 
-
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(User $user)
     {
         try {

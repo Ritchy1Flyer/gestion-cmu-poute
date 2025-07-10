@@ -1,6 +1,9 @@
 {{-- @extends('layouts.default-dasbord') --}}
 @extends('layouts.default-dasbord')
 
+@section('title', 'Tableau de Bord')
+
+
 @section('contenu')
     <div class="page-wrapper">
         <!-- Page header -->
@@ -13,7 +16,7 @@
                             Administration
                         </div>
                         <h2 class="page-title">
-                            Dashboard
+                            Tableau de Bord
                         </h2>
                     </div>
                     <!-- Page title actions -->
