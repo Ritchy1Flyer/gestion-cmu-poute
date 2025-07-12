@@ -32,9 +32,9 @@ class Document extends Model
     /**
      * Relation avec l'adhérent
      */
-    public function adherent(): BelongsTo
+    public function beneficiare(): BelongsTo
     {
-        return $this->belongsTo(Adherent::class, 'user_id', 'user_id');
+        return $this->belongsTo(Beneficiaire::class, 'user_id', 'user_id');
     }
 
     /**
@@ -43,6 +43,11 @@ class Document extends Model
     public function attestations(): HasMany
     {
         return $this->hasMany(AttestationSoins::class);
+    }
+
+    public function document()
+    {
+        return $this->belongsTo(Carnet::class);
     }
 
     /**
@@ -99,5 +104,15 @@ class Document extends Model
     public function getStatutAttribute(): string
     {
         return $this->is_actif ? 'Actif' : 'Expiré';
+    }
+
+    public function bonPharmacies()
+    {
+        return $this->hasMany(BonDePharmacie::class);
+    }
+
+    public function lettre_garantie()
+    {
+        return $this->hasMany(LettreDeGarantie::class);
     }
 }

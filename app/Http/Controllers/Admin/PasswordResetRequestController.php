@@ -17,29 +17,10 @@ class PasswordResetRequestController extends Controller
     //     $this->middleware(['auth', 'admin']);
     // }
 
-    /**
-     * Affiche la liste des demandes de réinitialisation de mot de passe
-     */
-    public function index(Request $request)
+    public function index()
     {
-        $query = PasswordResetRequest::query()->with('user');
-
-        // Filtres
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
-        }
-
-        if ($request->filled('search')) {
-            $search = $request->search;
-            $query->whereHas('user', function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%");
-            });
-        }
-
-        $requests = $query->orderBy('requested_at', 'desc')->paginate(10);
-
-        return view('admin.password-requests.index', compact('requests'));
+        // La logique est maintenant gérée par le composant Livewire
+        return view('admin.password-requests.index');
     }
 
     /**

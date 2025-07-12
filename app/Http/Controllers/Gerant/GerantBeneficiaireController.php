@@ -1,50 +1,51 @@
 <?php
 
-namespace App\Http\Controllers\Adherents;
+namespace App\Http\Controllers\Gerant;
 
-use App\Enums\Profil;
 use App\Http\Controllers\Controller;
-use App\Models\Adherent;
-use App\Models\User;
 use Illuminate\Http\Request;
+use App\Models\Beneficiaire;
+use App\Models\User;
+use App\Notifications\UserRegistered;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 
-class BeneficiaireController extends Controller
+class GerantBeneficiaireController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+
     public function index()
     {
         return view('gerant.adherents.beneficiaires.index');
     }
-
-    /**
-     * Store a newly created resource in storage.
-     * Cette méthode sera utilisée au niveau de la page carnet.show
-     */
     public function store(Request $request)
     {
         $validated = $request->validate([
+            'carnet_id' => 'required|exists:carnets,id',
             'nom' => 'required|string|max:20',
             'prenom' => 'required|string|max:20',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:6|confirmed',
-            'carnet_id' => 'required|exists:carnets,id',
+            'profil' => 'required|string|max:15',
             'date_naissance' => 'required|date',
             'lieu_naissance' => 'required|string|max:30',
+            'adresse' => 'required|string|max:200',
+            'telephone' => 'nullable|string|max:20',
             'photoProfil' => 'required|image|mimes:jpeg,png,jpg|max:4048',
         ]);
 
         $validated['photoProfil'] = $request->file('photoProfil')->store('photoProfil', 'public');
+        // Générer un mot de passe aléatoire
+        $password = Str::random(12);
 
         $user = User::create([
             'nom' => $validated['nom'],
             'prenom' => $validated['prenom'],
             'email' => $validated['email'],
-            'password' => Hash::make($validated['password']),
-            'profil' => Profil::Default->value,
+            'profil' => $validated['profil'],
+            'telephone' => $validated['telephone'],
+            'adresse' => $validated['adresse'],
+            'password' => Hash::make($password),
+            'email_verified_at' => now(),
         ]);
 
         // === Construction du code_beneficiaire ===
@@ -61,65 +62,36 @@ class BeneficiaireController extends Controller
         $seconde = $now->format('s');   // Ex: 18
 
         // Optionnel : compteur global ou ID auto pour éviter doublon
-        $globalId = str_pad(Adherent::count() + 1, 2, '0', STR_PAD_LEFT); // Ex: 46
+        $globalId = str_pad(Beneficiaire::count() + 1, 2, '0', STR_PAD_LEFT); // Ex: 46
         $partieVariable = $jour . $mois . $heure . $minute . $seconde . $globalId;
 
         // Final
         $code_beneficiaire = "$prefixe$partieVariable $position $idCarnet";
 
-        Adherent::create([
+        Beneficiaire::create([
             'user_id' => $user->id,
             'carnet_id' => $validated['carnet_id'],
             'date_entree' => now(),
-            'date_naissance' => $validated['date_naissance'],
             'lieu_naissance' => $validated['lieu_naissance'],
             'code_beneficiaire' => $code_beneficiaire,
             'photoProfil' => $validated['photoProfil'],
         ]);
+        // Envoyer la notification
+        $user->notify(new UserRegistered($user, $password));
 
         return redirect()->back()->with('success', 'Compte Bénéficiaires créé avec succès!');
     }
 
-    /**
-     * Display the specified resource.
-     * Cette méthode sera utilisée au niveau de la page carnet.show
-     */
-    public function show(Adherent $adherent)
-    {
-        //
-    }
 
-    /**
-     * Show the form for editing the specified resource.
-     * Cette méthode sera utilisée au niveau de la page carnet.show
-     */
-    public function edit(Adherent $adherent)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * Cette méthode sera utilisée au niveau de la page carnet.show
-     */
-    public function update(Request $request, Adherent $adherent)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * Cette méthode sera utilisée au niveau de la page carnet.show
-     */
-    public function destroy(Adherent $adherent)
+    public function destroy(Beneficiaire $beneficiaire)
     {
         // Vérifier s'il a des cotisations
-        if ($adherent->cotisations()->exists()) {
+        if ($beneficiaire->cotisations()->exists()) {
             return redirect()->back()->with('error', "Impossible de supprimer cet adhérent : il a déjà effectué des cotisations.");
         }
 
         // Supprimer l'adhérent
-        $adherent->delete();
+        $beneficiaire->delete();
 
         return redirect()->back()->with('success', "Adhérent supprimé avec succès.");
     }

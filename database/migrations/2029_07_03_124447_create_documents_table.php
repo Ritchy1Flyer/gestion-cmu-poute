@@ -19,7 +19,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('carnet_id')->constrained('carnets')->onDelete('cascade');
             $table->string('code_beneficiaire');
-            $table->foreign('code_beneficiaire')->references('code_beneficiaire')->on('adherents')->onDelete('cascade');
+            $table->foreign('code_beneficiaire')->references('code_beneficiaire')->on('beneficiaires')->onDelete('cascade');
             $typeDocument = array_column(TypeDocument::cases(), 'value');
             $table->enum('typeDocument', $typeDocument);
             $table->foreignId('structure_sanitaire_id')->constrained('structures_sanitaires')->onDelete('cascade');

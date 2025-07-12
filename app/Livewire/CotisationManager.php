@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\Beneficiaire;
 use Livewire\Component;
 use Livewire\WithPagination;
 use App\Models\Adherent;
@@ -54,22 +55,27 @@ class CotisationManager extends Component
     {
         $this->resetPage();
     }
+
     public function updatingFilterCarnet()
     {
         $this->resetPage();
     }
+
     public function updatingFilterPeriodicite()
     {
         $this->resetPage();
     }
+
     public function updatingFilterStatut()
     {
         $this->resetPage();
     }
+
     public function updatingFilterDateFrom()
     {
         $this->resetPage();
     }
+
     public function updatingFilterDateTo()
     {
         $this->resetPage();
@@ -109,7 +115,7 @@ class CotisationManager extends Component
     public function toggleSelectAll()
     {
         if ($this->selectAll) {
-            $this->selectedIds = $this->getAdherentsQuery()->pluck('adherents.id')->toArray();
+            $this->selectedIds = $this->getAdherentsQuery()->pluck('beneficiaires.id')->toArray();
         } else {
             $this->selectedIds = [];
         }
@@ -130,7 +136,7 @@ class CotisationManager extends Component
             Cotisation::findOrFail($cotisationId)->delete();
             session()->flash('success', 'Cotisation supprimée avec succès.');
         } catch (\Exception $e) {
-            session()->flash('error', 'Erreur lors de la suppression.');
+            session()->flash('error', 'Erreur lors de la suppression: ' . $e->getMessage());
         }
     }
 
@@ -142,26 +148,30 @@ class CotisationManager extends Component
         }
 
         try {
-            Cotisation::whereIn('user_id', $this->selectedIds)->delete();
-            session()->flash('success', count($this->selectedIds) . ' cotisations supprimées.');
+            // Correction: supprimer les cotisations des bénéficiaires sélectionnés
+            $beneficiaires = Beneficiaire::whereIn('id', $this->selectedIds)->get();
+            $deletedCount = 0;
+
+            foreach ($beneficiaires as $beneficiaire) {
+                $deletedCount += $beneficiaire->cotisations()->count();
+                $beneficiaire->cotisations()->delete();
+            }
+
+            session()->flash('success', $deletedCount . ' cotisations supprimées.');
             $this->selectedIds = [];
             $this->selectAll = false;
         } catch (\Exception $e) {
-            session()->flash('error', 'Erreur lors de la suppression.');
+            session()->flash('error', 'Erreur lors de la suppression: ' . $e->getMessage());
         }
     }
-
-    // Dans les méthodes d'export, ajoutez la gestion d'erreurs :
 
     public function exportToPdf()
     {
         try {
             $exportService = app(ExportService::class);
             $filters = $this->getFiltersArray();
-
             $filePath = $exportService->exportCotisationsToPdf($this->selectedIds, $filters);
 
-            // Utiliser la nouvelle syntaxe Laravel 11 pour les téléchargements
             return response()->download(storage_path('app/' . $filePath))
                 ->deleteFileAfterSend(true);
         } catch (\Exception $e) {
@@ -177,7 +187,6 @@ class CotisationManager extends Component
         try {
             $exportService = app(ExportService::class);
             $filters = $this->getFiltersArray();
-
             $filePath = $exportService->exportCotisationsToExcel($this->selectedIds, $filters);
 
             return response()->download(storage_path('app/' . $filePath))
@@ -195,7 +204,6 @@ class CotisationManager extends Component
         try {
             $exportService = app(ExportService::class);
             $filters = $this->getFiltersArray();
-
             $filePath = $exportService->exportCotisationsToCsv($this->selectedIds, $filters);
 
             return response()->download(storage_path('app/' . $filePath))
@@ -207,7 +215,6 @@ class CotisationManager extends Component
             ]);
         }
     }
-
 
     public function exportSelected()
     {
@@ -233,9 +240,13 @@ class CotisationManager extends Component
 
     private function getAdherentsQuery()
     {
-        $query = Adherent::with(['user', 'carnet', 'cotisations' => function ($q) {
-            $q->orderBy('date_paiement', 'desc');
-        }])->join('users', 'adherents.user_id', '=', 'users.id');
+        $query = Beneficiaire::with([
+            'user',
+            'carnet',
+            'cotisations' => function ($q) {
+                $q->orderBy('date_paiement', 'desc');
+            }
+        ])->join('users', 'beneficiaires.user_id', '=', 'users.id');
 
         // Application des filtres
         if ($this->search) {
@@ -243,12 +254,12 @@ class CotisationManager extends Component
                 $q->where('users.nom', 'like', '%' . $this->search . '%')
                     ->orWhere('users.prenom', 'like', '%' . $this->search . '%')
                     ->orWhere('users.email', 'like', '%' . $this->search . '%')
-                    ->orWhere('adherents.code_beneficiaire', 'like', '%' . $this->search . '%');
+                    ->orWhere('beneficiaires.code_beneficiaire', 'like', '%' . $this->search . '%');
             });
         }
 
         if ($this->filterCarnet) {
-            $query->where('adherents.carnet_id', $this->filterCarnet);
+            $query->where('beneficiaires.carnet_id', $this->filterCarnet);
         }
 
         if ($this->filterPeriodicite) {
@@ -277,7 +288,7 @@ class CotisationManager extends Component
         $this->applySorting($query);
 
         return $query->select([
-            'adherents.*',
+            'beneficiaires.*',
             'users.nom',
             'users.prenom',
             'users.email'
@@ -328,40 +339,44 @@ class CotisationManager extends Component
                 $query->orderBy('users.email', $this->sortDirection);
                 break;
             case 'code_beneficiaire':
-                $query->orderBy('adherents.code_beneficiaire', $this->sortDirection);
+                $query->orderBy('beneficiaires.code_beneficiaire', $this->sortDirection);
                 break;
             default:
                 $query->orderBy('users.nom', 'asc');
         }
     }
 
+    // Dans votre méthode render() ou getStatsProperty(), ajoutez ceci pour déboguer :
     public function getStatsProperty()
     {
-        $totalAdherents = Adherent::count();
-        $totalCotisations = Cotisation::count();
-        $montantTotal = Cotisation::sum('montant');
-
-        $cotisationsExpires = Cotisation::whereRaw('
+        $stats = [
+            'total_adherents' => Beneficiaire::count(),
+            'total_cotisations' => Cotisation::count(),
+            'montant_total' => Cotisation::sum('montant') ?? 0,
+            'cotisations_expires' => Cotisation::whereRaw('
             CASE 
                 WHEN periodicite = "Annuelle" THEN DATE_ADD(date_paiement, INTERVAL 1 YEAR) <= NOW()
                 WHEN periodicite = "Semestrielle" THEN DATE_ADD(date_paiement, INTERVAL 6 MONTH) <= NOW()
                 ELSE true
             END
-        ')->count();
-
-        return [
-            'total_adherents' => $totalAdherents,
-            'total_cotisations' => $totalCotisations,
-            'montant_total' => $montantTotal,
-            'cotisations_expires' => $cotisationsExpires,
-            'taux_expiration' => $totalCotisations > 0 ? round(($cotisationsExpires / $totalCotisations) * 100, 1) : 0,
+        ')->count(),
+            'taux_expiration' => 0,
         ];
+
+        $stats['taux_expiration'] = $stats['total_cotisations'] > 0
+            ? round(($stats['cotisations_expires'] / $stats['total_cotisations']) * 100, 1)
+            : 0;
+
+        // Debug - à supprimer après résolution
+        \Log::info('Stats calculées:', $stats);
+
+        return $stats;
     }
 
     public function render()
     {
         $adherents = $this->getAdherentsQuery()->paginate($this->perPage);
-        $carnets = Carnet::with('adherentPrincipal.user')->get();
+        $carnets = Carnet::with('beneficiaires.user')->get();
         $periodicites = PeriodiciteCotisation::cases();
 
         return view('livewire.cotisation-manager', [

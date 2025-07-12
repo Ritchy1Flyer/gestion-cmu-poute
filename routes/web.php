@@ -1,10 +1,7 @@
 <?php
 
-use App\Http\Controllers\Adherents\AdherentPrincipalController;
-use App\Http\Controllers\Adherents\BeneficiaireController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
-use App\Http\Controllers\Carnet\CarnetController;
 use App\Http\Controllers\Dashboard\DashboardController;
 use App\Http\Controllers\Exports\ExportController;
 use App\Http\Controllers\Paiement\CotisationController;
@@ -30,11 +27,7 @@ Route::get('forgot-password', [ForgotPasswordController::class, 'showLinkRequest
 Route::post('forgot-password', [ForgotPasswordController::class, 'sendResetLinkEmail'])
     ->name('password.email');
 
-//Route::resource('carnet', CarnetController::class)->except('create', 'store', 'edit', 'update', 'destroy');
-//route CRUD A.principal
-Route::resource('adherants', AdherentPrincipalController::class);
-//route CRUD Beneficiaires 
-Route::resource('beneficiaires', BeneficiaireController::class)->except('create', 'edit', 'update');
+
 
 //gestion des prestattion niveau gerant
 Route::get('/attestations', [AttestationSoinsController::class, 'index'])->name('attestations.index');
@@ -81,60 +74,6 @@ Route::prefix('attestations')->name('attestations.')->group(function () {
 });
 //});
 
-Route::prefix('carnets')->name('carnet.')->group(function () {
-    // Routes CRUD principales
-    Route::get('/', [CarnetController::class, 'index'])->name('index');
-    Route::get('/{id}', [CarnetController::class, 'show'])->name('show');
-    // Routes AJAX pour recherche et filtrage
-
-    // Routes pour les informations détaillées
-    Route::get('/{id}/principal-info', [CarnetController::class, 'principalInfo'])->name('principal.info');
-    Route::get('/{id}/beneficiaires', [CarnetController::class, 'beneficiaires'])->name('beneficiaires');
-    Route::get('/{id}/beneficiaires/count', [CarnetController::class, 'beneficiairesCount'])->name('beneficiaires.count');
-
-
-    // Routes pour les actions en lot
-    Route::post('/bulk/delete', [CarnetController::class, 'bulkDelete'])->name('bulk.delete');
-    Route::post('/bulk/extend', [CarnetController::class, 'bulkExtend'])->name('bulk.extend');
-    Route::post('/bulk/export', [CarnetController::class, 'bulkExport'])->name('bulk.export');
-
-    // Routes pour la gestion des statuts
-    Route::patch('/{id}/status', [CarnetController::class, 'updateStatus'])->name('update.status');
-    Route::patch('/{id}/extend', [CarnetController::class, 'extendExpiration'])->name('extend');
-    Route::patch('/{id}/suspend', [CarnetController::class, 'suspend'])->name('suspend');
-    Route::patch('/{id}/activate', [CarnetController::class, 'activate'])->name('activate');
-
-    // Routes pour l'impression
-    Route::get('/{id}/print', [CarnetController::class, 'print'])->name('print');
-    Route::get('/{id}/print/preview', [CarnetController::class, 'printPreview'])->name('print.preview');
-    Route::post('/print/multiple', [CarnetController::class, 'printMultiple'])->name('print.multiple');
-
-    // Routes pour les notifications
-    Route::post('/{id}/notify-expiration', [CarnetController::class, 'notifyExpiration'])->name('notify.expiration');
-    Route::post('/notify-all-expiring', [CarnetController::class, 'notifyAllExpiring'])->name('notify.all.expiring');
-
-    // Routes pour l'historique
-    Route::get('/{id}/history', [CarnetController::class, 'history'])->name('history');
-    Route::get('/{id}/activities', [CarnetController::class, 'activities'])->name('activities');
-
-    // Routes pour la validation
-    Route::post('/validate-numero', [CarnetController::class, 'validateNumero'])->name('validate.numero');
-    Route::get('/check-availability', [CarnetController::class, 'checkAvailability'])->name('check.availability');
-
-    // Routes pour les rapports
-    Route::get('/reports/summary', [CarnetController::class, 'reportSummary'])->name('reports.summary');
-    Route::get('/reports/detailed', [CarnetController::class, 'reportDetailed'])->name('reports.detailed');
-    Route::post('/reports/custom', [CarnetController::class, 'customReport'])->name('reports.custom');
-});
-
-//Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
-
-
-//  routes Cotisations 
-Route::get('/cotisations', [CotisationController::class, 'index'])->name('cotisation.index');
-Route::post('/cotisations', [CotisationController::class, 'store'])->name('cotisation.store');
-Route::get('/cotisations/{adherent}', [CotisationController::class, 'show'])->name('cotisations.show');
 
 // Routes d'export principales
 Route::prefix('exports/cotisations')->name('cotisations.export.')->group(function () {
@@ -166,4 +105,10 @@ Route::prefix('exports/cotisations')->name('cotisations.export.')->group(functio
 
 // Route de suppression de cotisation
 Route::delete('/cotisations/{cotisation}', [CotisationController::class, 'destroy'])->name('cotisations.destroy');
+
+
+
+
 require __DIR__ . '/admin.php';
+
+require __DIR__ . '/gerant.php';

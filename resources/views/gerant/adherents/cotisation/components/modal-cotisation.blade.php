@@ -6,7 +6,7 @@
                  <h5 class="modal-title">Nouvelle Cotisation</h5>
                  <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
              </div>
-             <form action="{{ route('cotisation.store') }}" method="POST">
+             <form action="{{ route('gerant.cotisation.store') }}" method="POST">
                  @csrf
                  <div class="modal-body">
                      <div class="row">

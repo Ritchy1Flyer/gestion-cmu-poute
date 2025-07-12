@@ -2,13 +2,12 @@
 
 namespace App\Livewire;
 
-use App\Models\Adherent;
+use App\Models\Beneficiaire;
 use App\Models\Carnet;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Livewire\Component;
 use Livewire\WithPagination;
-use Maatwebsite\Excel\Facades\Excel;
-use Barryvdh\DomPDF\Facade\Pdf;
 
 class BeneficiaireManager extends Component
 {
@@ -105,7 +104,7 @@ class BeneficiaireManager extends Component
     public function loadSearchSuggestions()
     {
         if (strlen($this->globalSearch) >= 2) {
-            $this->suggestions = Adherent::with(['user', 'carnet'])
+            $this->suggestions = Beneficiaire::with(['user', 'carnet'])
                 ->whereHas('user', function (Builder $q) {
                     $q->where('nom', 'LIKE', "%{$this->globalSearch}%")
                         ->orWhere('prenom', 'LIKE', "%{$this->globalSearch}%")
@@ -341,9 +340,8 @@ class BeneficiaireManager extends Component
     // Requête principale optimisée
     public function getFilteredBeneficiaires()
     {
-        $query = Adherent::with(relations: ['user', 'carnet.adherentPrincipal.user']);
+        $query = Beneficiaire::with(['user', 'carnet.adherents.user']);
 
-        // Recherche globale
         if (!empty($this->globalSearch)) {
             $search = $this->globalSearch;
             $query->where(function (Builder $q) use ($search) {
@@ -354,6 +352,7 @@ class BeneficiaireManager extends Component
                 })->orWhere('code_beneficiaire', 'LIKE', "%{$search}%");
             });
         }
+
 
         // Filtre par carnet
         if (!empty($this->filterCarnet)) {
@@ -385,9 +384,9 @@ class BeneficiaireManager extends Component
 
         // Tri
         if (in_array($this->sortColumn, ['nom', 'prenom', 'email'])) {
-            $query->join('users', 'adherents.user_id', '=', 'users.id')
+            $query->join('users', 'beneficiaires.user_id', '=', 'users.id')
                 ->orderBy("users.{$this->sortColumn}", $this->sortDirection)
-                ->select('adherents.*');
+                ->select('beneficiaires.*');
         } else {
             $query->orderBy($this->sortColumn, $this->sortDirection);
         }
@@ -398,16 +397,16 @@ class BeneficiaireManager extends Component
     // Statistiques
     public function getStatistics()
     {
-        $total = Adherent::count();
-        $thisMonth = Adherent::whereMonth('date_entree', now()->month)
+        $total = Beneficiaire::count();
+        $thisMonth = Beneficiaire::whereMonth('date_entree', now()->month)
             ->whereYear('date_entree', now()->year)
             ->count();
 
-        $lastMonth = Adherent::whereMonth('date_entree', now()->subMonth()->month)
+        $lastMonth = Beneficiaire::whereMonth('date_entree', now()->subMonth()->month)
             ->whereYear('date_entree', now()->subMonth()->year)
             ->count();
 
-        $avgAge = Adherent::selectRaw('AVG(YEAR(CURDATE()) - YEAR(date_naissance)) as avg_age')
+        $avgAge = User::selectRaw('AVG(YEAR(CURDATE()) - YEAR(date_naissance)) as avg_age')
             ->first()->avg_age ?? 0;
 
         $totalCarnets = Carnet::count();

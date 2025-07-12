@@ -57,11 +57,11 @@
                                                 <div class="row">
                                                     <div class="col-md-6">
                                                         <h4 class="text-white mb-1">
-                                                            {{ $carnet->adherentPrincipal->user->prenom }}
-                                                            {{ $carnet->adherentPrincipal->user->nom }}</h4>
+                                                            {{ $carnet->adherent->user->prenom }}
+                                                            {{ $carnet->adherent->user->nom }}</h4>
                                                         <p class="text-white mb-0">
                                                             <i class="ti ti-phone me-1"></i>
-                                                            {{ $carnet->adherentPrincipal->telephone }}
+                                                            {{ $carnet->adherent->telephone }}
                                                         </p>
                                                     </div>
                                                     <div class="col-md-6">
@@ -71,7 +71,7 @@
                                                         </p>
                                                         <p class="text-white mb-0">
                                                             <i class="ti ti-map-pin me-1"></i>
-                                                            {{ $carnet->adherentPrincipal->lieu_naissance }}, Sénégal
+                                                            {{ $carnet->adherent->lieu_naissance }}, Sénégal
                                                         </p>
                                                     </div>
                                                 </div>
@@ -356,7 +356,8 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ route('beneficiaires.store') }}" method="POST" enctype="multipart/form-data">
+                    <form action="{{ route('gerant.beneficiaires.store') }}" method="POST"
+                        enctype="multipart/form-data">
                         {{-- name username --}}
                         @csrf
                         <input type="hidden" name="carnet_id" value="{{ $carnet->id }}">

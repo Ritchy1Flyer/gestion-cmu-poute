@@ -1,23 +1,13 @@
 @extends('layouts.default-dasbord')
 
+@section('title', 'Gestion des Adhérent')
+
 @section('contenu')
     <!-- Composant Livewire principal -->
     @livewire('adherent-principal-manager')
 
 
-    <!-- Modals -->
-    @include('gerant.adherents.principal.components.create-modal', [
-        'typeCarnet' => \App\Enums\CarnetType::cases(),
-    ])
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            @if ($errors->any())
-                var modal = new bootstrap.Modal(document.getElementById('modal-create-adherent'));
-                modal.show();
-            @endif
-        });
-    </script>
     <script>
         // Scripts pour les notifications et interactions
         document.addEventListener('livewire:init', () => {
@@ -139,6 +129,4 @@
     </script>
 
 
-
-    @include('gerant.adherents.principal.components.scripts')
 @endsection

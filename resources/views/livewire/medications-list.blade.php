@@ -6,32 +6,34 @@
                     <div class="page-pretitle">Administration</div>
                     <h2 class="page-title">Gestion des médicaments</h2>
                 </div>
-                <div class="col-auto ms-auto d-print-none">
-                    <div class="btn-list">
-                        <a href="{{ route('admin.medications.import') }}" class="btn btn-outline-primary">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
-                                viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                <path d="M14 3v4a1 1 0 0 0 1 1h4" />
-                                <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
-                                <path d="M12 11v6" />
-                                <path d="M9 14l3 -3l3 3" />
-                            </svg>
-                            Importer CSV
-                        </a>
-                        <a href="{{ route('admin.medications.create') }}" class="btn btn-primary">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
-                                viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                <line x1="12" y1="5" x2="12" y2="19" />
-                                <line x1="5" y1="12" x2="19" y2="12" />
-                            </svg>
-                            Nouveau médicament
-                        </a>
+                @if (auth()->user()->profil_enum === \App\Enums\Profil::Admin)
+                    <div class="col-auto ms-auto d-print-none">
+                        <div class="btn-list">
+                            <a href="{{ route('admin.medications.import') }}" class="btn btn-outline-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
+                                    viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+                                    <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+                                    <path d="M12 11v6" />
+                                    <path d="M9 14l3 -3l3 3" />
+                                </svg>
+                                Importer CSV
+                            </a>
+                            <a href="{{ route('admin.medications.create') }}" class="btn btn-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
+                                    viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                </svg>
+                                Nouveau médicament
+                            </a>
+                        </div>
                     </div>
-                </div>
+                @endif
             </div>
         </div>
     </div>
@@ -291,38 +293,15 @@
                                                         class="btn btn-sm btn-outline-primary">
                                                         Voir
                                                     </a>
-                                                    <div class="dropdown">
-                                                        <button class="btn btn-sm dropdown-toggle align-text-top"
-                                                            data-bs-toggle="dropdown">
-                                                            Actions
-                                                        </button>
-                                                        <div class="dropdown-menu dropdown-menu-end">
-                                                            <a class="dropdown-item"
-                                                                href="{{ route('admin.medications.edit', $medication) }}">
-                                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                                    class="icon dropdown-item-icon" width="24"
-                                                                    height="24" viewBox="0 0 24 24"
-                                                                    stroke-width="2" stroke="currentColor"
-                                                                    fill="none" stroke-linecap="round"
-                                                                    stroke-linejoin="round">
-                                                                    <path stroke="none" d="M0 0h24v24H0z"
-                                                                        fill="none" />
-                                                                    <path
-                                                                        d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" />
-                                                                    <path
-                                                                        d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" />
-                                                                    <path d="M16 5l3 3" />
-                                                                </svg>
-                                                                Modifier
-                                                            </a>
-                                                            <form
-                                                                action="{{ route('admin.medications.destroy', $medication) }}"
-                                                                method="POST" class="d-inline">
-                                                                @csrf
-                                                                @method('DELETE')
-                                                                <button type="button"
-                                                                    class="dropdown-item text-danger"
-                                                                    onclick="deleteMedication({{ $medication->id }})">
+                                                    @if (auth()->user()->profil_enum === \App\Enums\Profil::Admin)
+                                                        <div class="dropdown">
+                                                            <button class="btn btn-sm dropdown-toggle align-text-top"
+                                                                data-bs-toggle="dropdown">
+                                                                Actions
+                                                            </button>
+                                                            <div class="dropdown-menu dropdown-menu-end">
+                                                                <a class="dropdown-item"
+                                                                    href="{{ route('admin.medications.edit', $medication) }}">
                                                                     <svg xmlns="http://www.w3.org/2000/svg"
                                                                         class="icon dropdown-item-icon" width="24"
                                                                         height="24" viewBox="0 0 24 24"
@@ -331,23 +310,49 @@
                                                                         stroke-linejoin="round">
                                                                         <path stroke="none" d="M0 0h24v24H0z"
                                                                             fill="none" />
-                                                                        <line x1="4" y1="7"
-                                                                            x2="20" y2="7" />
-                                                                        <line x1="10" y1="11"
-                                                                            x2="10" y2="17" />
-                                                                        <line x1="14" y1="11"
-                                                                            x2="14" y2="17" />
                                                                         <path
-                                                                            d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+                                                                            d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" />
                                                                         <path
-                                                                            d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+                                                                            d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" />
+                                                                        <path d="M16 5l3 3" />
                                                                     </svg>
-                                                                    Supprimer
-                                                                </button>
+                                                                    Modifier
+                                                                </a>
+                                                                <form
+                                                                    action="{{ route('admin.medications.destroy', $medication) }}"
+                                                                    method="POST" class="d-inline">
+                                                                    @csrf
+                                                                    @method('DELETE')
+                                                                    <button type="button"
+                                                                        class="dropdown-item text-danger"
+                                                                        onclick="deleteMedication({{ $medication->id }})">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                                                            class="icon dropdown-item-icon"
+                                                                            width="24" height="24"
+                                                                            viewBox="0 0 24 24" stroke-width="2"
+                                                                            stroke="currentColor" fill="none"
+                                                                            stroke-linecap="round"
+                                                                            stroke-linejoin="round">
+                                                                            <path stroke="none" d="M0 0h24v24H0z"
+                                                                                fill="none" />
+                                                                            <line x1="4" y1="7"
+                                                                                x2="20" y2="7" />
+                                                                            <line x1="10" y1="11"
+                                                                                x2="10" y2="17" />
+                                                                            <line x1="14" y1="11"
+                                                                                x2="14" y2="17" />
+                                                                            <path
+                                                                                d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+                                                                            <path
+                                                                                d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+                                                                        </svg>
+                                                                        Supprimer
+                                                                    </button>
 
-                                                            </form>
+                                                                </form>
+                                                            </div>
                                                         </div>
-                                                    </div>
+                                                    @endif
                                                 </div>
                                             </td>
                                         </tr>

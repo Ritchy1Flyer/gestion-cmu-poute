@@ -11,15 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('adherent_principals', function (Blueprint $table) {
+        Schema::create('beneficiaires', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('carnet_id')->constrained('carnets')->onDelete('cascade');
             $table->date('date_entree');
-            $table->string('numCni')->unique();
-            $table->string('photoProfil');
-            $table->date('date_naissance');
+            $table->string('code_beneficiaire')->unique();
             $table->string('lieu_naissance');
-            $table->string('telephone')->unique();
+            $table->string('photoProfil');
             $table->timestamps();
         });
     }
@@ -29,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('adherant_principals');
+        Schema::dropIfExists('beneficiaires');
     }
 };

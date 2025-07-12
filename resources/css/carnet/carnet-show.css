@@ -1,0 +1,223 @@
+/* Tableau global globale */
+.card-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+}
+
+.card-table thead th {
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    color: #6c757d;
+    padding: 1rem 0.75rem;
+    background-color: #f9fafb;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.card-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.card-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.card-table td {
+    vertical-align: middle;
+    padding: 1rem 0.75rem;
+    border-top: 1px solid #dee2e6;
+}
+
+/* Avatar avec initiales */
+.avatar {
+    width: 2rem;
+    height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.75rem;
+    border-radius: 0.375rem;
+    background-color: #6c757d;
+    color: white;
+}
+
+/* Badge style */
+.badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+}
+
+.badge-paye {
+    background-color: #198754;
+    color: white;
+}
+
+.badge-expire {
+    background-color: #dc3545;
+    color: white;
+}
+
+.badge-actif {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.badge-secondary {
+    background-color: #adb5bd;
+    color: white;
+}
+
+/* Bouton dropdown actions */
+.btn-outline-success {
+    border-color: #198754;
+    color: #198754;
+    font-size: 0.75rem;
+}
+
+.btn-outline-success:hover {
+    background-color: #198754;
+    color: white;
+}
+
+.btn-group .dropdown-menu {
+    font-size: 0.875rem;
+}
+
+/* Petits textes secondaires */
+.text-muted {
+    color: #6c757d !important;
+}
+
+.text-muted.small {
+    font-size: 0.875rem;
+}
+
+/* Ligne de fond pour cotisation étendue */
+.bg-light {
+    background-color: #f8f9fa !important;
+}
+
+.text-success {
+    color: #198754 !important;
+}
+
+.fw-bold {
+    font-weight: 600 !important;
+}
+
+.table-vcenter td,
+.table-vcenter th {
+    vertical-align: middle;
+}
+
+/* Amélioration pagination */
+.card-footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+}
+
+/* Responsive behavior */
+@media (max-width: 768px) {
+    .card-table thead {
+        display: none;
+    }
+
+    .card-table tr {
+        display: block;
+        margin-bottom: 1rem;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .card-table td {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.75rem 1rem;
+    }
+}
+/* fin style tableau */
+
+/* Info carnet */
+
+/* Style général de la carte */
+.card-overview {
+    background: #fff;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.card-overview .card-header {
+    background-color: #fff;
+    border-bottom: none;
+    padding: 1.5rem;
+}
+
+.card-overview .card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+}
+
+.card-overview .card-title svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-right: 0.5rem;
+}
+
+.card-overview .badge {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 9999px;
+}
+
+.card-overview .card-body {
+    padding: 1.5rem;
+}
+
+.card-overview .text-muted {
+    font-size: 0.875rem;
+    color: #6c757d !important;
+    margin-bottom: 0.25rem;
+}
+
+.card-overview .fs-5 {
+    font-size: 1.125rem !important;
+}
+
+.card-overview .fs-4 {
+    font-size: 1.25rem !important;
+}
+
+.card-overview .progress {
+    background-color: #e9ecef;
+    height: 6px;
+    border-radius: 6px;
+}
+
+.card-overview .progress-bar {
+    border-radius: 6px;
+}
+
+@media (max-width: 576px) {
+    .card-overview .row > div {
+        margin-bottom: 1rem;
+    }
+}
+/* fin Info carnet */
+
+/* info adherant  */
+.card .small {
+    font-size: 0.875rem;
+}
+
+.card .text-dark {
+    color: #343a40 !important;
+}
+
+/* fin  info adherant  */

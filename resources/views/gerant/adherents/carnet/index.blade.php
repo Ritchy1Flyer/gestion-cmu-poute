@@ -3,9 +3,7 @@
 @section('contenu')
     <!-- Composant Livewire principal -->
     @livewire('carnet-manager')
-@endsection
 
-@section('scripts')
     <script>
         // Scripts pour les notifications et interactions
         document.addEventListener('livewire:init', () => {

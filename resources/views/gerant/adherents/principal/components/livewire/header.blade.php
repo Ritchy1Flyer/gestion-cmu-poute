@@ -14,8 +14,7 @@
                     Gestion des Adhérents
                 </div>
                 <h2 class="page-title">
-                    Comptes Adhérents Principaux
-                    <span class="badge bg-primary ms-2">{{ $stats['total'] ?? 0 }}</span>
+                    Comptes Adhérents Principaux<span class="badge bg-primary ms-2">{{ $stats['total'] ?? 0 }}</span>
                 </h2>
                 <div class="text-muted mt-1">
                     Gérez les comptes des adhérents principaux et leurs informations
@@ -23,65 +22,24 @@
             </div>
             <div class="col-auto ms-auto d-print-none">
                 <div class="btn-list">
-                    <!-- Actions rapides -->
-                    <div class="dropdown">
-                        <button class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="icon me-1">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                <polyline points="7,10 12,15 17,10"></polyline>
-                                <line x1="12" y1="15" x2="12" y2="3"></line>
-                            </svg>
-                            Export
-                        </button>
-                        <div class="dropdown-menu">
-                            <a class="dropdown-item" href="#" wire:click="exportData('csv')">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" class="icon me-2">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                    <polyline points="14,2 14,8 20,8"></polyline>
-                                </svg>
-                                Export CSV
-                            </a>
-                            <a class="dropdown-item" href="#" wire:click="exportData('excel')">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" class="icon me-2">
-                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2">
-                                    </rect>
-                                    <line x1="9" y1="9" x2="15" y2="15"></line>
-                                    <line x1="15" y1="9" x2="9" y2="15"></line>
-                                </svg>
-                                Export Excel
-                            </a>
-                            <a class="dropdown-item" href="#" wire:click="exportData('pdf')">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" class="icon me-2">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                    <polyline points="14,2 14,8 20,8"></polyline>
-                                </svg>
-                                Export PDF
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Bouton d'import -->
-                    <button class="btn btn-outline-info" data-bs-toggle="modal" data-bs-target="#importModal">
+                    <!-- Bouton pour afficher/masquer les filtres -->
+                    <button class="btn btn-success" wire:click="toggleFiltersPanel">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" class="icon me-1">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="17,10 12,5 7,10"></polyline>
-                            <line x1="12" y1="5" x2="12" y2="15"></line>
+                            @if ($showFilters)
+                                <!-- Icône pour masquer (chevron-up) -->
+                                <polyline points="18 15 12 9 6 15"></polyline>
+                            @else
+                                <!-- Icône pour afficher (chevron-down) -->
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            @endif
                         </svg>
-                        Import
+                        Filtres
                     </button>
 
                     <!-- Bouton principal de création -->
-                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal-create-adherent">
+                    <a class="btn btn-primary" href="{{ route('gerant.adherants.create') }}">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" class="icon me-1">
@@ -91,9 +49,11 @@
                             <line x1="22" y1="11" x2="16" y2="11"></line>
                         </svg>
                         Nouvel Adhérent
-                    </button>
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<!-- Bloc de filtres conditionnel -->

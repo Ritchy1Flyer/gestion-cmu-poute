@@ -3,8 +3,7 @@
 namespace App\Livewire;
 
 use App\Enums\CarnetType;
-use App\Enums\Profil;
-use App\Models\AdherentPrincipal;
+use App\Models\Adherent;
 use Illuminate\Database\Eloquent\Builder;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -22,6 +21,8 @@ class AdherentPrincipalManager extends Component
     public $ageMin = '';
     public $ageMax = '';
     public $perPage = 10;
+    public $page = 1;
+
     public $sortColumn = 'date_entree';
     public $sortDirection = 'desc';
 
@@ -30,6 +31,8 @@ class AdherentPrincipalManager extends Component
     public $suggestions = [];
     public $selectedIds = [];
     public $selectAll = false;
+
+    public $showFilters = false; // true pour afficher par défaut, false pour masquer par défaut
 
     protected $queryString = [
         'globalSearch' => ['except' => ''],
@@ -48,7 +51,7 @@ class AdherentPrincipalManager extends Component
     protected $listeners = [
         'resetFilters' => 'resetAllFilters',
         'saveFilters' => 'saveCurrentFilters',
-        'refreshData' => '$refresh'
+        'refreshData' => '$refresh',
     ];
 
     public function mount()
@@ -66,6 +69,11 @@ class AdherentPrincipalManager extends Component
     public function updatedStatusFilter()
     {
         $this->resetPage();
+    }
+    // Nouvelle méthode pour basculer la visibilité des filtres
+    public function toggleFiltersPanel()
+    {
+        $this->showFilters = !$this->showFilters;
     }
 
     public function updatedCarnetTypeFilter()
@@ -112,7 +120,7 @@ class AdherentPrincipalManager extends Component
     public function loadSearchSuggestions()
     {
         if (strlen($this->globalSearch) >= 2) {
-            $this->suggestions = AdherentPrincipal::with(['user'])
+            $this->suggestions = Adherent::with(['user'])
                 ->whereHas('user', function (Builder $q) {
                     $q->where('nom', 'LIKE', "%{$this->globalSearch}%")
                         ->orWhere('prenom', 'LIKE', "%{$this->globalSearch}%")
@@ -285,7 +293,7 @@ class AdherentPrincipalManager extends Component
 
     private function bulkDelete()
     {
-        $adherents = AdherentPrincipal::whereIn('id', $this->selectedIds)->get();
+        $adherents = Adherent::whereIn('id', $this->selectedIds)->get();
         $count = 0;
 
         foreach ($adherents as $adherent) {
@@ -305,7 +313,7 @@ class AdherentPrincipalManager extends Component
 
     public function getFilteredAdherents()
     {
-        $query = AdherentPrincipal::with(['user', 'carnet']);
+        $query = Adherent::with(['user', 'carnet']);
 
         // Recherche globale
         if (!empty($this->globalSearch)) {
@@ -337,11 +345,6 @@ class AdherentPrincipalManager extends Component
                             $q->whereNull('email_verified_at');
                         });
                     break;
-                case 'suspended':
-                    $query->whereHas('user', function (Builder $q) {
-                        $q->whereNotNull('suspended_at');
-                    });
-                    break;
             }
         }
 
@@ -360,21 +363,12 @@ class AdherentPrincipalManager extends Component
             $query->whereDate('date_entree', '<=', $this->dateTo);
         }
 
-        // Filtre par âge
-        if (!empty($this->ageMin)) {
-            $maxBirthDate = now()->subYears($this->ageMin);
-            $query->whereDate('date_naissance', '<=', $maxBirthDate);
-        }
-        if (!empty($this->ageMax)) {
-            $minBirthDate = now()->subYears($this->ageMax);
-            $query->whereDate('date_naissance', '>=', $minBirthDate);
-        }
 
         // Tri
-        if (in_array($this->sortColumn, ['nom', 'prenom', 'email'])) {
-            $query->join('users', 'adherent_principals.user_id', '=', 'users.id')
+        if (in_array($this->sortColumn, ['nom', 'prenom', 'email', 'date_naissance'])) {
+            $query->join('users', 'adherents.user_id', '=', 'users.id')
                 ->orderBy("users.{$this->sortColumn}", $this->sortDirection)
-                ->select('adherent_principals.*');
+                ->select('adherents.*');
         } else {
             $query->orderBy($this->sortColumn, $this->sortDirection);
         }
@@ -384,16 +378,16 @@ class AdherentPrincipalManager extends Component
 
     public function getStatistics()
     {
-        $total = AdherentPrincipal::count();
-        $active = AdherentPrincipal::whereHas('user', function (Builder $q) {
+        $total = Adherent::count();
+        $active = Adherent::whereHas('user', function (Builder $q) {
             $q->whereNotNull('email_verified_at');
         })->count();
 
-        $thisMonth = AdherentPrincipal::whereMonth('date_entree', now()->month)
+        $thisMonth = Adherent::whereMonth('date_entree', now()->month)
             ->whereYear('date_entree', now()->year)
             ->count();
 
-        $pending = AdherentPrincipal::where('created_at', '>', now()->subDays(7))
+        $pending = Adherent::where('created_at', '>', now()->subDays(7))
             ->whereHas('user', function (Builder $q) {
                 $q->whereNull('email_verified_at');
             })->count();
@@ -410,11 +404,11 @@ class AdherentPrincipalManager extends Component
 
     private function calculateGrowthRate()
     {
-        $currentMonth = AdherentPrincipal::whereMonth('date_entree', now()->month)
+        $currentMonth = Adherent::whereMonth('date_entree', now()->month)
             ->whereYear('date_entree', now()->year)
             ->count();
 
-        $lastMonth = AdherentPrincipal::whereMonth('date_entree', now()->subMonth()->month)
+        $lastMonth = Adherent::whereMonth('date_entree', now()->subMonth()->month)
             ->whereYear('date_entree', now()->subMonth()->year)
             ->count();
 

@@ -18,14 +18,14 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('carnet_id')->constrained('carnets')->onDelete('cascade');
             $table->string('code_beneficiaire');
-            $table->foreign('code_beneficiaire')->references('code_beneficiaire')->on('adherents')->onDelete('cascade');
+            $table->foreign('code_beneficiaire')->references('code_beneficiaire')->on('beneficiaires')->onDelete('cascade');
             $periode = array_column(PeriodiciteCotisation::cases(), 'value');
             $table->enum('periodicite', $periode);
             $typePaiement = array_column(EnumTypeCotisation::cases(), 'value');
             $table->enum('typePaiement', $typePaiement);
             $table->decimal('montant', 10, 2);
             $table->date('date_paiement');
-            $table->date('date_expirationt');
+            $table->date('date_expiration');
             $table->timestamps();
         });
     }
