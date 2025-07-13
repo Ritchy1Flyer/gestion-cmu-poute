@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Beneficiaire\BeneficiaireDashboardController;
+use App\Http\Controllers\Beneficiaire\BeneficiairePharmacieController;
+use App\Http\Controllers\Beneficiaire\BeneficiaireDocumentController;
 use App\Http\Controllers\Dashboard\DashboardController;
 use App\Http\Controllers\Exports\ExportController;
 use App\Http\Controllers\Paiement\CotisationController;
@@ -105,6 +108,25 @@ Route::prefix('exports/cotisations')->name('cotisations.export.')->group(functio
 
 // Route de suppression de cotisation
 Route::delete('/cotisations/{cotisation}', [CotisationController::class, 'destroy'])->name('cotisations.destroy');
+
+//..........................................................................................................
+//**************Beneficiare*********************///
+Route::get('/accueil-beneficiaire', [BeneficiaireDashboardController::class, 'index'])->name('accueil.beneficiaire');
+
+// Ajoutez ces routes pour les beneficiaires
+//Route::middleware(['auth'])->group(function () {
+Route::prefix('mes-demandes-pharmacie')->name('pharmacy-requests-users.')->group(function () {
+    Route::get('/', [BeneficiairePharmacieController::class, 'index'])->name('index');
+    Route::get('/nouvelle', [BeneficiairePharmacieController::class, 'create'])->name('create');
+    Route::get('/{pharmacyRequest}', [BeneficiairePharmacieController::class, 'show'])->name('show');
+});
+//});
+// Ajoutez ces routes pour les beneficiaires
+Route::prefix('documents')->name('documents.')->group(function () {
+    Route::get('/', [BeneficiaireDocumentController::class, 'index'])->name('index');
+    Route::get('/{document}', [BeneficiaireDocumentController::class, 'show'])->name('show');
+});
+//*************************************************************************************************************888 */
 
 
 

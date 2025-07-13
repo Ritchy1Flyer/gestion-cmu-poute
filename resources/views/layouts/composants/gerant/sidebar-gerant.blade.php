@@ -1,7 +1,8 @@
 @php
     $dropdownRoutes = [
         'attestations.index',
-        // 'lettres.index',
+        'gerant.pharmacy-requests.*',
+        'gerant.medicaments.*',
         // 'bons.index',
     ];
 
@@ -337,48 +338,6 @@
                     </a>
                 </li>
 
-                <li class="nav-item {{ request()->routeIs('gerant.beneficiaires.*') ? 'active' : '' }} ">
-                    <a class="nav-link   " href="{{ route('gerant.beneficiaires.index') }}">
-                        <span
-                            class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/home -->
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                class="icon icon-tabler icons-tabler-outline icon-tabler-users">
-                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                <path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
-                                <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                                <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" />
-                            </svg>
-                        </span>
-                        <span class="nav-link-title">
-                            Bénéficiaires
-                        </span>
-                    </a>
-                </li>
-                <li class="nav-item  {{ request()->routeIs('gerant.medicaments.*') ? 'active' : '' }} ">
-                    <a class="nav-link " href="{{ route('gerant.medicaments.index') }}">
-                        <span
-                            class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/home -->
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                class="icon icon-tabler icons-tabler-outline icon-tabler-stethoscope">
-                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                <path d="M6 4h-1a2 2 0 0 0 -2 2v3.5h0a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1" />
-                                <path d="M8 15a6 6 0 1 0 12 0v-3" />
-                                <path d="M11 3v2" />
-                                <path d="M6 3v2" />
-                                <path d="M20 10m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-                            </svg>
-                        </span>
-                        <span class="nav-link-title">
-                            Pharmacie
-                        </span>
-                    </a>
-                </li>
-
                 <li class="nav-item  {{ request()->routeIs('gerant.cotisation.*') ? 'active' : '' }} ">
                     <a class="nav-link " href="{{ route('gerant.cotisation.index') }}">
                         <span
@@ -415,6 +374,13 @@
                         <span class="nav-link-title">
                             Services médicaux
                         </span>
+                        @php
+                            $pendingRequests = \App\Models\DemandeBonPharmacie::where('status', 'pending')->count();
+                        @endphp
+                        @if ($pendingRequests > 0)
+                            <span class="badge bg-red ms-auto">{{ $pendingRequests }}</span>
+                        @endif
+
                     </a>
 
                     <div class="dropdown-menu {{ $isActive ? 'show' : '' }}">
@@ -427,13 +393,46 @@
                             <span class="badge badge-sm bg-green-lt text-uppercase ms-auto">New</span>
                         </a>
 
-                        <a class="dropdown-item" href="">
+                        <a class="dropdown-item {{ request()->routeIs('gerant.medicaments.*') ? 'active' : '' }}"
+                            href="{{ route('gerant.medicaments.index') }}">
+                            Pharmacie
+
+                        </a>
+
+                        <a class="dropdown-item {{ request()->routeIs('gerant.pharmacy-requests.*') ? 'active' : '' }}"
+                            href="{{ route('gerant.pharmacy-requests.index') }}">
                             Bon de Pharmacie
-                            <span class="badge badge-sm bg-green-lt text-uppercase ms-auto">New</span>
+                            @php
+                                $pendingRequests = \App\Models\DemandeBonPharmacie::where('status', 'pending')->count();
+                            @endphp
+                            @if ($pendingRequests > 0)
+                                <span class="badge bg-red ms-auto">{{ $pendingRequests }}</span>
+                            @endif
                         </a>
 
                     </div>
 
+                </li>
+
+                <li class="nav-item {{ request()->routeIs('gerant.beneficiaires.*') ? 'active' : '' }} ">
+                    <a class="nav-link   " href="{{ route('gerant.beneficiaires.index') }}">
+                        <span
+                            class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/home -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"
+                                class="icon icon-tabler icons-tabler-outline icon-tabler-users">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+                                <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" />
+                            </svg>
+                        </span>
+                        <span class="nav-link-title">
+                            Bénéficiaires
+                        </span>
+                    </a>
                 </li>
 
                 <li class="nav-item dropdown {{ request()->routeIs('') ? 'active' : '' }}">
@@ -458,43 +457,6 @@
                         </a>
                         <a class="dropdown-item" href="">
                             Prestations
-                            <span class="badge badge-sm bg-green-lt text-uppercase ms-auto">New</span>
-                        </a>
-                    </div>
-
-                </li>
-
-
-
-                <li class="nav-item dropdown {{ request()->routeIs('') ? 'active' : '' }}">
-                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"
-                        data-bs-auto-close="false" role="button" aria-expanded="false">
-                        <span
-                            class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/checkbox -->
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                class="icon icon-tabler icons-tabler-outline icon-tabler-calendar-user">
-                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                <path d="M12 21h-6a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4.5" />
-                                <path d="M16 3v4" />
-                                <path d="M8 3v4" />
-                                <path d="M4 11h16" />
-                                <path d="M19 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-                                <path d="M22 22a2 2 0 0 0 -2 -2h-2a2 2 0 0 0 -2 2" />
-                            </svg>
-                        </span>
-                        <span class="nav-link-title">
-                            Tous les carnets
-                        </span>
-                    </a>
-
-                    <div class="dropdown-menu">
-                        <a class="dropdown-item" href="#">
-                            Carnets Adherant
-                        </a>
-                        <a class="dropdown-item" href="#">
-                            Carnets Eleves
                             <span class="badge badge-sm bg-green-lt text-uppercase ms-auto">New</span>
                         </a>
                     </div>

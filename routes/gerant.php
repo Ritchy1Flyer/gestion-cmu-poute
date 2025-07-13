@@ -4,6 +4,7 @@ use App\Http\Controllers\Carnet\CarnetController;
 use App\Http\Controllers\Gerant\GerantAdherantController;
 use App\Http\Controllers\Gerant\GerantBeneficiaireController;
 use App\Http\Controllers\Gerant\GerantMedicamentsController;
+use App\Http\Controllers\Gerant\GerantPharmacyRequestController;
 use App\Http\Controllers\Paiement\CotisationController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,6 +21,18 @@ Route::name('gerant.')->group(function () {
     Route::get('/cotisations', [CotisationController::class, 'index'])->name('cotisation.index');
     Route::post('/cotisations', [CotisationController::class, 'store'])->name('cotisation.store');
     Route::get('/cotisations/{adherent}', [CotisationController::class, 'show'])->name('cotisations.show');
+
+    //*************Medicaments************************
+    // Route::get('/pharmacy-requests', [GerantPharmacyRequestController::class, 'index'])->name('pharmacy-requests.index');
+    // Route::get('/pharmacy-requests/{id}', [GerantPharmacyRequestController::class, 'show'])->name('pharmacy-requests.show');
+    // Route::patch('/pharmacy-requests/{id}', [GerantPharmacyRequestController::class, 'updateStatus'])->name('pharmacy-requests.update-status');
+    // Route::patch('/pharmacy-requests/{requestId}/medication/{medicationId}', [GerantPharmacyRequestController::class, 'updateMedicationStatus'])->name('pharmacy-requests.update-medication-status');
+    Route::get('/pharmacy-requests', [GerantPharmacyRequestController::class, 'index'])->name('pharmacy-requests.index');
+    Route::get('/pharmacy-requests/{pharmacyRequest}', [GerantPharmacyRequestController::class, 'show'])->name('pharmacy-requests.show');
+    Route::patch('/pharmacy-requests/{pharmacyRequest}/medications/{medicationId}', [GerantPharmacyRequestController::class, 'updateMedicationStatus'])->name('pharmacy-requests.update-medication-status');
+    Route::post('/pharmacy-requests/{pharmacyRequest}/approve-all', [GerantPharmacyRequestController::class, 'approveAll'])->name('pharmacy-requests.approve-all');
+    Route::post('/pharmacy-requests/{pharmacyRequest}/reject-all', [GerantPharmacyRequestController::class, 'rejectAll'])->name('pharmacy-requests.reject-all');
+    Route::get('/pharmacy-requests-notifications', [GerantPharmacyRequestController::class, 'getNotifications'])->name('pharmacy-requests.notifications');
 });
 
 Route::prefix('carnets')->name('carnet.')->group(function () {

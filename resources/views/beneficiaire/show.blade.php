@@ -1,4 +1,6 @@
-@extends('layouts.app')
+@extends('layouts.default-dasbord')
+
+@section('title', 'Détail de la demande - ' . $pharmacyRequest->request_number)
 
 @section('contenu')
     <div class="page-wrapper">
@@ -7,23 +9,25 @@
                 <div class="row g-2 align-items-center">
                     <div class="col">
                         <div class="page-pretitle">
-                            Demande de pharmacie
+                            <a href="{{ route('pharmacy-requests-users.index') }}">Mes demandes</a>
                         </div>
                         <h2 class="page-title">{{ $pharmacyRequest->request_number }}</h2>
                     </div>
                     <div class="col-auto ms-auto d-print-none">
                         <div class="btn-list">
-                            <a href="{{ route('mes-demandes') }}" class="btn btn-outline-secondary">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
-                                    viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                    <path d="M5 12l14 0" />
-                                    <path d="M5 12l6 6" />
-                                    <path d="M5 12l6 -6" />
-                                </svg>
-                                Retour à mes demandes
-                            </a>
+                            @if ($pharmacyRequest->prescription_file_path)
+                                <a href="{{ Storage::disk('public')->url($pharmacyRequest->prescription_file_path) }}"
+                                    target="_blank" class="btn btn-outline-secondary">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="24" height="24"
+                                        viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                        <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+                                        <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+                                    </svg>
+                                    Voir l'ordonnance
+                                </a>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -32,175 +36,149 @@
 
         <div class="page-body">
             <div class="container-xl">
-                <div class="row row-deck row-cards">
-                    <!-- Informations principales -->
-                    <div class="col-md-8">
-                        <div class="card">
+                <div class="row">
+                    <!-- Informations de la demande -->
+                    <div class="col-lg-4">
+                        <div class="card mb-3">
                             <div class="card-header">
-                                <h3 class="card-title">Détails de la demande</h3>
-                                <div class="card-actions">
-                                    {!! $pharmacyRequest->status_badge !!}
-                                </div>
+                                <h3 class="card-title">Informations de la demande</h3>
                             </div>
                             <div class="card-body">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label">Numéro de demande</label>
-                                            <div class="form-control-plaintext">{{ $pharmacyRequest->request_number }}</div>
+                                <div class="datagrid">
+                                    <div class="datagrid-item">
+                                        <div class="datagrid-title">Numéro</div>
+                                        <div class="datagrid-content">{{ $pharmacyRequest->request_number }}</div>
+                                    </div>
+                                    <div class="datagrid-item">
+                                        <div class="datagrid-title">Statut</div>
+                                        <div class="datagrid-content">{!! $pharmacyRequest->status_badge !!}</div>
+                                    </div>
+                                    <div class="datagrid-item">
+                                        <div class="datagrid-title">Date de création</div>
+                                        <div class="datagrid-content">
+                                            {{ $pharmacyRequest->created_at->format('d/m/Y à H:i') }}</div>
+                                    </div>
+                                    <div class="datagrid-item">
+                                        <div class="datagrid-title">Montant estimé</div>
+                                        <div class="datagrid-content">
+                                            <strong>{{ number_format($pharmacyRequest->estimated_amount, 0, ',', ' ') }}
+                                                FCFA</strong>
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label">Date de création</label>
-                                            <div class="form-control-plaintext">
-                                                {{ $pharmacyRequest->created_at->format('d/m/Y à H:i') }}</div>
+                                    @if ($pharmacyRequest->processed_at)
+                                        <div class="datagrid-item">
+                                            <div class="datagrid-title">Traité le</div>
+                                            <div class="datagrid-content">
+                                                {{ $pharmacyRequest->processed_at->format('d/m/Y à H:i') }}</div>
                                         </div>
-                                    </div>
+                                    @endif
+                                    @if ($pharmacyRequest->processedBy)
+                                        <div class="datagrid-item">
+                                            <div class="datagrid-title">Traité par</div>
+                                            <div class="datagrid-content">{{ $pharmacyRequest->processedBy->nom_complet }}
+                                            </div>
+                                        </div>
+                                    @endif
                                 </div>
+                            </div>
+                        </div>
 
-                                <div class="mb-3">
-                                    <label class="form-label">Médicaments demandés</label>
-                                    <div class="form-control-plaintext border rounded p-3 bg-light">
-                                        {{ $pharmacyRequest->medications }}
-                                    </div>
-                                </div>
-
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Informations médicales</h3>
+                            </div>
+                            <div class="card-body">
                                 <div class="mb-3">
                                     <label class="form-label">Raison médicale</label>
-                                    <div class="form-control-plaintext border rounded p-3 bg-light">
-                                        {{ $pharmacyRequest->medical_reason }}
-                                    </div>
+                                    <div class="form-control-plaintext">{{ $pharmacyRequest->medical_reason }}</div>
                                 </div>
-
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label">Montant estimé</label>
-                                            <div class="form-control-plaintext">
-                                                @if ($pharmacyRequest->estimated_amount)
-                                                    <span
-                                                        class="text-success fw-bold">{{ number_format($pharmacyRequest->estimated_amount, 2) }}
-                                                        €</span>
-                                                @else
-                                                    <span class="text-muted">Non spécifié</span>
-                                                @endif
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label">Médecin prescripteur</label>
-                                            <div class="form-control-plaintext">
-                                                {{ $pharmacyRequest->doctor_name ?? 'Non spécifié' }}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                @if ($pharmacyRequest->prescription_file)
+                                @if ($pharmacyRequest->doctor_name)
                                     <div class="mb-3">
-                                        <label class="form-label">Ordonnance</label>
-                                        <div class="form-control-plaintext">
-                                            <a href="{{ Storage::url($pharmacyRequest->prescription_file) }}"
-                                                target="_blank" class="btn btn-outline-primary btn-sm">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm" width="24"
-                                                    height="24" viewBox="0 0 24 24" stroke-width="2"
-                                                    stroke="currentColor" fill="none" stroke-linecap="round"
-                                                    stroke-linejoin="round">
-                                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                                    <path d="M14 3v4a1 1 0 0 0 1 1h4" />
-                                                    <path
-                                                        d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
-                                                </svg>
-                                                Voir l'ordonnance
-                                            </a>
-                                        </div>
+                                        <label class="form-label">Médecin</label>
+                                        <div class="form-control-plaintext">{{ $pharmacyRequest->doctor_name }}</div>
                                     </div>
                                 @endif
                             </div>
                         </div>
                     </div>
 
-                    <!-- Statut et validation -->
-                    <div class="col-md-4">
+                    <!-- Liste des médicaments -->
+                    <div class="col-lg-8">
                         <div class="card">
                             <div class="card-header">
-                                <h3 class="card-title">Statut de la demande</h3>
+                                <h3 class="card-title">Médicaments demandés</h3>
                             </div>
-                            <div class="card-body">
-                                <div class="mb-3">
-                                    <label class="form-label">Statut actuel</label>
-                                    <div class="form-control-plaintext">
-                                        {!! $pharmacyRequest->status_badge !!}
-                                    </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-vcenter">
+                                        <thead>
+                                            <tr>
+                                                <th>Médicament</th>
+                                                <th>Qté Demandée</th>
+                                                <th>Qté Approuvée</th>
+                                                <th>Prix Unitaire</th>
+                                                <th>Sous-total</th>
+                                                <th>Statut</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach ($pharmacyRequest->lignesDemandes as $ligne)
+                                                <tr>
+                                                    <td>
+                                                        <div>
+                                                            <strong>{{ $ligne->medicament->nom_commercial }}</strong>
+                                                            @if ($ligne->medicament->dci_principe_actif)
+                                                                <br><small
+                                                                    class="text-muted">{{ $ligne->medicament->dci_principe_actif }}</small>
+                                                            @endif
+                                                            <br><small class="text-muted">{{ $ligne->medicament->dosage }}
+                                                                - {{ $ligne->medicament->forme_galenique }}</small>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <span class="badge bg-azure">{{ $ligne->quantite_demandee }}</span>
+                                                    </td>
+                                                    <td>
+                                                        <span
+                                                            class="badge bg-info">{{ $ligne->quantite_approuvee ?? 0 }}</span>
+                                                    </td>
+                                                    <td>{{ number_format($ligne->prix_unitaire_au_moment_demande, 0, ',', ' ') }}
+                                                        FCFA</td>
+                                                    <td>
+                                                        <strong>{{ number_format($ligne->approved_subtotal, 0, ',', ' ') }}
+                                                            FCFA</strong>
+                                                    </td>
+                                                    <td>
+                                                        @switch($ligne->status->value)
+                                                            @case('pending')
+                                                                <span class="badge bg-warning">En attente</span>
+                                                            @break
+
+                                                            @case('approved')
+                                                                <span class="badge bg-success">Approuvé</span>
+                                                            @break
+
+                                                            @case('rejected')
+                                                                <span class="badge bg-danger">Rejeté</span>
+                                                            @break
+                                                        @endswitch
+                                                        @if ($ligne->admin_notes)
+                                                            <br><small class="text-muted">{{ $ligne->admin_notes }}</small>
+                                                        @endif
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th colspan="4">Total approuvé</th>
+                                                <th>{{ number_format($pharmacyRequest->total_approved_amount, 0, ',', ' ') }}
+                                                    FCFA</th>
+                                                <th></th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
                                 </div>
-
-                                @if ($pharmacyRequest->validated_at)
-                                    <div class="mb-3">
-                                        <label class="form-label">Date de validation</label>
-                                        <div class="form-control-plaintext">
-                                            {{ $pharmacyRequest->validated_at->format('d/m/Y à H:i') }}
-                                        </div>
-                                    </div>
-                                @endif
-
-                                @if ($pharmacyRequest->validator)
-                                    <div class="mb-3">
-                                        <label class="form-label">Validé par</label>
-                                        <div class="form-control-plaintext">
-                                            {{ $pharmacyRequest->validator->name }}
-                                        </div>
-                                    </div>
-                                @endif
-
-                                @if ($pharmacyRequest->admin_comment)
-                                    <div class="mb-3">
-                                        <label class="form-label">Commentaire administrateur</label>
-                                        <div
-                                            class="alert alert-{{ $pharmacyRequest->status === 'approved' ? 'success' : 'danger' }}">
-                                            {{ $pharmacyRequest->admin_comment }}
-                                        </div>
-                                    </div>
-                                @endif
-
-                                @if ($pharmacyRequest->status === 'pending')
-                                    <div class="alert alert-info">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24"
-                                            height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
-                                            fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                            <circle cx="12" cy="12" r="9" />
-                                            <line x1="12" y1="8" x2="12.01" y2="8" />
-                                            <polyline points="11,12 12,12 12,16 13,16" />
-                                        </svg>
-                                        Votre demande est en cours d'examen. Vous recevrez une notification par email dès
-                                        qu'elle sera traitée.
-                                    </div>
-                                @elseif($pharmacyRequest->status === 'approved')
-                                    <div class="alert alert-success">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24"
-                                            height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
-                                            fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                            <path d="M5 12l5 5l10 -10" />
-                                        </svg>
-                                        Votre demande a été approuvée ! Vous pouvez vous rendre en pharmacie avec ce bon.
-                                    </div>
-                                @elseif($pharmacyRequest->status === 'rejected')
-                                    <div class="alert alert-danger">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24"
-                                            height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
-                                            fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                            <path d="M12 9v2m0 4v.01" />
-                                            <path
-                                                d="M5 19h14a2 2 0 0 0 1.84 -2.75l-7.1 -12.25a2 2 0 0 0 -3.5 0l-7.1 12.25a2 2 0 0 0 1.75 2.75" />
-                                        </svg>
-                                        Votre demande a été rejetée. Vous pouvez soumettre une nouvelle demande si
-                                        nécessaire.
-                                    </div>
-                                @endif
                             </div>
                         </div>
                     </div>
