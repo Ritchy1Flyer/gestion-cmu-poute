@@ -259,9 +259,9 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                                         </svg>
-                                        Profil de l'Élève
+                                        {{ $beneficiaire->user->profil }}
                                     </h3>
-                                    <span class="code-badge">Code: CODEBENEF1</span>
+                                    <span class="code-badge">{{ $beneficiaire->code_beneficiaire }}</span>
                                 </div>
                             </div>
 
@@ -271,8 +271,8 @@
 
                                 <!-- Nom et informations de base -->
                                 <div class="text-center">
-                                    <h3 class="profile-name">BeneficiaireNom1 BeneficiairePrenom1</h3>
-                                    <p class="profile-subtitle">Bénéficiaire du carnet carnet-001</p>
+                                    <h3 class="profile-name">{{ $beneficiaire->user->nom_complet }}</h3>
+                                    <p class="profile-subtitle">{{ $beneficiaire->carnet->numero_carnet }}</p>
                                 </div>
 
                                 <!-- Informations détaillées -->
@@ -283,7 +283,7 @@
                                     </svg>
                                     <div class="info-content">
                                         <div class="info-label">Email:</div>
-                                        <div class="info-value">benef1@example.com</div>
+                                        <div class="info-value">{{ $beneficiaire->user->email }}</div>
                                     </div>
                                 </div>
 
@@ -294,7 +294,7 @@
                                     </svg>
                                     <div class="info-content">
                                         <div class="info-label">Téléphone:</div>
-                                        <div class="info-value">0600000001</div>
+                                        <div class="info-value">{{ $beneficiaire->user->telephone }}</div>
                                     </div>
                                 </div>
 
@@ -305,7 +305,7 @@
                                     </svg>
                                     <div class="info-content">
                                         <div class="info-label">Date de Naissance:</div>
-                                        <div class="info-value">01/01/1990</div>
+                                        <div class="info-value">{{ $beneficiaire->user->date_naissance }}</div>
                                     </div>
                                 </div>
 
@@ -318,14 +318,14 @@
                                     </svg>
                                     <div class="info-content">
                                         <div class="info-label">Lieu de Naissance:</div>
-                                        <div class="info-value">Ville1</div>
+                                        <div class="info-value">{{ $beneficiaire->lieu_naissance }}</div>
                                     </div>
                                 </div>
 
                                 <!-- Statut de cotisation -->
                                 <div class="status-row">
                                     <span class="status-label">Statut de Cotisation:</span>
-                                    <span class="status-badge">Payé</span>
+                                    <span class="status-badge">{{ $beneficiaire->statut_cotisation }}</span>
                                 </div>
                             </div>
                         </div>

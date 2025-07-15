@@ -4,305 +4,334 @@
 
 @section('css')
     <style>
-        /* Tableau global globale */
-        .card-table {
-            border-collapse: separate;
-            border-spacing: 0;
-            width: 100%;
-        }
-
-        .card-table thead th {
-            font-weight: 600;
-            font-size: 0.875rem;
-            text-transform: uppercase;
-            color: #6c757d;
-            padding: 1rem 0.75rem;
-            background-color: #f9fafb;
-            border-bottom: 2px solid #dee2e6;
-        }
-
-        .card-table tbody tr {
-            transition: background-color 0.15s ease;
-        }
-
-        .card-table tbody tr:hover {
+        /* Styles pour une application de santé */
+        .page-wrapper {
             background-color: #f8f9fa;
         }
 
-        .card-table td {
-            vertical-align: middle;
-            padding: 1rem 0.75rem;
-            border-top: 1px solid #dee2e6;
+        .page-header {
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
         }
 
-        /* Avatar avec initiales */
-        .avatar {
-            width: 2rem;
-            height: 2rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+        .page-title {
+            font-size: 1.5rem;
             font-weight: 600;
-            font-size: 0.75rem;
-            border-radius: 0.375rem;
-            background-color: #6c757d;
-            color: white;
+            color: #2c3e50;
+            margin: 0;
         }
 
-        /* Badge style */
-        .badge {
-            font-size: 0.75rem;
-            font-weight: 500;
-            padding: 0.25rem 0.5rem;
-            border-radius: 0.375rem;
+        .card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+            background: white;
         }
 
-        .badge-paye {
-            background-color: #198754;
-            color: white;
+        .card-header {
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1rem 1.5rem;
         }
 
-        .badge-expire {
-            background-color: #dc3545;
-            color: white;
-        }
-
-        .badge-actif {
-            background-color: #0d6efd;
-            color: white;
-        }
-
-        .badge-secondary {
-            background-color: #adb5bd;
-            color: white;
-        }
-
-        /* Bouton dropdown actions */
-        .btn-outline-success {
-            border-color: #198754;
-            color: #198754;
-            font-size: 0.75rem;
-        }
-
-        .btn-outline-success:hover {
-            background-color: #198754;
-            color: white;
-        }
-
-        .btn-group .dropdown-menu {
-            font-size: 0.875rem;
-        }
-
-        /* Petits textes secondaires */
-        .text-muted {
-            color: #6c757d !important;
-        }
-
-        .text-muted.small {
-            font-size: 0.875rem;
-        }
-
-        /* Ligne de fond pour cotisation étendue */
-        .bg-light {
-            background-color: #f8f9fa !important;
-        }
-
-        .text-success {
-            color: #198754 !important;
-        }
-
-        .fw-bold {
-            font-weight: 600 !important;
-        }
-
-        .table-vcenter td,
-        .table-vcenter th {
-            vertical-align: middle;
-        }
-
-        /* Amélioration pagination */
-        .card-footer {
-            background-color: #f8f9fa;
-            border-top: 1px solid #dee2e6;
-        }
-
-        /* Responsive behavior */
-        @media (max-width: 768px) {
-            .card-table thead {
-                display: none;
-            }
-
-            .card-table tr {
-                display: block;
-                margin-bottom: 1rem;
-                border-bottom: 1px solid #dee2e6;
-            }
-
-            .card-table td {
-                display: flex;
-                justify-content: space-between;
-                padding: 0.75rem 1rem;
-            }
-        }
-
-        /* fin style tableau */
-
-        /* Info carnet */
-
-        /* Style général de la carte */
-        .card-overview {
-            background: #fff;
-            border-radius: 0.75rem;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-            overflow: hidden;
-        }
-
-        .card-overview .card-header {
-            background-color: #fff;
-            border-bottom: none;
-            padding: 1.5rem;
-        }
-
-        .card-overview .card-title {
-            font-size: 1.25rem;
-            font-weight: 700;
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0;
             display: flex;
             align-items: center;
         }
 
-        .card-overview .card-title svg {
-            width: 1.5rem;
-            height: 1.5rem;
+        .card-title .icon {
             margin-right: 0.5rem;
+            width: 1.25rem;
+            height: 1.25rem;
+            fill: #2fb344;
         }
 
-        .card-overview .badge {
-            padding: 0.5rem 1rem;
-            font-size: 0.75rem;
-            font-weight: 700;
-            border-radius: 9999px;
-        }
-
-        .card-overview .card-body {
+        .card-body {
             padding: 1.5rem;
         }
 
-        .card-overview .text-muted {
+        .badge-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-actif {
+            background-color: #2fb344;
+            color: white;
+        }
+
+        .badge-paye {
+            background-color: #2fb344;
+            color: white;
+        }
+
+        .badge-expire {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .badge-en-attente {
+            background-color: #f39c12;
+            color: white;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
             font-size: 0.875rem;
-            color: #6c757d !important;
-            margin-bottom: 0.25rem;
+            color: #7f8c8d;
+            font-weight: 500;
         }
 
-        .card-overview .fs-5 {
-            font-size: 1.125rem !important;
+        .info-value {
+            font-size: 0.875rem;
+            color: #2c3e50;
+            font-weight: 600;
         }
 
-        .card-overview .fs-4 {
-            font-size: 1.25rem !important;
+        .info-value.large {
+            font-size: 1.125rem;
+            font-weight: 700;
         }
 
-        .card-overview .progress {
-            background-color: #e9ecef;
-            height: 6px;
-            border-radius: 6px;
+        .progress-simple {
+            height: 8px;
+            background-color: #ecf0f1;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 0.5rem 0;
         }
 
-        .card-overview .progress-bar {
-            border-radius: 6px;
+        .progress-bar-simple {
+            height: 100%;
+            background-color: #2fb344;
         }
 
-        @media (max-width: 576px) {
-            .card-overview .row>div {
+        .avatar-simple {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background-color: #ecf0f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #7f8c8d;
+            margin-right: 1rem;
+        }
+
+        .avatar-simple img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .avatar-simple.avatar-lg {
+            width: 4rem;
+            height: 4rem;
+        }
+
+        .table-simple {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table-simple th {
+            background-color: #f9f9f9;
+            padding: 0.75rem;
+            text-align: left;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #7f8c8d;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .table-simple td {
+            padding: 1rem 0.75rem;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 0.875rem;
+            color: #2c3e50;
+            vertical-align: middle;
+        }
+
+        .table-simple tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .nav-tabs-simple {
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 1rem;
+        }
+
+        .nav-tabs-simple .nav-link {
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: #7f8c8d;
+            padding: 0.75rem 1rem;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .nav-tabs-simple .nav-link.active {
+            color: #2c3e50;
+            border-bottom-color: #2fb344;
+            background: none;
+        }
+
+        .btn-simple {
+            padding: 0.5rem 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            background: white;
+            color: #2c3e50;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .btn-simple:hover {
+            background-color: #f0f0f0;
+            border-color: #d1d1d1;
+            color: #2c3e50;
+            text-decoration: none;
+        }
+
+        .btn-simple.btn-primary {
+            background-color: #2fb344;
+            border-color: #2fb344;
+            color: white;
+        }
+
+        .btn-simple.btn-primary:hover {
+            background-color: #279b37;
+            border-color: #279b37;
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: #7f8c8d;
+        }
+
+        .empty-state .icon {
+            width: 3rem;
+            height: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+            fill: #bdc3c7;
+        }
+
+        @media (max-width: 768px) {
+            .row-responsive {
+                flex-direction: column;
+            }
+
+            .col-responsive {
+                width: 100%;
                 margin-bottom: 1rem;
+            }
+
+            .table-simple {
+                font-size: 0.8125rem;
+            }
+
+            .table-simple th,
+            .table-simple td {
+                padding: 0.5rem;
+            }
+
+            .nav-tabs-simple {
+                overflow-x: auto;
+                white-space: nowrap;
             }
         }
 
-        /* fin Info carnet */
-
-        /* info adherant  */
-        .card .small {
-            font-size: 0.875rem;
+        .mb-1-5 {
+            margin-bottom: 1.5rem;
         }
 
-        .card .text-dark {
-            color: #343a40 !important;
+        .mt-1-5 {
+            margin-top: 1.5rem;
         }
 
-        /* fin  info adherant  */
+        .p-0 {
+            padding: 0;
+        }
+
+        .text-muted {
+            color: #7f8c8d;
+        }
+
+        .text-dark {
+            color: #2c3e50;
+        }
+
+        .fw-semibold {
+            font-weight: 600;
+        }
+
+        .fw-bold {
+            font-weight: 700;
+        }
     </style>
 @endsection
 
 @section('contenu')
     <div class="page-wrapper">
-        <!-- Page header -->
+        <!-- En-tête de page -->
         <div class="page-header d-print-none">
             <div class="container-xl">
                 <div class="row g-2 align-items-center">
                     <div class="col">
-                        <!-- Page pretitle -->
-                        <div class="page-pretitle">
-                            Gestion des Carnets
-                        </div>
                         <h2 class="page-title">
-                            Détails du Carnet : {{ $carnet->numero_carnet ?? 'CARNET-001-XYZ' }}
+                            Détails du Carnet: {{ $carnet->numero_carnet ?? 'CARNET-001-XYZ' }}
                         </h2>
                     </div>
-                    <!-- Page actions -->
                     <div class="col-auto ms-auto d-print-none">
                         <div class="btn-list">
-                            <a href="{{ route('carnet.index') }}" class="btn btn-primary d-none d-sm-inline-block">
-                                <!-- Icon -->
-                                <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
+                            <a href="{{ route('carnet.index') }}" class="btn btn-outline-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="16" height="16"
                                     viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
                                     stroke-linecap="round" stroke-linejoin="round">
                                     <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                    <path d="M18 6L6 18" />
-                                    <path d="M6 6l12 12" />
+                                    <path d="M9 11l-4 4l4 4m-4 -4h11a4 4 0 0 0 0 -8h-1" />
                                 </svg>
-                                Fermer
-                            </a>
-                            <a href="{{ route('carnet.index') }}" class="btn btn-primary d-sm-none btn-icon"
-                                aria-label="Fermer">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
-                                    viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                    <path d="M18 6L6 18" />
-                                    <path d="M6 6l12 12" />
-                                </svg>
+                                Retour
                             </a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-
-
         <div class="page-body">
+
             <div class="container-xl">
-                <!-- Messages d'erreur et de succès -->
-                @if (session('error'))
-                    <div class="alert alert-danger alert-dismissible" role="alert">
-                        <div class="d-flex">
-                            <div>
-                                <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24"
-                                    height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                    <circle cx="12" cy="12" r="9" />
-                                    <line x1="12" y1="8" x2="12" y2="12" />
-                                    <line x1="12" y1="16" x2="12.01" y2="16" />
-                                </svg>
-                            </div>
-                            <div>
-                                <h4 class="alert-title">Erreur!</h4>
-                                <div class="text-muted">{{ session('error') }}</div>
-                            </div>
-                        </div>
-                        <a class="btn-close" data-bs-dismiss="alert" aria-label="close"></a>
-                    </div>
-                @endif
-                @if (session('success'))
+                @if (session()->has('success'))
                     <div class="alert alert-success alert-dismissible" role="alert">
                         <div class="d-flex">
                             <div>
@@ -313,522 +342,602 @@
                                     <path d="M5 12l5 5l10 -10" />
                                 </svg>
                             </div>
-                            <div>
-                                <h4 class="alert-title">Succès!</h4>
-                                <div class="text-muted">{{ session('success') }}</div>
-                            </div>
+                            <div>{{ session('success') }}</div>
                         </div>
                         <a class="btn-close" data-bs-dismiss="alert" aria-label="close"></a>
                     </div>
                 @endif
 
-                <div class="row row-cards">
-                    <!-- Single Column for all content -->
-                    <div class="col-12">
-                        {{-- Carnet Overview Card --> --}}
-                        <div class="card mb-3 card-overview">
-                            <div class="card-header border-0">
-                                <div class="d-flex justify-content-between align-items-center w-100">
-                                    <h3 class="card-title text-success fw-bold mb-0">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="24"
-                                            height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
-                                            fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                            <path stroke="none" d="M0 0h24v24H0z" />
-                                            <path d="M12 4v16" />
-                                            <path d="M4 12h16" />
-                                        </svg>
-                                        Aperçu du Carnet
-                                    </h3>
-                                    @php
-                                        $carnetStatus = $carnet->status ?? 'actif';
-                                        $badgeClass = match ($carnetStatus) {
-                                            'actif' => 'bg-success',
-                                            'inactif' => 'bg-secondary',
-                                            default => 'bg-secondary',
-                                        };
-                                    @endphp
-                                    <span class="badge {{ $badgeClass }} text-white text-uppercase">
-                                        {{ ucfirst($carnetStatus) }}
-                                    </span>
-                                </div>
+                @if (session()->has('error'))
+                    <div class="alert alert-danger alert-dismissible" role="alert">
+                        <div class="d-flex">
+                            <div>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24"
+                                    height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M18 6l-12 12" />
+                                    <path d="M6 6l12 12" />
+                                </svg>
                             </div>
-
+                            <div>{{ session('error') }}</div>
+                        </div>
+                        <a class="btn-close" data-bs-dismiss="alert" aria-label="close"></a>
+                    </div>
+                @endif
+                <div class="row row-responsive">
+                    <!-- Colonne gauche -->
+                    <div class="col-lg-4 col-responsive">
+                        <!-- Aperçu du Carnet -->
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h3 class="card-title">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="20" height="20"
+                                        viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                                        <line x1="8" y1="21" x2="16" y2="21" />
+                                        <line x1="12" y1="17" x2="12" y2="21" />
+                                    </svg>
+                                    Aperçu du Carnet
+                                </h3>
+                                @php
+                                    $isExpired = $carnet->date_expiration < now();
+                                    $isExpiringSoon = $carnet->date_expiration < now()->addDays(30);
+                                @endphp
+                                @if ($isExpired)
+                                    <span class="badge-status badge-expire">Expiré</span>
+                                @elseif($isExpiringSoon)
+                                    <span class="badge-status badge-expire">Expire Bientôt</span>
+                                @else
+                                    <span class="badge-status badge-actif">Actif</span>
+                                @endif
+                            </div>
                             <div class="card-body">
                                 <div class="row mb-3">
-                                    <div class="col-sm-6">
-                                        <div class="text-muted">Numéro de Carnet</div>
-                                        <div class="fs-4 fw-bold">{{ $carnet->numero_carnet ?? 'CARNET-001-XYZ' }}</div>
+                                    <div class="col-6">
+                                        <div class="info-label">Numéro de Carnet</div>
+                                        <div class="info-value large">{{ $carnet->numero_carnet ?? 'CARNET-001-XYZ' }}</div>
                                     </div>
-                                    <div class="col-sm-6">
-                                        <div class="text-muted">Type de Carnet</div>
-                                        <div class="fs-4 fw-bold">{{ $carnet->type_carnet ?? 'Familial' }}</div>
+                                    <div class="col-6">
+                                        <div class="info-label">Type de Carnet</div>
+                                        <div class="info-value large">{{ $carnet->type_carnet ?? 'Familial' }}</div>
                                     </div>
                                 </div>
-
                                 <div class="row mb-3">
-                                    <div class="col-sm-6">
-                                        <div class="text-muted">Créé le</div>
-                                        <div class="fs-4 fw-bold">
+                                    <div class="col-6">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="16"
+                                                height="16" viewBox="0 0 24 24" stroke-width="2"
+                                                stroke="currentColor" fill="none" stroke-linecap="round"
+                                                stroke-linejoin="round">
+                                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                                <path
+                                                    d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" />
+                                                <path d="M16 3v4" />
+                                                <path d="M8 3v4" />
+                                                <path d="M4 11h16" />
+                                            </svg>
+                                            <span class="info-label">Créé le:</span>
+                                        </div>
+                                        <div class="info-value">
                                             {{ $carnet->date_creation?->format('d/m/Y') ?? '01/01/2023' }}
                                         </div>
                                     </div>
-                                    <div class="col-sm-6">
-                                        <div class="text-muted">Expire le</div>
-                                        <div class="fs-4 fw-bold text-danger">
+                                    <div class="col-6">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="16"
+                                                height="16" viewBox="0 0 24 24" stroke-width="2"
+                                                stroke="currentColor" fill="none" stroke-linecap="round"
+                                                stroke-linejoin="round">
+                                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                                <path d="M5 12l5 5l10 -10" />
+                                            </svg>
+                                            <span class="info-label">Expire le:</span>
+                                        </div>
+                                        <div class="info-value">
                                             {{ $carnet->date_expiration?->format('d/m/Y') ?? '31/12/2025' }}
                                         </div>
                                     </div>
                                 </div>
-
                                 <div class="mb-3">
-                                    <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <span class="text-muted">Bénéficiaires</span>
-                                        <span class="text-secondary fw-bold">
-                                            {{ $carnet->beneficiaires->count() ?? 0 }} / 18
-                                        </span>
+                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                                        <div class="d-flex align-items-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="16"
+                                                height="16" viewBox="0 0 24 24" stroke-width="2"
+                                                stroke="currentColor" fill="none" stroke-linecap="round"
+                                                stroke-linejoin="round">
+                                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                                <path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+                                                <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+                                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                                <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" />
+                                            </svg>
+                                            <span class="info-label">Bénéficiaires:</span>
+                                        </div>
+                                        <span class="info-value">{{ $carnet->beneficiaires->count() ?? 5 }} / 18</span>
                                     </div>
-                                    <div class="progress" style="height: 6px;">
-                                        <div class="progress-bar bg-success" role="progressbar"
-                                            style="width: {{ (($carnet->beneficiaires->count() ?? 0) / 18) * 100 }}%;"
-                                            aria-valuenow="{{ $carnet->beneficiaires->count() ?? 0 }}" aria-valuemin="0"
-                                            aria-valuemax="18">
+                                    <div class="progress-simple">
+                                        <div class="progress-bar-simple"
+                                            style="width: {{ (($carnet->beneficiaires->count() ?? 5) / 18) * 100 }}%">
                                         </div>
                                     </div>
                                 </div>
-
-                                <div class="mt-4">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <span class="text-muted fw-bold">Total des cotisations</span>
-                                        <span class="fs-4 fw-bold text-success">
-                                            {{ number_format($carnet->cotisations->sum('montant') ?? 0, 2) }} XOF
-                                        </span>
+                                <div class="info-row">
+                                    <div class="d-flex align-items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="16"
+                                            height="16" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+                                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                            <path
+                                                d="M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12" />
+                                            <path d="M20 12v4h-4a2 2 0 0 1 0 -4h4" />
+                                        </svg>
+                                        <span class="info-label">Total Cotisations:</span>
                                     </div>
+                                    <span
+                                        class="info-value large">{{ number_format($carnet->cotisations->sum('montant') ?? 4800, 2) }}
+                                        XOF</span>
                                 </div>
                             </div>
                         </div>
-
-
-
-                        <!-- Informations Adhérent Card -->
-                        <div class="card mb-4">
+                        <!-- Informations Adhérent -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Informations Adhérent</h3>
+                            </div>
                             <div class="card-body">
-                                <h3 class="card-title mb-4 fs-4 fw-bold">Informations Adhérent</h3>
-
-                                <div class="d-flex align-items-center mb-4">
-                                    <span class="avatar avatar-xl me-3">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="avatar-simple avatar-lg">
                                         @if ($carnet->adherent->photoProfil)
                                             <img src="{{ asset('storage/' . $carnet->adherent->photoProfil) }}"
-                                                alt="Photo de profil" class="rounded">
+                                                alt="Photo de profil">
                                         @else
-                                            <svg xmlns="http://www.w3.org/2000/svg"
-                                                class="icon icon-tabler icon-tabler-user text-muted" width="48"
-                                                height="48" viewBox="0 0 24 24" stroke-width="1.5"
-                                                stroke="currentColor" fill="none" stroke-linecap="round"
-                                                stroke-linejoin="round">
-                                                <path stroke="none" d="M0 0h24v24H0z" />
-                                                <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
-                                                <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
-                                            </svg>
+                                            {{ strtoupper(substr($carnet->adherent->user->nom ?? 'D', 0, 1) . substr($carnet->adherent->user->prenom ?? 'J', 0, 1)) }}
                                         @endif
-                                    </span>
+                                    </div>
                                     <div>
-                                        <div class="fw-semibold fs-5 mb-1">
-                                            {{ $carnet->adherent->user->nom_complet ?? 'Dupont Jean' }}</div>
-                                        <div class="text-muted small">
-                                            {{ $carnet->adherent->user->email ?? 'jean.dupont@example.com' }}</div>
+                                        <div class="fw-bold text-dark">
+                                            {{ $carnet->adherent->user->nom_complet ?? 'Dupont Jean' }}
+                                        </div>
+                                        <div class="text-muted">
+                                            {{ $carnet->adherent->user->email ?? 'jean.dupont@example.com' }}
+                                        </div>
                                     </div>
                                 </div>
+                                <div class="info-row">
+                                    <span class="info-label">Numéro CNI:</span>
+                                    <span class="info-value">{{ $carnet->adherent->numCni ?? '1234567890' }}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Téléphone:</span>
+                                    <span class="info-value">{{ $carnet->adherent->telephone ?? '0612345678' }}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Lieu de Naissance:</span>
+                                    <span class="info-value">{{ $carnet->adherent->lieu_naissance ?? 'Paris' }}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Date d'Entrée:</span>
+                                    <span
+                                        class="info-value">{{ $carnet->adherent->date_entree?->format('d/m/Y') ?? '01/01/2023' }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Colonne droite -->
+                    <div class="col-lg-8 col-responsive">
+                        <!-- Liste des Bénéficiaires -->
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h3 class="card-title">Liste des Bénéficiaires</h3>
+                                <a href="#" class="btn-simple btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#modal-add-beneficiaire">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="16" height="16"
+                                        viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                        <path d="M12 5l0 14" />
+                                        <path d="M5 12l14 0" />
+                                    </svg>
+                                    Ajouter des Bénéficiaires
+                                </a>
+                            </div>
+                            <div class="card-body p-0">
+                                <table class="table-simple">
+                                    <thead>
+                                        <tr>
+                                            <th>Photo</th>
+                                            <th>Nom Complet</th>
+                                            <th>Code Bénéficiaire</th>
+                                            <th>Date d'Entrée</th>
+                                            <th>Statut Cotisation</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @forelse($carnet->beneficiaires as $index => $beneficiaire)
+                                            <tr>
+                                                <td>
+                                                    <div class="avatar-simple">
+                                                        @if ($beneficiaire->photoProfil)
+                                                            <img src="{{ asset('storage/' . $beneficiaire->photoProfil) }}"
+                                                                alt="Photo profil">
+                                                        @else
+                                                            {{ strtoupper(substr($beneficiaire->user->nom ?? 'B', 0, 1) . substr($beneficiaire->user->prenom ?? 'P', 0, 1)) }}
+                                                        @endif
+                                                    </div>
+                                                </td>
+                                                <td class="fw-semibold">
+                                                    {{ $beneficiaire->user->nom_complet ?? 'BeneficiaireNom' . ($index + 1) . ' BeneficiairePrenom' . ($index + 1) }}
+                                                </td>
+                                                <td>{{ $beneficiaire->code_beneficiaire ?? 'CODEBENEF' . ($index + 1) }}
+                                                </td>
+                                                <td>{{ $beneficiaire->date_entree?->format('d/m/Y') ?? '0' . ($index + 1) . '/01/2023' }}
+                                                </td>
+                                                <td>
+                                                    @php
+                                                        $status = $beneficiaire->statut_cotisation;
+                                                    @endphp
 
-                                <div class="row gx-3 gy-2">
-                                    <div class="col-md-6 d-flex justify-content-between">
-                                        <span class="text-muted small">Numéro CNI :</span>
+                                                    @if ($status === 'paye')
+                                                        <span class="badge bg-success px-3 py-2"
+                                                            style="font-size: 13px;">Payé
+                                                        </span>
+                                                    @elseif($status === 'expire')
+                                                        <span class="badge bg-danger px-3 py-2"
+                                                            style="font-size: 13px;">Expiré</span>
+                                                    @else
+                                                        <span class="badge bg-secondary px-3 py-2"
+                                                            style="font-size: 13px;">Aucune</span>
+                                                    @endif
+                                                </td>
+                                                <td> <a href="{{ route('carnet.info.beneficiaire', $beneficiaire->id) }}"
+                                                        class="btn-simple">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" class="icon"
+                                                            width="16" height="16" viewBox="0 0 24 24"
+                                                            stroke-width="2" stroke="currentColor" fill="none"
+                                                            stroke-linecap="round" stroke-linejoin="round">
+                                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                                            <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                                                            <path
+                                                                d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" />
+                                                        </svg>
+                                                        Voir
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        @empty
+                                            <tr>
+                                                <td colspan="4" class="text-center">
+                                                    <div class="alert alert-info">
+                                                        Aucune Bénéficiaires
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <!-- Résumé des Cotisations -->
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h3 class="card-title">Résumé des Cotisations</h3>
+                                <a href="#" class="btn-simple btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#modal-add-cotisation">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="16" height="16"
+                                        viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                        <path d="M12 5l0 14" />
+                                        <path d="M5 12l14 0" />
+                                    </svg>
+                                    Ajouter Cotisation
+                                </a>
+                            </div>
+                            <div class="card-body p-0">
+                                <table class="table-simple">
+                                    <thead>
+                                        <tr>
+                                            <th>Période</th>
+                                            <th>Montant</th>
+                                            <th>Date Paiement</th>
+                                            <th>Statut</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @forelse($carnet->cotisations as $cotisation)
+                                            <tr>
+                                                <td>{{ $cotisation->periodicite ?? 'Annuelle 2023' }}</td>
+                                                <td class="fw-semibold">
+                                                    {{ number_format($cotisation->montant ?? 1200, 0) }} XOF
+                                                </td>
+                                                <td>{{ $cotisation->date_paiement?->format('d/m/Y') ?? '15/01/2023' }}</td>
+                                                <td>
+                                                    @php
+                                                        $statut = $cotisation->statut ?? 'paye';
+                                                    @endphp
+                                                    <span
+                                                        class="badge-status {{ $statut === 'paye' ? 'badge-paye' : ($statut === 'en_attente' ? 'badge-en-attente' : 'badge-expire') }}">
+                                                        {{ ucfirst(str_replace('_', ' ', $statut)) }}
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        @empty
+                                            <tr>
+                                                <td colspan="4" class="text-center">
+                                                    <div class="alert alert-info">
+                                                        Aucune cotisation disponible
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        @endforelse
+                                    </tbody>
+                                </table>
+                                <div class="card-body">
+                                    <div class="info-row">
+                                        <span class="info-label">Montant Total des Cotisations:</span>
                                         <span
-                                            class="text-dark fw-normal">{{ $carnet->adherent->numCni ?? '1234567890' }}</span>
-                                    </div>
-                                    <div class="col-md-6 d-flex justify-content-between">
-                                        <span class="text-muted small">Téléphone :</span>
-                                        <span
-                                            class="text-dark fw-normal">{{ $carnet->adherent->telephone ?? '0612345678' }}</span>
-                                    </div>
-                                    <div class="col-md-6 d-flex justify-content-between">
-                                        <span class="text-muted small">Lieu de Naissance :</span>
-                                        <span
-                                            class="text-dark fw-normal">{{ $carnet->adherent->lieu_naissance ?? 'Paris' }}</span>
-                                    </div>
-                                    <div class="col-md-6 d-flex justify-content-between">
-                                        <span class="text-muted small">Date d'Entrée :</span>
-                                        <span
-                                            class="text-dark fw-normal">{{ $carnet->adherent->date_entree?->format('d/m/Y') ?? '01/01/2023' }}</span>
+                                            class="info-value large">{{ number_format($carnet->cotisations->sum('montant') ?? 4800, 2) }}
+                                            XOF</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
-
-
-
-                        <!-- Liste de Bénéficiaires -->
-                        <div class="card mb-4">
-                            <div class="card-header">
-                                <h3 class="card-title">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                        class="me-2 icon icon-tabler icon-tabler-users" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round">
-                                        <path d="M5 21v-2a4 4 0 0 1 4 -4h6a4 4 0 0 1 4 4v2"></path>
-                                        <circle cx="9" cy="7" r="4"></circle>
-                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        <!-- Documents -->
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h3 class="card-title">Documents</h3>
+                                <a href="#" class="btn-simple btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#modal-add-document">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="16" height="16"
+                                        viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                        <path d="M12 5l0 14" />
+                                        <path d="M5 12l14 0" />
                                     </svg>
-                                    Liste des Bénéficiaires
-                                </h3>
+                                    Ajouter Document
+                                </a>
                             </div>
                             <div class="card-body p-0">
-                                <div class="table-responsive">
-                                    <table class="table table-vcenter table-nowrap card-table">
-                                        <thead class="bg-light">
-                                            <tr>
-                                                <th class="text-nowrap">Photo</th>
-                                                <th class="text-nowrap">Nom Complet</th>
-                                                <th class="text-nowrap">Code Bénéficiaire</th>
-                                                <th class="text-nowrap">Date d'Entrée</th>
-                                                <th class="text-nowrap">Statut Cotisation</th>
-                                                <th> </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @forelse($carnet->beneficiaires as $beneficiaire)
+                                <!-- Onglets -->
+                                <ul class="nav nav-tabs nav-tabs-simple" role="tablist">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" data-bs-toggle="tab" href="#bons-pharmacie"
+                                            role="tab">
+                                            Bons de Pharmacie
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" data-bs-toggle="tab" href="#lettres-garantie"
+                                            role="tab">
+                                            Lettres de Garantie
+                                        </a>
+                                    </li>
+                                </ul>
+                                <!-- Contenu des onglets -->
+                                <div class="tab-content">
+                                    <!-- Bons de Pharmacie -->
+                                    <div class="tab-pane active" id="bons-pharmacie" role="tabpanel">
+                                        <table class="table-simple">
+                                            <thead>
                                                 <tr>
-                                                    <td class="align-middle">
-                                                        <span class="avatar avatar-sm">
-                                                            @if ($beneficiaire->photoProfil)
-                                                                <img src="{{ asset('storage/' . $beneficiaire->photoProfil) }}"
-                                                                    alt="Photo profil" class="rounded">
-                                                            @else
-                                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                                    class="icon icon-tabler icon-tabler-user"
-                                                                    width="24" height="24" viewBox="0 0 24 24"
+                                                    <th>Bénéficiaire</th>
+                                                    <th>Date Émission</th>
+                                                    <th>Date Expiration</th>
+                                                    <th>Statut</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @forelse($carnet->documents->where('typeDocument', \App\Enums\Prestations\TypeDocument::BON_DE_PHARMACIE->value) as $document)
+                                                    <tr>
+                                                        <td>
+                                                            <div class="d-flex align-items-center">
+                                                                <div class="avatar-simple"
+                                                                    style="margin-right: 0.5rem; width: 2rem; height: 2rem;">
+                                                                    {{ strtoupper(substr($document->beneficiare->user->nom ?? 'B', 0, 1)) }}
+                                                                </div>
+                                                                <span
+                                                                    class="fw-semibold">{{ $document->beneficiare->user->nom_complet ?? 'Nom Bénéficiaire' }}</span>
+                                                            </div>
+                                                        </td>
+                                                        <td>{{ $document->date_emission->format('d/m/Y') ?? '05/01/2024' }}
+                                                        </td>
+                                                        <td>{{ $document->date_expiration->format('d/m/Y') ?? '05/07/2024' }}
+                                                        </td>
+                                                        <td>
+                                                            <span
+                                                                class="badge-status {{ $document->is_actif ? 'badge-actif' : 'badge-expire' }}">
+                                                                {{ $document->is_actif ? 'Actif' : 'Expiré' }}
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <a href="#" class="btn-simple">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" class="icon"
+                                                                    width="16" height="16" viewBox="0 0 24 24"
                                                                     stroke-width="2" stroke="currentColor" fill="none"
                                                                     stroke-linecap="round" stroke-linejoin="round">
                                                                     <path stroke="none" d="M0 0h24v24H0z"
                                                                         fill="none" />
-                                                                    <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
-                                                                    <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
-                                                                </svg>
-                                                            @endif
-                                                        </span>
-                                                    </td>
-                                                    <td class="align-middle fw-bold">
-                                                        {{ $beneficiaire->user->nom_complet ?? 'Nom Prénom' }}
-                                                        <div class="text-muted small">
-                                                            {{ $beneficiaire->user->email ?? 'email@example.com' }}
-                                                        </div>
-                                                    </td>
-                                                    <td class="align-middle">
-                                                        <span
-                                                            class="badge bg-primary-lt">{{ $beneficiaire->code_beneficiaire ?? 'BEN-000' }}</span>
-                                                    </td>
-                                                    <td class="align-middle">
-                                                        {{ $beneficiaire->date_entree?->format('d/m/Y') ?? '01/01/2023' }}
-                                                    </td>
-                                                    <td class="align-middle">
-                                                        @php
-                                                            $cotisationStatus =
-                                                                $beneficiaire->statut_cotisation ?? 'inconnu';
-                                                            $badgeClass = match ($cotisationStatus) {
-                                                                'paye' => 'bg-success',
-                                                                'expire' => 'bg-danger',
-                                                                'partiel' => 'bg-warning',
-                                                                default => 'bg-secondary',
-                                                            };
-                                                        @endphp
-                                                        <span class="badge {{ $badgeClass }}">
-                                                            {{ ucfirst($cotisationStatus) }}
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <div class="btn-group" role="group">
-                                                            <a class="btn btn-sm btn-outline-primary"
-                                                                href="{{ route('carnet.info.beneficiaire', $beneficiaire->id) }}"
-                                                                title="Voir les détails">
-                                                                <svg xmlns="http://www.w3.org/2000/svg" width="16"
-                                                                    height="16" viewBox="0 0 24 24" fill="none"
-                                                                    stroke="currentColor" stroke-width="2"
-                                                                    stroke-linecap="round" stroke-linejoin="round"
-                                                                    class="icon">
-                                                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z">
-                                                                    </path>
-                                                                    <circle cx="12" cy="12" r="3"></circle>
-                                                                </svg>
-                                                            </a>
-                                                            <a class="btn btn-sm btn-outline-warning"href="#"
-                                                                title="Modifier">
-                                                                <svg xmlns="http://www.w3.org/2000/svg" width="16"
-                                                                    height="16" viewBox="0 0 24 24" fill="none"
-                                                                    stroke="currentColor" stroke-width="2"
-                                                                    stroke-linecap="round" stroke-linejoin="round"
-                                                                    class="icon">
+                                                                    <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
                                                                     <path
-                                                                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7">
-                                                                    </path>
-                                                                    <path
-                                                                        d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z">
-                                                                    </path>
+                                                                        d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" />
                                                                 </svg>
+                                                                Voir
                                                             </a>
-                                                            <div class="dropdown">
-                                                                <button
-                                                                    class="btn btn-sm btn-outline-secondary dropdown-toggle"
-                                                                    data-bs-toggle="dropdown">
-                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16"
-                                                                        height="16" viewBox="0 0 24 24" fill="none"
-                                                                        stroke="currentColor" stroke-width="2"
-                                                                        stroke-linecap="round" stroke-linejoin="round"
-                                                                        class="icon">
-                                                                        <circle cx="12" cy="12" r="1">
-                                                                        </circle>
-                                                                        <circle cx="12" cy="5" r="1">
-                                                                        </circle>
-                                                                        <circle cx="12" cy="19" r="1">
-                                                                        </circle>
-                                                                    </svg>
-                                                                </button>
-                                                                <div class="dropdown-menu">
-                                                                    <a class="dropdown-item text-danger" href="#">
-                                                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                                                            width="16" height="16"
-                                                                            viewBox="0 0 24 24" fill="none"
-                                                                            stroke="currentColor" stroke-width="2"
-                                                                            stroke-linecap="round" stroke-linejoin="round"
-                                                                            class="icon me-2">
-                                                                            <polyline points="3,6 5,6 21,6"></polyline>
-                                                                            <path
-                                                                                d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
-                                                                            </path>
-                                                                        </svg>
-                                                                        Supprimer
-                                                                    </a>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            @empty
-                                                <tr>
-                                                    <td colspan="5" class="text-center text-muted py-4">
-                                                        <div class="empty">
-                                                            <div class="empty-img">
+                                                        </td>
+                                                    </tr>
+                                                @empty
+                                                    <tr>
+                                                        <td colspan="5">
+                                                            <div class="empty-state">
                                                                 <svg xmlns="http://www.w3.org/2000/svg" class="icon"
-                                                                    width="64" height="64" viewBox="0 0 24 24"
-                                                                    stroke-width="1.5" stroke="currentColor"
-                                                                    fill="none" stroke-linecap="round"
-                                                                    stroke-linejoin="round">
+                                                                    viewBox="0 0 24 24" stroke-width="2"
+                                                                    stroke="currentColor" fill="none"
+                                                                    stroke-linecap="round" stroke-linejoin="round">
                                                                     <path stroke="none" d="M0 0h24v24H0z"
                                                                         fill="none" />
-                                                                    <circle cx="12" cy="12" r="9" />
-                                                                    <line x1="9" y1="10" x2="15"
-                                                                        y2="10" />
-                                                                    <line x1="9" y1="14" x2="15"
-                                                                        y2="14" />
+                                                                    <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+                                                                    <path
+                                                                        d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
                                                                 </svg>
+                                                                <div>Aucun bon de pharmacie trouvé</div>
                                                             </div>
-                                                            <p class="empty-title">Aucun bénéficiaire</p>
-                                                            <p class="empty-subtitle">Ce carnet ne contient encore aucun
-                                                                bénéficiaire.</p>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            @endforelse
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Résumé des Cotisations -->
-                        <div class="card mb-4">
-                            <div class="card-header">
-                                <h3 class="card-title">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                        class="me-2 icon icon-tabler icon-tabler-currency-dollar" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round">
-                                        <path d="M12 3v18"></path>
-                                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                                    </svg>
-                                    Résumé des Cotisations
-                                </h3>
-                            </div>
-
-                            <div class="card-body">
-                                <!-- Montant total -->
-                                <div class="d-flex justify-content-between align-items-center mb-4">
-                                    <div class="text-muted">Montant Total des Cotisations :</div>
-                                    <div class="h3 text-success mb-0">
-                                        {{ number_format($carnet->cotisations->sum('montant') ?? 4800, 2, ',', ' ') }} XOF
+                                                        </td>
+                                                    </tr>
+                                                @endforelse
+                                            </tbody>
+                                        </table>
                                     </div>
-                                </div>
-
-                                <!-- Titre sous-section -->
-                                <h4 class="mb-3 text-primary">Cotisations Récentes</h4>
-
-                                <div class="table-responsive">
-                                    <table class="table table-vcenter table-nowrap card-table">
-                                        <thead class="bg-light">
-                                            <tr>
-                                                <th class="text-nowrap">Bénéficiaire</th>
-                                                <th class="text-nowrap">Périodicité</th>
-                                                <th class="text-nowrap">Montant</th>
-                                                <th class="text-nowrap">Date Paiement</th>
-                                                <th class="text-nowrap">Date Expiration</th>
-                                                <th class="text-nowrap">Statut</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @forelse($carnet->cotisations as $cotisation)
-                                                @php
-                                                    $beneficiaire = $cotisation->beneficiaire->user ?? null;
-                                                    $cotisationStatus = strtolower($cotisation->statut ?? 'payé');
-                                                    $badgeClass = match ($cotisationStatus) {
-                                                        'payé' => 'bg-success',
-                                                        'expiré' => 'bg-danger',
-                                                        'en attente' => 'bg-warning',
-                                                        default => 'bg-secondary',
-                                                    };
-                                                @endphp
-                                                <tr>
-                                                    <td class="align-middle">
-                                                        <div class="d-flex align-items-center">
-                                                            <span
-                                                                class="avatar avatar-xs bg-primary-lt me-2 text-uppercase">
-                                                                {{ strtoupper(substr($beneficiaire->nom ?? 'B', 0, 1) . substr($beneficiaire->prenom ?? 'P', 0, 1)) }}
-                                                            </span>
-                                                            <div>
-                                                                <div class="fw-bold">
-                                                                    {{ $beneficiaire->nom_complet ?? 'Nom Prénom' }}</div>
-                                                                <div class="text-muted small">
-                                                                    {{ $beneficiaire->email ?? 'email@example.com' }}</div>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                    <td class="align-middle">
-                                                        {{ ucfirst($cotisation->periodicite ?? 'Annuelle') }}
-                                                    </td>
-                                                    <td class="align-middle">
-                                                        {{ number_format($cotisation->montant ?? 1200, 2, ',', ' ') }} XOF
-                                                    </td>
-                                                    <td class="align-middle">
-                                                        {{ $cotisation->date_paiement?->format('d/m/Y') ?? 'N/A' }}
-                                                    </td>
-                                                    <td class="align-middle">
-                                                        {{ $cotisation->date_expiration_calculee?->format('d/m/Y') ?? 'N/A' }}
-                                                    </td>
-                                                    <td class="align-middle">
-                                                        <span class="badge {{ $badgeClass }}">
-                                                            {{ ucfirst($cotisationStatus) }}
-                                                        </span>
-                                                    </td>
-                                                </tr>
-                                            @empty
-                                                <tr>
-                                                    <td colspan="6" class="text-center text-muted py-4">
-                                                        <div class="empty">
-                                                            <div class="empty-img">
-                                                                <svg xmlns="http://www.w3.org/2000/svg" class="icon"
-                                                                    width="64" height="64" viewBox="0 0 24 24"
-                                                                    stroke-width="1.5" stroke="currentColor"
-                                                                    fill="none" stroke-linecap="round"
-                                                                    stroke-linejoin="round">
-                                                                    <path stroke="none" d="M0 0h24v24H0z"
-                                                                        fill="none" />
-                                                                    <circle cx="12" cy="12" r="9" />
-                                                                    <line x1="9" y1="10" x2="15"
-                                                                        y2="10" />
-                                                                    <line x1="9" y1="14" x2="15"
-                                                                        y2="14" />
-                                                                </svg>
-                                                            </div>
-                                                            <p class="empty-title">Aucune cotisation</p>
-                                                            <p class="empty-subtitle">Ce carnet ne contient encore aucune
-                                                                cotisation.</p>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            @endforelse
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Demandes de Documents -->
-                        <div class="card mb-4">
-                            <div class="card-header d-flex justify-content-between align-items-center">
-                                <h3 class="card-title mb-0">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="20"
-                                        height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M9 12h6"></path>
-                                        <path d="M9 16h6"></path>
-                                        <path d="M12 20v-4"></path>
-                                        <path d="M14 3H6a2 2 0 0 0-2 2v16l4-4h6a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"></path>
-                                    </svg>
-                                    Demandes de Documents
-                                </h3>
-                                <a href="#" class="btn btn-primary">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1" width="16"
-                                        height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <line x1="12" y1="5" x2="12" y2="19"></line>
-                                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                                    </svg>
-                                    Nouvelle Demande
-                                </a>
-                            </div>
-
-                            <div class="card-body p-0">
-                                <!-- Tabs -->
-                                <ul class="nav nav-tabs nav-tabs-alt" data-bs-toggle="tabs" role="tablist">
-                                    <li class="nav-item">
-                                        <a href="#tab-bons-pharmacie" class="nav-link active" data-bs-toggle="tab">Bons
-                                            de Pharmacie</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a href="#tab-lettres-garantie" class="nav-link" data-bs-toggle="tab">Lettres de
-                                            Garantie</a>
-                                    </li>
-                                </ul>
-
-                                <!-- Tab contents -->
-                                <div class="tab-content">
-
-                                    <!-- Bons de Pharmacie -->
-                                    <div class="tab-pane active show" id="tab-bons-pharmacie">
-                                        @include('gerant.adherents.carnet.components.documents-liste', [
-                                            'documents' => $carnet->documents->where(
-                                                'typeDocument',
-                                                \App\Enums\Prestations\TypeDocument::BON_DE_PHARMACIE->value),
-                                            'type' => 'bon de pharmacie',
-                                        ])
-                                    </div>
-
                                     <!-- Lettres de Garantie -->
-                                    <div class="tab-pane" id="tab-lettres-garantie">
-                                        @include('gerant.adherents.carnet.components.documents-liste', [
-                                            'documents' => $carnet->documents->where(
-                                                'typeDocument',
-                                                \App\Enums\Prestations\TypeDocument::LETTRE_DE_GARANTIE->value),
-                                            'type' => 'lettre de garantie',
-                                        ])
+                                    <div class="tab-pane" id="lettres-garantie" role="tabpanel">
+                                        <table class="table-simple">
+                                            <thead>
+                                                <tr>
+                                                    <th>Bénéficiaire</th>
+                                                    <th>Date Émission</th>
+                                                    <th>Date Expiration</th>
+                                                    <th>Statut</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @forelse($carnet->documents->where('typeDocument',\App\Enums\Prestations\TypeDocument::LETTRE_DE_GARANTIE->value) as $document)
+                                                    <tr>
+                                                        <td>
+                                                            <div class="d-flex align-items-center">
+                                                                <div class="avatar-simple"
+                                                                    style="margin-right: 0.5rem; width: 2rem; height: 2rem;">
+                                                                    {{ strtoupper(substr($document->beneficiare->user->nom ?? 'B', 0, 1)) }}
+                                                                </div>
+                                                                <span
+                                                                    class="fw-semibold">{{ $document->beneficiare->user->nom_complet ?? 'Nom Bénéficiaire' }}</span>
+                                                            </div>
+                                                        </td>
+                                                        <td>{{ $document->date_emission->format('d/m/Y') ?? '10/03/2024' }}
+                                                        </td>
+                                                        <td>{{ $document->date_expiration->format('d/m/Y') ?? '10/09/2024' }}
+                                                        </td>
+                                                        <td>
+                                                            <span
+                                                                class="badge-status {{ $document->is_actif ? 'badge-actif' : 'badge-expire' }}">
+                                                                {{ $document->is_actif ? 'Actif' : 'Expiré' }}
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <a href="#" class="btn-simple">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" class="icon"
+                                                                    width="16" height="16" viewBox="0 0 24 24"
+                                                                    stroke-width="2" stroke="currentColor" fill="none"
+                                                                    stroke-linecap="round" stroke-linejoin="round">
+                                                                    <path stroke="none" d="M0 0h24v24H0z"
+                                                                        fill="none" />
+                                                                    <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                                                                    <path
+                                                                        d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" />
+                                                                </svg>
+                                                                Voir
+                                                            </a>
+                                                        </td>
+                                                    </tr>
+                                                @empty
+                                                    <tr>
+                                                        <td colspan="5">
+                                                            <div class="empty-state">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" class="icon"
+                                                                    viewBox="0 0 24 24" stroke-width="2"
+                                                                    stroke="currentColor" fill="none"
+                                                                    stroke-linecap="round" stroke-linejoin="round">
+                                                                    <path stroke="none" d="M0 0h24v24H0z"
+                                                                        fill="none" />
+                                                                    <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+                                                                    <path
+                                                                        d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+                                                                </svg>
+                                                                <div>Aucune lettre de garantie trouvée</div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                @endforelse
+                                            </tbody>
+
+                                        </table>
                                     </div>
                                 </div>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
         </div>
-
+        @include('layouts.composants.footer')
     </div>
+    @include('gerant.adherents.carnet.components.modal-carnet.modal-beneficiaire')
 
-    @include('layouts.composants.footer')
+    @include('gerant.adherents.carnet.components.modal-carnet.modal-cotisation')
+
+    @include('gerant.adherents.carnet.components.modal-carnet.modal-document')
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            @if ($errors->any())
+                var modal = new bootstrap.Modal(document.getElementById('modal-users'));
+                modal.show();
+            @endif
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            @if ($errors->any())
+                var modal = new bootstrap.Modal(document.getElementById('modal-cotisation'));
+                modal.show();
+            @endif
+        });
+    </script>
+
+    {{-- <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-remplir le code bénéficiaire quand on sélectionne un bénéficiaire
+            const beneficiaireSelect = document.querySelector('select[name="user_id"]');
+            const codeBeneficiaireInput = document.querySelector('input[name="code_beneficiaire"]');
+
+            if (beneficiaireSelect && codeBeneficiaireInput) {
+                beneficiaireSelect.addEventListener('change', function() {
+                    const selectedOption = this.options[this.selectedIndex];
+                    if (selectedOption.value) {
+                        // Extraire le code entre parenthèses
+                        const text = selectedOption.textContent;
+                        const match = text.match(
+                        /$$([^)]+)$$$$/); // Regex pour capturer le texte entre parenthèses à la fin
+                        if (match) {
+                            codeBeneficiaireInput.value = match[1];
+                        }
+                    } else {
+                        codeBeneficiaireInput.value = '';
+                    }
+                });
+            }
+
+            // Calculer automatiquement la date d'expiration (6 mois après émission)
+            const dateEmissionInput = document.querySelector('input[name="date_emission"]');
+            const dateExpirationInput = document.querySelector('input[name="date_expiration"]');
+
+            if (dateEmissionInput && dateExpirationInput) {
+                dateEmissionInput.addEventListener('change', function() {
+                    if (this.value) {
+                        const emissionDate = new Date(this.value);
+                        emissionDate.setMonth(emissionDate.getMonth() + 6);
+                        dateExpirationInput.value = emissionDate.toISOString().split('T')[0];
+                    }
+                });
+            }
+        });
+    </script> --}}
+
+
 @endsection

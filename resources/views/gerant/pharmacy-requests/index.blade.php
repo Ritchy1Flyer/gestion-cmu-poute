@@ -38,7 +38,7 @@
                                     <div class="subheader">En attente</div>
                                     <div class="ms-auto lh-1">
                                         @if ($stats['pending'] > 0)
-                                            <span class="badge bg-warning">{{ $stats['pending'] }}</span>
+                                            <span class="badge bg-success">{{ $stats['pending'] }}</span>
                                         @endif
                                     </div>
                                 </div>
@@ -46,7 +46,7 @@
                                 <div class="d-flex mb-2">
                                     <div class="flex-fill">
                                         <div class="progress progress-sm">
-                                            <div class="progress-bar bg-warning" style="width: 100%" role="progressbar">
+                                            <div class="progress-bar bg-success" style="width: 100%" role="progressbar">
                                             </div>
                                         </div>
                                     </div>
@@ -84,7 +84,7 @@
                                 <div class="d-flex mb-2">
                                     <div class="flex-fill">
                                         <div class="progress progress-sm">
-                                            <div class="progress-bar bg-danger" style="width: 100%" role="progressbar">
+                                            <div class="progress-bar bg-success" style="width: 100%" role="progressbar">
                                             </div>
                                         </div>
                                     </div>
@@ -103,7 +103,8 @@
                                 <div class="d-flex mb-2">
                                     <div class="flex-fill">
                                         <div class="progress progress-sm">
-                                            <div class="progress-bar bg-info" style="width: 100%" role="progressbar"></div>
+                                            <div class="progress-bar bg-sucess" style="width: 100%" role="progressbar">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

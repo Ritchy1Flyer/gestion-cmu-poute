@@ -92,7 +92,7 @@
                                 class="text-reset">{{ $adherent->user->email }}</a>
                         </td>
 
-                        <td>{{ $adherent->date_naissance->format('d/m/Y') }}</td>
+                        <td></td>
                         <td>{{ $adherent->lieu_naissance }}</td>
                         <td>
                             <code>{{ $adherent->code_beneficiaire }}</code>

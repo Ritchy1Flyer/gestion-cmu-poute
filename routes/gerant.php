@@ -1,19 +1,24 @@
 <?php
 
 use App\Http\Controllers\Carnet\CarnetController;
+use App\Http\Controllers\Gerant\DocumentController;
 use App\Http\Controllers\Gerant\GerantAdherantController;
 use App\Http\Controllers\Gerant\GerantBeneficiaireController;
+use App\Http\Controllers\Gerant\GerantDashboardController;
 use App\Http\Controllers\Gerant\GerantMedicamentsController;
 use App\Http\Controllers\Gerant\GerantPharmacyRequestController;
 use App\Http\Controllers\Paiement\CotisationController;
 use Illuminate\Support\Facades\Route;
 
 Route::name('gerant.')->group(function () {
+
+    Route::get('/dashboard', [GerantDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/notifications', [GerantDashboardController::class, 'getNotifications'])->name('notifications');
     //***Medicaments****/
     Route::get('/gerant/medicaments', [GerantMedicamentsController::class, 'index'])->name('medicaments.index');
     //******Beneficiare**********/
     Route::get('/beneficiaires', [GerantBeneficiaireController::class, 'index'])->name('beneficiaires.index');
-    Route::post('/beneficiaires', [GerantBeneficiaireController::class, 'index'])->name('beneficiaires.store');
+    Route::post('/beneficiaires', [GerantBeneficiaireController::class, 'store'])->name('beneficiaires.store');
     //******Adherants********/
     Route::resource('adherants', GerantAdherantController::class);
 
@@ -33,6 +38,8 @@ Route::name('gerant.')->group(function () {
     Route::post('/pharmacy-requests/{pharmacyRequest}/approve-all', [GerantPharmacyRequestController::class, 'approveAll'])->name('pharmacy-requests.approve-all');
     Route::post('/pharmacy-requests/{pharmacyRequest}/reject-all', [GerantPharmacyRequestController::class, 'rejectAll'])->name('pharmacy-requests.reject-all');
     Route::get('/pharmacy-requests-notifications', [GerantPharmacyRequestController::class, 'getNotifications'])->name('pharmacy-requests.notifications');
+
+    Route::post('/document', [DocumentController::class, 'store'])->name('document.store');
 });
 
 Route::prefix('carnets')->name('carnet.')->group(function () {

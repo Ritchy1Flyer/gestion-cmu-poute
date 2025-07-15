@@ -6,7 +6,8 @@
                     <div class="d-flex align-items-center justify-content-between w-100">
                         <div class="d-flex align-items-center">
                             <div class="carnet-icon me-2"></div>
-                            <h3 class="card-title mb-0" style="font-size: 18px; font-weight: 600;">Aperçu du Carnet
+                            <h3 class="card-title mb-0" style="font-size: 18px; font-weight: 600;">
+                                {{ $carnet->adherent->user->nom_complet }}
                             </h3>
                         </div>
                         @php
@@ -150,7 +151,7 @@
     .carnet-icon {
         width: 24px;
         height: 24px;
-        background-color: #374151;
+        background-color: #2fb344;
         border-radius: 4px;
         position: relative;
         display: inline-block;
@@ -174,7 +175,7 @@
         left: 7px;
         width: 10px;
         height: 6px;
-        background-color: #374151;
+        background-color: #2fb344;
         border-radius: 1px;
         z-index: 1;
     }
@@ -237,7 +238,7 @@
 
     .carnet-progress-bar {
         height: 100%;
-        background-color: #374151;
+        background-color: #2fb344;
         border-radius: 4px;
         transition: width 0.3s ease;
     }

@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('bon_de_pharmacies', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('document_id')->constrained('documents')->onDelete('cascade');
             $table->string('medicament');
             $table->decimal('unite', 10, 2);
             $table->decimal('montant', 10, 2);

@@ -1,5 +1,7 @@
 @extends('layouts.default-dasbord')
 
+
+
 @section('contenu')
     <!-- Composant Livewire principal -->
     @livewire('carnet-manager')

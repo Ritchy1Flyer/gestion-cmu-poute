@@ -32,7 +32,7 @@ class AuthController extends Controller
 
         return match ($user->profil) {
             Profil::Admin => redirect()->route('admin.dashboard'),
-            Profil::Gerant => redirect()->route('dashboard'),
+            Profil::Gerant => redirect()->route('gerant.dashboard'),
             Profil::President => redirect()->route('dashboard'),
             Profil::Eleve => redirect()->route('dashboard'),
             Profil::Adherant => redirect()->route('dashboard'),

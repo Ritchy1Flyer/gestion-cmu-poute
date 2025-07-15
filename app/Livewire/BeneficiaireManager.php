@@ -340,7 +340,7 @@ class BeneficiaireManager extends Component
     // Requête principale optimisée
     public function getFilteredBeneficiaires()
     {
-        $query = Beneficiaire::with(['user', 'carnet.adherents.user']);
+        $query = Beneficiaire::with(['user', 'carnet.beneficiaires.user']);
 
         if (!empty($this->globalSearch)) {
             $search = $this->globalSearch;
@@ -424,7 +424,7 @@ class BeneficiaireManager extends Component
 
     public function getCarnets()
     {
-        return Carnet::with('adherentPrincipal.user')
+        return Carnet::with('adherent.user')
             ->orderBy('numero_carnet')
             ->get();
     }

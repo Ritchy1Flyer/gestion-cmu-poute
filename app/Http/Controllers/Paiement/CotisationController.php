@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Paiement;
 
 
 use App\Http\Controllers\Controller;
+use App\Models\Beneficiaire;
 use App\Models\Cotisation;
 use Illuminate\Http\Request;
 use App\Enums\Cotisations\EnumTypeCotisation;
@@ -22,11 +23,13 @@ class CotisationController extends Controller
     {
         $validated = $request->validate([
             'user_id'       => 'required|exists:users,id',
-            'periodicite'   => 'required|in:' . implode(',', array_column(PeriodiciteCotisation::cases(), 'value')),
+            'periodicite'   => 'required|string',
             'montant'       => 'required|numeric|min:0',
+            'reference_paiement' => 'nullable|string|max:20',
+            'mode_paiement' => 'nullable|string|max:20',
         ]);
 
-        $adherent = Adherent::where('user_id', $validated['user_id'])->first();
+        $adherent = Beneficiaire::where('user_id', $validated['user_id'])->first();
 
         if (!$adherent) {
             return back()->withErrors(['user_id' => 'Aucun adhérent trouvé pour cet utilisateur.']);
@@ -43,7 +46,7 @@ class CotisationController extends Controller
             $datePaiement = Carbon::parse($validated['date_paiement']);
 
             // Calcul optimisé de la date d'expiration
-            $validated['date_expirationt'] = match (strtolower($periodicite)) {
+            $validated['date_expiration'] = match (strtolower($periodicite)) {
                 'annuelle' => $datePaiement->copy()->addYear(),
                 'semestrielle' => $datePaiement->copy()->addMonths(6),
                 default => $datePaiement->copy()->addMonths(6)

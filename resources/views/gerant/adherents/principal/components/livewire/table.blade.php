@@ -100,7 +100,7 @@
                         </td>
                         <td>
                             <div class="btn-group" role="group">
-                                <a class="btn btn-sm btn-outline-primary"
+                                {{-- <a class="btn btn-sm btn-outline-primary"
                                     href="{{ route('gerant.adherants.show', $adherent->id) }}"
                                     onclick="viewAdherent({{ $adherent->id }})" title="Voir les détails">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
@@ -109,7 +109,7 @@
                                         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                                         <circle cx="12" cy="12" r="3"></circle>
                                     </svg>
-                                </a>
+                                </a> --}}
                                 <a class="btn btn-sm btn-outline-warning"href="{{ route('gerant.adherants.edit', $adherent->id) }}"
                                     title="Modifier">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"

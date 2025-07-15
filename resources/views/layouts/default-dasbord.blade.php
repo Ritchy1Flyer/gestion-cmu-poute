@@ -40,7 +40,7 @@
         @endif
 
         @if (auth()->user()->hasProfil(Profil::Adherant))
-            @include('layouts.composants.adherant.navbar-adherant')
+            @include('layouts.composants.beneficiaire.navbar-beneficiare')
         @endif
 
         @if (auth()->user()->hasProfil(Profil::Default))

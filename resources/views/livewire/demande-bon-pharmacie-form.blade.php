@@ -134,7 +134,7 @@
                                                                                 <div class="text-muted">
                                                                                     @if ($medication->dci_principe_actif)
                                                                                         <span
-                                                                                            class="badge bg-secondary">{{ $medication->dci_principe_actif }}</span>
+                                                                                            class="">{{ $medication->dci_principe_actif }}</span>
                                                                                     @endif
                                                                                     @if ($medication->dosage)
                                                                                         <span

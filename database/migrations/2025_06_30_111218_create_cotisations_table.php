@@ -24,6 +24,8 @@ return new class extends Migration
             $typePaiement = array_column(EnumTypeCotisation::cases(), 'value');
             $table->enum('typePaiement', $typePaiement);
             $table->decimal('montant', 10, 2);
+            $table->string('mode_paiement')->nullable();
+            $table->string('reference_paiement')->nullable();
             $table->date('date_paiement');
             $table->date('date_expiration');
             $table->timestamps();

@@ -15,6 +15,8 @@ class Cotisation extends Model
         'periodicite',
         'typePaiement',
         'montant',
+        'mode_paiement',
+        'reference_paiement',
         'date_paiement',
         'date_expiration' // Correction du nom
     ];
@@ -68,7 +70,7 @@ class Cotisation extends Model
             default => $datePaiement
         };
 
-        return $now->greaterThan($expiration) ? 'expiré' : 'payé';
+        return $now->greaterThan($expiration) ? 'expire' : 'paye';
     }
 
     /**

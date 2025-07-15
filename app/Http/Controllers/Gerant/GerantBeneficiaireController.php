@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Gerant;
 
+use App\Enums\Profil;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Beneficiaire;
@@ -25,13 +26,16 @@ class GerantBeneficiaireController extends Controller
             'nom' => 'required|string|max:20',
             'prenom' => 'required|string|max:20',
             'email' => 'required|email|unique:users,email',
-            'profil' => 'required|string|max:15',
             'date_naissance' => 'required|date',
             'lieu_naissance' => 'required|string|max:30',
             'adresse' => 'required|string|max:200',
             'telephone' => 'nullable|string|max:20',
             'photoProfil' => 'required|image|mimes:jpeg,png,jpg|max:4048',
         ]);
+
+        //dd($validated);
+
+
 
         $validated['photoProfil'] = $request->file('photoProfil')->store('photoProfil', 'public');
         // Générer un mot de passe aléatoire
@@ -41,8 +45,8 @@ class GerantBeneficiaireController extends Controller
             'nom' => $validated['nom'],
             'prenom' => $validated['prenom'],
             'email' => $validated['email'],
-            'profil' => $validated['profil'],
-            'telephone' => $validated['telephone'],
+            'profil' => Profil::Default,
+            'telephone' => null,
             'adresse' => $validated['adresse'],
             'password' => Hash::make($password),
             'email_verified_at' => now(),

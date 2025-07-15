@@ -277,8 +277,8 @@
         <div class="collapse navbar-collapse" id="sidebar-menu">
             <!-- BEGIN NAVBAR MENU -->
             <ul class="navbar-nav pt-lg-3">
-                <li class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }} ">
-                    <a class="nav-link   " href="{{ route('dashboard') }}">
+                <li class="nav-item {{ request()->routeIs('gerant.dashboard') ? 'active' : '' }} ">
+                    <a class="nav-link   " href="{{ route('gerant.dashboard') }}">
                         <span
                             class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/home -->
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
@@ -310,7 +310,7 @@
                             </svg>
                         </span>
                         <span class="nav-link-title">
-                            Adhérents
+                            Liste Adhésion
                         </span>
                     </a>
                 </li>
@@ -337,7 +337,7 @@
                         </span>
                     </a>
                 </li>
-
+                {{-- 
                 <li class="nav-item  {{ request()->routeIs('gerant.cotisation.*') ? 'active' : '' }} ">
                     <a class="nav-link " href="{{ route('gerant.cotisation.index') }}">
                         <span
@@ -358,7 +358,7 @@
                             Cotisations
                         </span>
                     </a>
-                </li>
+                </li> --}}
 
                 <li class="nav-item dropdown {{ $isActive ? 'active show' : '' }}">
                     <a class="nav-link dropdown-toggle {{ $isActive ? 'show' : '' }}" href="#"
@@ -384,14 +384,14 @@
                     </a>
 
                     <div class="dropdown-menu {{ $isActive ? 'show' : '' }}">
-                        <a class="dropdown-item {{ request()->routeIs('attestations.index') ? 'active' : '' }}"
+                        {{-- <a class="dropdown-item {{ request()->routeIs('attestations.index') ? 'active' : '' }}"
                             href="{{ route('attestations.index') }}">
                             Attestation de Soins
                         </a>
                         <a class="dropdown-item" href="">
                             Lettre de Garantie
                             <span class="badge badge-sm bg-green-lt text-uppercase ms-auto">New</span>
-                        </a>
+                        </a> --}}
 
                         <a class="dropdown-item {{ request()->routeIs('gerant.medicaments.*') ? 'active' : '' }}"
                             href="{{ route('gerant.medicaments.index') }}">
@@ -414,7 +414,7 @@
 
                 </li>
 
-                <li class="nav-item {{ request()->routeIs('gerant.beneficiaires.*') ? 'active' : '' }} ">
+                {{-- <li class="nav-item {{ request()->routeIs('gerant.beneficiaires.*') ? 'active' : '' }} ">
                     <a class="nav-link   " href="{{ route('gerant.beneficiaires.index') }}">
                         <span
                             class="nav-link-icon d-md-none d-lg-inline-block"><!-- Download SVG icon from http://tabler.io/icons/icon/home -->
@@ -461,7 +461,7 @@
                         </a>
                     </div>
 
-                </li>
+                </li> --}}
 
                 <li class="nav-item dropdown {{ request()->routeIs('') ? 'active' : '' }}">
                     <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"
