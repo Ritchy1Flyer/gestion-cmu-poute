@@ -40,6 +40,15 @@ Route::name('gerant.')->group(function () {
     Route::get('/pharmacy-requests-notifications', [GerantPharmacyRequestController::class, 'getNotifications'])->name('pharmacy-requests.notifications');
 
     Route::post('/document', [DocumentController::class, 'store'])->name('document.store');
+    Route::get('prestaions/',  [DocumentController::class, 'index'])->name('prestation.index');
+    Route::get('prestaions/create',  [DocumentController::class, 'create'])->name('prestation.create');
+    Route::get('prestaions/edit',  [DocumentController::class, 'edit'])->name('prestation.edit');
+
+
+
+    //*****************Documents*********************** */
+    Route::get('/document/{document}/pdf', [DocumentController::class, 'show'])
+        ->name('prestation.pdf');
 });
 
 Route::prefix('carnets')->name('carnet.')->group(function () {

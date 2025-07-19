@@ -15,8 +15,9 @@ return new class extends Migration
         Schema::create('attestation_soins', function (Blueprint $table) {
             $table->id();
             $table->foreignId('document_id')->constrained('documents')->onDelete('cascade');
-            $naturePrestation = array_column(NaturePrestation::cases(), 'value');
-            $table->enum('naturePrestation', $naturePrestation);
+            //$naturePrestation = array_column(NaturePrestation::cases(), 'value');
+            $table->string('naturePrestation');
+            $table->decimal('montants', 10, 2)->nullable();
             $table->decimal('partMs', 5, 2);
             $table->decimal('partBeneficiaire', 5, 2);
             $table->timestamps();

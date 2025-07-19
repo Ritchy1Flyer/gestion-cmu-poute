@@ -3,6 +3,7 @@
         'attestations.index',
         'gerant.pharmacy-requests.*',
         'gerant.medicaments.*',
+        'gerant.prestation.*',
         // 'bons.index',
     ];
 
@@ -408,6 +409,11 @@
                             @if ($pendingRequests > 0)
                                 <span class="badge bg-red ms-auto">{{ $pendingRequests }}</span>
                             @endif
+                        </a>
+
+                        <a class="dropdown-item {{ request()->routeIs('gerant.prestation.*') ? 'active' : '' }}"
+                            href="{{ route('gerant.prestation.index') }}">
+                            Prestations
                         </a>
 
                     </div>

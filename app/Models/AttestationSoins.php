@@ -15,6 +15,7 @@ class AttestationSoins extends Model
     protected $fillable = [
         'document_id',
         'naturePrestation',
+        'montants',
         'partMs',
         'partBeneficiaire',
     ];
@@ -23,6 +24,7 @@ class AttestationSoins extends Model
         'partMs' => 'decimal:2',
         'partBeneficiaire' => 'decimal:2',
         'date_prestation' => 'datetime',
+        'montants' => 'decimal:2'
     ];
 
     /**
@@ -38,14 +40,11 @@ class AttestationSoins extends Model
      */
     public function getMontantBeneficiaireAttribute(): float
     {
-        return $this->montant_total * ($this->partBeneficiaire / 100);
+        return $this->montants * ($this->partBeneficiaire / 100);
     }
 
-    /**
-     * Accesseur pour le montant pris en charge par la mutuelle
-     */
     public function getMontantMsAttribute(): float
     {
-        return $this->montant_total * ($this->partMs / 100);
+        return $this->montants * ($this->partMs / 100);
     }
 }

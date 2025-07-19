@@ -14,46 +14,49 @@
                         <select name="typeDocument" id="typeDocument" class="form-select" required>
                             <option value="">-- Sélectionner le type de document --</option>
                             @foreach (\App\Enums\Prestations\TypeDocument::cases() as $type)
-                                <option value="{{ $type->value }}">{{ $type->value }}</option>
+                                <option value="{{ $type->value }}"
+                                    {{ old('typeDocument') == $type->value ? 'selected' : '' }}>{{ $type->value }}
+                                </option>
                             @endforeach
                         </select>
                         @error('typeDocument')
                             <div class="text-danger small mt-1">{{ $message }}</div>
                         @enderror
                     </div>
-
                     <div class="mb-3">
                         <label class="form-label required">Bénéficiaire</label>
                         <select name="user_id" class="form-select" required>
                             <option value="">-- Sélectionner un bénéficiaire --</option>
                             @foreach ($adherents as $beneficiaire)
-                                <option value="{{ $beneficiaire->user_id }}">{{ $beneficiaire->nom_complet }}</option>
+                                <option value="{{ $beneficiaire->user_id }}"
+                                    {{ old('user_id') == $beneficiaire->user_id ? 'selected' : '' }}>
+                                    {{ $beneficiaire->nom_complet }}</option>
                             @endforeach
                         </select>
                         @error('user_id')
                             <div class="text-danger small mt-1">{{ $message }}</div>
                         @enderror
                     </div>
-
                     <div class="mb-3">
                         <label class="form-label required">Type de Structure Sanitaire</label>
                         <select name="typeStructure" id="typeStructure" class="form-select" required>
                             <option value="">-- Sélectionner le type de document --</option>
                             @foreach (\App\Enums\Prestations\TypeStructureSanitaire::cases() as $type)
-                                <option value="{{ $type->value }}">{{ $type->value }}</option>
+                                <option value="{{ $type->value }}"
+                                    {{ old('typeStructure') == $type->value ? 'selected' : '' }}>{{ $type->value }}
+                                </option>
                             @endforeach
                         </select>
                         @error('typeStructure')
                             <div class="text-danger small mt-1">{{ $message }}</div>
                         @enderror
                     </div>
-
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="mb-3">
                                 <label class="form-label required">Nom</label>
                                 <input type="text" name="nomStructure" class="form-control"
-                                    placeholder="Parmacie hopital ..." required />
+                                    placeholder="Parmacie hopital ..." value="{{ old('nomStructure') }}" required />
                                 @error('nomStructure')
                                     <div class="text-danger small mt-1">{{ $message }}</div>
                                 @enderror
@@ -63,48 +66,46 @@
                             <div class="mb-3">
                                 <label class="form-label required">Adresse</label>
                                 <input type="text" name="adresse" class="form-control" placeholder="Poute hlm-Sismar"
-                                    required />
+                                    value="{{ old('adresse') }}" required />
                                 @error('adresse')
                                     <div class="text-danger small mt-1">{{ $message }}</div>
                                 @enderror
                             </div>
                         </div>
                     </div>
-
-
                     <div class="mb-3">
                         <label class="form-label required">Date de Soins</label>
-                        <input type="date" name="date_soins" class="form-control" required>
+                        <input type="date" name="date_soins" class="form-control" value="{{ old('date_soins') }}"
+                            required>
                         @error('date_soins')
                             <div class="text-danger small mt-1">{{ $message }}</div>
                         @enderror
                     </div>
-
                     <!-- Fields for Lettre de Garantie -->
                     <div id="lettreDeGarantieFields" style="display: none;">
                         <div class="mb-3">
                             <label class="form-label required">Acte de Service de Garantie</label>
                             <input type="text" name="acte_service_garantie" class="form-control"
-                                placeholder="Acte de service de garantie">
+                                placeholder="Acte de service de garantie" value="{{ old('acte_service_garantie') }}">
                             @error('acte_service_garantie')
                                 <div class="text-danger small mt-1">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="mb-3">
                             <label class="form-label required">Date de Garantie</label>
-                            <input type="date" name="date_garantie" class="form-control">
+                            <input type="date" name="date_garantie" class="form-control"
+                                value="{{ old('date_garantie') }}">
                             @error('date_garantie')
                                 <div class="text-danger small mt-1">{{ $message }}</div>
                             @enderror
                         </div>
                     </div>
-
                     <!-- Fields for Attestation de Soins -->
                     <div id="attestationDeSoinsFields" style="display: none;">
                         <div class="mb-3">
                             <label class="form-label required">Nature de Prestation</label>
                             <input type="text" name="naturePrestation" class="form-control"
-                                placeholder="Nature de prestation">
+                                placeholder="Nature de prestation" value="{{ old('naturePrestation') }}">
                             @error('naturePrestation')
                                 <div class="text-danger small mt-1">{{ $message }}</div>
                             @enderror
@@ -115,45 +116,49 @@
                     <div id="bonDePharmacieFields" style="display: none;">
                         <div class="mb-3">
                             <label class="form-label required">Médicament</label>
-                            <input type="text" name="medicament" class="form-control" placeholder="Médicament">
+                            <input type="text" name="medicament" class="form-control" placeholder="Médicament"
+                                value="{{ old('medicament') }}">
                             @error('medicament')
                                 <div class="text-danger small mt-1">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="mb-3">
                             <label class="form-label required">Unité</label>
-                            <input type="number" name="unite" class="form-control" placeholder="Unité">
+                            <input type="number" name="unite" class="form-control" placeholder="Unité"
+                                value="{{ old('unite') }}">
                             @error('unite')
                                 <div class="text-danger small mt-1">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="mb-3">
                             <label class="form-label required">Montant</label>
-                            <input type="number" name="montant" class="form-control" placeholder="Montant">
+                            <input type="number" name="montant" class="form-control" placeholder="Montant"
+                                value="{{ old('montant') }}">
                             @error('montant')
                                 <div class="text-danger small mt-1">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="mb-3">
                             <label class="form-label required">Taux</label>
-                            <input type="number" name="taux" class="form-control" placeholder="Taux">
+                            <input type="number" name="taux" class="form-control" placeholder="Taux"
+                                value="{{ old('taux') }}">
                             @error('taux')
                                 <div class="text-danger small mt-1">{{ $message }}</div>
                             @enderror
                         </div>
                     </div>
-
                     <div class="mb-3">
                         <label class="form-label required">Date d'Emission</label>
-                        <input type="date" name="date_emission" class="form-control" required>
+                        <input type="date" name="date_emission" class="form-control"
+                            value="{{ old('date_emission') }}" required>
                         @error('date_emission')
                             <div class="text-danger small mt-1">{{ $message }}</div>
                         @enderror
                     </div>
-
                     <div class="mb-3">
                         <label class="form-label required">Date d'Expiration</label>
-                        <input type="date" name="date_expiration" class="form-control" required>
+                        <input type="date" name="date_expiration" class="form-control"
+                            value="{{ old('date_expiration') }}" required>
                         @error('date_expiration')
                             <div class="text-danger small mt-1">{{ $message }}</div>
                         @enderror
@@ -200,4 +205,7 @@
             bonDePharmacieFields.style.display = 'block';
         }
     });
+
+    // Trigger the change event to show the correct fields based on the old value
+    document.getElementById('typeDocument').dispatchEvent(new Event('change'));
 </script>

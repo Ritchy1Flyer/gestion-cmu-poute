@@ -35,7 +35,7 @@ class AuthController extends Controller
             Profil::Gerant => redirect()->route('gerant.dashboard'),
             Profil::President => redirect()->route('dashboard'),
             Profil::Eleve => redirect()->route('dashboard'),
-            Profil::Adherant => redirect()->route('dashboard'),
+            Profil::Adherant => redirect()->route('accueil.beneficiaire'),
             default => redirect()->route('accueil.beneficiaire'),
         };
     }

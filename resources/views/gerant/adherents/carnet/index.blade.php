@@ -1,6 +1,6 @@
 @extends('layouts.default-dasbord')
 
-
+@section('title', 'Gestion des Prestations')
 
 @section('contenu')
     <!-- Composant Livewire principal -->
@@ -51,19 +51,5 @@
     </script>
 
     @push('styles')
-        <style>
-            .position-relative .dropdown-menu.show {
-                display: block;
-            }
-
-            .card.border-primary {
-                border-color: var(--tblr-primary) !important;
-                box-shadow: 0 0 0 0.125rem rgba(var(--tblr-primary-rgb), 0.25);
-            }
-
-            .empty-img svg {
-                opacity: 0.3;
-            }
-        </style>
     @endpush
 @endsection

@@ -19,7 +19,6 @@ class Document extends Model
         'typeDocument',
         'niveauPrestation',
         'typePriseEnCharge',
-        'typeDocument',
         'date_emission',
         'date_expiration',
     ];
@@ -114,5 +113,43 @@ class Document extends Model
     public function lettre_garantie()
     {
         return $this->hasMany(LettreDeGarantie::class);
+    }
+    public function getPartMutuelleAttribute()
+    {
+        $bonPharmacies = $this->bonPharmacies;
+
+        return $bonPharmacies->sum(function ($bon) {
+            return $bon->montant * $bon->unite * 0.5;
+        });
+    }
+
+
+
+    public function getTotalPartMsAttribute()
+    {
+        return $this->attestations->sum(function ($attestation) {
+            return $attestation->montant_ms;
+        });
+    }
+
+    public function getTotalPartBeneficiaireAttribute()
+    {
+        return $this->attestations->sum(function ($attestation) {
+            return $attestation->montant_beneficiaire;
+        });
+    }
+
+    public function getTotalPartMsLettresAttribute()
+    {
+        return $this->lettre_garantie->sum(function ($lettre) {
+            return $lettre->montant_ms;
+        });
+    }
+
+    public function getTotalPartBeneficiaireLettresAttribute()
+    {
+        return $this->lettre_garantie->sum(function ($lettre) {
+            return $lettre->montant_beneficiaire;
+        });
     }
 }
