@@ -23,10 +23,8 @@
                             <label class="form-label">Statut</label>
                             <select class="form-select" wire:model.live="filterStatus">
                                 <option value="">Tous les statuts</option>
-                                <option value="active">Actif</option>
-                                <option value="expired">Expiré</option>
-                                <option value="expiring_soon">Expire bientôt</option>
-                                <option value="suspended">Suspendu</option>
+                                <option value="actif">Actif</option>
+                                <option value="inactif">En attente</option>
                             </select>
                         </div>
 

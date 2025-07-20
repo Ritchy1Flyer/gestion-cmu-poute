@@ -93,7 +93,7 @@
                             </div>
                             <div class="card-body">
                                 <!-- Informations importantes -->
-                                <div class="alert alert-info mb-4">
+                                <div class="alert alert-success mb-4">
                                     <div class="d-flex">
                                         <div>
                                             <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24"
@@ -122,7 +122,6 @@
                                 <form action="{{ route('gerant.adherants.store') }}" method="POST"
                                     enctype="multipart/form-data">
                                     @csrf
-
                                     <!-- Première ligne : Nom et Prénom -->
                                     <div class="row">
                                         <div class="col-md-6">
@@ -429,7 +428,7 @@
                                     </div>
 
                                     <!-- Note informative -->
-                                    <div class="alert alert-info">
+                                    <div class="alert alert-success">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24"
                                             height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
                                             fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -454,7 +453,7 @@
                                             </svg>
                                             Créer l'adhérent
                                         </button>
-                                        <a href="{{ route('gerant.adherants.index') }}" class="btn btn-secondary ms-2">
+                                        <a href="{{ route('gerant.adherants.index') }}" class="btn btn-success ms-2">
                                             Annuler
                                         </a>
                                     </div>
@@ -465,10 +464,8 @@
                 </div>
             </div>
         </div>
-
         @include('layouts.composants.footer')
     </div>
-
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {

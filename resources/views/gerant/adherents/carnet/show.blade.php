@@ -727,7 +727,7 @@
                                             <img src="{{ asset('storage/' . $carnet->adherent->photoProfil) }}"
                                                 alt="Photo de profil">
                                         @else
-                                            {{ strtoupper(substr($carnet->adherent->user->nom ?? 'D', 0, 1) . substr($carnet->adherent->user->prenom ?? 'J', 0, 1)) }}
+                                            {{ strtoupper(substr($carnet->adherent->user->nom_complet ?? 'D', 0, 1) . substr($carnet->adherent->user->prenom ?? 'J', 0, 1)) }}
                                         @endif
                                     </div>
                                     <div>

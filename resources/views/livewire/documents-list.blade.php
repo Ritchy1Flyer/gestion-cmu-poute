@@ -1,37 +1,61 @@
 <div class="page-wrapper">
+    <!-- En-tête de page -->
     <div class="page-header d-print-none">
         <div class="container-xl">
             <div class="row g-2 align-items-center">
                 <div class="col">
-                    <h2 class="page-title">Gestion des documents médicaux</h2>
-                    <div class="text-muted mt-1">Gérez tous les prestations bénéficiaires </div>
+                    <h2 class="page-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="24" height="24"
+                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M15 3v4a1 1 0 0 0 1 1h4" />
+                            <path d="M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2z" />
+                            <path d="M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2" />
+                        </svg>
+                        Gestion des documents médicaux
+                    </h2>
+                    <div class="text-muted mt-1">
+                        Gérez tous les prestations bénéficiaires
+                        @if ($this->hasActiveFilters)
+                            <span class="badge bg-primary ms-2">{{ $this->activeFiltersCount }} filtre(s)
+                                actif(s)</span>
+                        @endif
+                    </div>
                 </div>
                 <div class="col-auto ms-auto d-print-none">
                     <div class="btn-list">
+
                         <a href="{{ route('gerant.prestation.create') }}" class="btn btn-primary">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-files">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1" width="16" height="16"
+                                viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                stroke-linecap="round" stroke-linejoin="round">
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                <path d="M15 3v4a1 1 0 0 0 1 1h4" />
-                                <path d="M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2z" />
-                                <path d="M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2" />
+                                <path d="M12 5l0 14" />
+                                <path d="M5 12l14 0" />
                             </svg>
-                            Nouveau Documents
+                            Nouveau Document
                         </a>
                         <button class="btn btn-success" wire:click="toggleFilters">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="icon me-1">
-                                @if ($showFilters)
-                                    <!-- Icône pour masquer (chevron-up) -->
-                                    <polyline points="18 15 12 9 6 15"></polyline>
-                                @else
-                                    <!-- Icône pour afficher (chevron-down) -->
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                @endif
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1" width="16" height="16"
+                                viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="22,3 2,3 10,12.46 10,19 14,21 14,12.46 22,3"></polygon>
                             </svg>
                             Filtres
+                            @if ($showFilters)
+                                <svg xmlns="http://www.w3.org/2000/svg" class="icon ms-1" width="16" height="16"
+                                    viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="18 15 12 9 6 15"></polyline>
+                                </svg>
+                            @else
+                                <svg xmlns="http://www.w3.org/2000/svg" class="icon ms-1" width="16" height="16"
+                                    viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            @endif
                         </button>
                     </div>
                 </div>
@@ -39,31 +63,202 @@
         </div>
     </div>
 
-
-
     <div class="page-body">
         <div class="container-xl">
+            @if (session()->has('success'))
+                <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24" height="24"
+                        viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M5 12l5 5l10 -10" />
+                    </svg>
+                    {{ session('success') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            @endif
+
+            @if (session()->has('error'))
+                <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24" height="24"
+                        viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <circle cx="12" cy="12" r="9" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                    </svg>
+                    {{ session('error') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            @endif
+
+
+
+            <!-- Statistiques -->
+
+            <div class="row row-cards mb-4">
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card card-sm">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-auto">
+                                    <span class="bg-primary text-white avatar">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24"
+                                            height="24" viewBox="0 0 24 24" stroke-width="2"
+                                            stroke="currentColor" fill="none" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                            <path d="M15 3v4a1 1 0 0 0 1 1h4" />
+                                            <path
+                                                d="M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2z" />
+                                        </svg>
+                                    </span>
+                                </div>
+                                <div class="col">
+                                    <div class="font-weight-medium">
+                                        {{ number_format($statsData['total_documents'] ?? 0) }}
+                                    </div>
+                                    <div class="text-muted">
+                                        Total Documents
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card card-sm">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-auto">
+                                    <span class="bg-success text-white avatar">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24"
+                                            height="24" viewBox="0 0 24 24" stroke-width="2"
+                                            stroke="currentColor" fill="none" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                            <path d="M5 12l5 5l10 -10" />
+                                        </svg>
+                                    </span>
+                                </div>
+                                <div class="col">
+                                    <div class="font-weight-medium">
+                                        {{ number_format($statsData['documents_actifs'] ?? 0) }}
+                                    </div>
+                                    <div class="text-muted">
+                                        Documents Actifs
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card card-sm">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-auto">
+                                    <span class="bg-primary text-white avatar">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24"
+                                            height="24" viewBox="0 0 24 24" stroke-width="2"
+                                            stroke="currentColor" fill="none" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                            <path d="M12 9v4" />
+                                            <path d="M12 17h.01" />
+                                            <path
+                                                d="M5 19h14a2 2 0 0 0 1.6 -3.2l-7 -10a2 2 0 0 0 -3.2 0l-7 10a2 2 0 0 0 1.6 3.2" />
+                                        </svg>
+                                    </span>
+                                </div>
+                                <div class="col">
+                                    <div class="font-weight-medium">
+                                        {{ number_format($statsData['documents_expires'] ?? 0) }}
+                                    </div>
+                                    <div class="text-muted">
+                                        Documents Expirés
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card card-sm">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-auto">
+                                    <span class="bg-primary text-white avatar">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24"
+                                            height="24" viewBox="0 0 24 24" stroke-width="2"
+                                            stroke="currentColor" fill="none" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                            <rect x="4" y="5" width="16" height="16" rx="2" />
+                                            <line x1="16" y1="3" x2="16" y2="7" />
+                                            <line x1="8" y1="3" x2="8" y2="7" />
+                                            <line x1="4" y1="11" x2="20" y2="11" />
+                                        </svg>
+                                    </span>
+                                </div>
+                                <div class="col">
+                                    <div class="font-weight-medium">
+                                        {{ number_format($statsData['documents_ce_mois'] ?? 0) }}
+                                        @if (isset($statsData['documents_mois_dernier']) && $statsData['documents_mois_dernier'] > 0)
+                                            @php
+                                                $evolution =
+                                                    (($statsData['documents_ce_mois'] -
+                                                        $statsData['documents_mois_dernier']) /
+                                                        $statsData['documents_mois_dernier']) *
+                                                    100;
+                                            @endphp
+                                            <small class="text-{{ $evolution >= 0 ? 'success' : 'danger' }}">
+                                                {{ $evolution >= 0 ? '+' : '' }}{{ number_format($evolution, 1) }}%
+                                            </small>
+                                        @endif
+                                    </div>
+                                    <div class="text-muted">
+                                        Ce Mois
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Filtres -->
             @if ($showFilters)
                 <div class="card mb-4">
                     <div class="card-header">
                         <h3 class="card-title">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="icon me-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="20" height="20"
+                                viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                stroke-linecap="round" stroke-linejoin="round">
                                 <polygon points="22,3 2,3 10,12.46 10,19 14,21 14,12.46 22,3"></polygon>
                             </svg>
                             Filtres et Recherche
                         </h3>
                         <div class="card-actions">
-                            <button class="btn btn-sm btn-outline-secondary" wire:click="resetAllFilters">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" class="icon me-1">
-                                    <polyline points="1,4 1,10 7,10"></polyline>
-                                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
-                                </svg>
-                                Réinitialiser
-                            </button>
+                            <div class="btn-list">
+                                <button class="btn btn-sm btn-outline-primary"
+                                    wire:click="filterToday">Aujourd'hui</button>
+                                <button class="btn btn-sm btn-outline-primary" wire:click="filterThisWeek">Cette
+                                    semaine</button>
+                                <button class="btn btn-sm btn-outline-primary" wire:click="filterThisMonth">Ce
+                                    mois</button>
+                                <button class="btn btn-sm btn-outline-secondary" wire:click="resetAllFilters">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1" width="16"
+                                        height="16" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+                                        fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="1,4 1,10 7,10"></polyline>
+                                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                                    </svg>
+                                    Réinitialiser
+                                </button>
+                            </div>
                         </div>
                     </div>
                     <div class="card-body">
@@ -73,23 +268,24 @@
                                 <label class="form-label">Recherche Globale</label>
                                 <div class="input-group position-relative">
                                     <span class="input-group-text">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="16"
+                                            height="16" viewBox="0 0 24 24" stroke-width="2"
+                                            stroke="currentColor" fill="none" stroke-linecap="round"
+                                            stroke-linejoin="round">
                                             <circle cx="11" cy="11" r="8"></circle>
                                             <path d="m21 21-4.35-4.35"></path>
                                         </svg>
                                     </span>
                                     <input type="text" class="form-control"
                                         wire:model.live.debounce.300ms="globalSearch"
-                                        placeholder="Nom, prénom, email, téléphone..." autocomplete="off">
+                                        placeholder="Nom, prénom, email, code..." autocomplete="off">
                                     @if ($globalSearch)
                                         <button class="btn btn-outline-secondary" type="button"
                                             wire:click="clearSearch">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                                class="icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="16"
+                                                height="16" viewBox="0 0 24 24" stroke-width="2"
+                                                stroke="currentColor" fill="none" stroke-linecap="round"
+                                                stroke-linejoin="round">
                                                 <line x1="18" y1="6" x2="6" y2="18">
                                                 </line>
                                                 <line x1="6" y1="6" x2="18" y2="18">
@@ -97,6 +293,7 @@
                                             </svg>
                                         </button>
                                     @endif
+
                                     <!-- Suggestions de recherche -->
                                     @if ($showSuggestions && count($suggestions) > 0)
                                         <div class="dropdown-menu show position-absolute w-100"
@@ -104,25 +301,29 @@
                                             @foreach ($suggestions as $suggestion)
                                                 <button class="dropdown-item"
                                                     wire:click="selectSuggestion({{ json_encode($suggestion) }})">
-                                                    <strong>{{ $suggestion['name'] }}</strong><br>
-                                                    <small class="text-muted">{{ $suggestion['email'] }} -
-                                                        {{ $suggestion['telephone'] }}</small>
+                                                    <div>
+                                                        <strong>{{ $suggestion['name'] }}</strong>
+                                                        <small class="text-muted d-block">{{ $suggestion['code'] }} -
+                                                            {{ $suggestion['structure'] }}</small>
+                                                    </div>
                                                 </button>
                                             @endforeach
                                         </div>
                                     @endif
                                 </div>
                             </div>
+
                             <!-- Filtre par type de document -->
                             <div class="col-md-2">
                                 <label class="form-label">Type de Document</label>
                                 <select class="form-select" wire:model.live="typeDocumentFilter">
                                     <option value="">Tous</option>
-                                    <option value="Lettre de Garantie">Lettre de Garantie</option>
-                                    <option value="Bon de Pharmacie">Bon de Pharmacie</option>
-                                    <option value="Attestation">Attestation</option>
+                                    <option value="lettre_garantie">Lettre de Garantie</option>
+                                    <option value="bon_pharmacie">Bon de Pharmacie</option>
+                                    <option value="attestation">Attestation</option>
                                 </select>
                             </div>
+
                             <!-- Filtre par statut -->
                             <div class="col-md-2">
                                 <label class="form-label">Statut</label>
@@ -134,38 +335,41 @@
                                     <option value="cancelled">Annulé</option>
                                 </select>
                             </div>
+
                             <!-- Filtre par type de structure -->
                             <div class="col-md-2">
                                 <label class="form-label">Type de Structure</label>
                                 <select class="form-select" wire:model.live="structureTypeFilter">
                                     <option value="">Tous</option>
-                                    <option value="Hôpital">Hôpital</option>
-                                    <option value="Clinique">Clinique</option>
-                                    <option value="Pharmacie">Pharmacie</option>
+                                    <option value="hopital">Hôpital</option>
+                                    <option value="clinique">Clinique</option>
+                                    <option value="pharmacie">Pharmacie</option>
+                                    <option value="laboratoire">Laboratoire</option>
                                 </select>
                             </div>
+
                             <!-- Filtre par période -->
                             <div class="col-md-2">
-                                <label class="form-label">Date d'émission</label>
-                                <input type="date" class="form-control" wire:model.live="dateEmissionFrom"
-                                    placeholder="Du">
+                                <label class="form-label">Date d'émission (Du)</label>
+                                <input type="date" class="form-control" wire:model.live="dateEmissionFrom">
                             </div>
                             <div class="col-md-2">
                                 <label class="form-label">Au</label>
-                                <input type="date" class="form-control" wire:model.live="dateEmissionTo"
-                                    placeholder="Au">
+                                <input type="date" class="form-control" wire:model.live="dateEmissionTo">
                             </div>
+
                             <!-- Filtre par montant -->
                             <div class="col-md-2">
-                                <label class="form-label">Montant Min</label>
-                                <input type="number" class="form-control" wire:model.live="montantMin"
-                                    placeholder="Montant Min">
+                                <label class="form-label">Montant Min (FCFA)</label>
+                                <input type="number" class="form-control"
+                                    wire:model.live.debounce.500ms="montantMin" placeholder="0">
                             </div>
                             <div class="col-md-2">
-                                <label class="form-label">Montant Max</label>
-                                <input type="number" class="form-control" wire:model.live="montantMax"
-                                    placeholder="Montant Max">
+                                <label class="form-label">Montant Max (FCFA)</label>
+                                <input type="number" class="form-control"
+                                    wire:model.live.debounce.500ms="montantMax" placeholder="999999">
                             </div>
+
                             <!-- Filtre par créateur -->
                             <div class="col-md-2">
                                 <label class="form-label">Créé par</label>
@@ -181,6 +385,8 @@
                     </div>
                 </div>
             @endif
+
+            <!-- Liste des documents -->
             <div class="row justify-content-center">
                 <div class="col-12">
                     <div class="card">
@@ -217,12 +423,12 @@
                                         <tr>
                                             <td>
                                                 <span
-                                                    class="badge bg-blue-lt">{{ $document->code_beneficiaire }}</span>
+                                                    class="badge bg-success-lt">{{ $document->code_beneficiaire }}</span>
                                             </td>
                                             <td>
                                                 <div class="d-flex py-1 align-items-center">
                                                     <span class="avatar me-2"
-                                                        style="background-image: url(https://ui-avatars.com/api/?name={{ urlencode($document->user->nom ?? 'N/A') }}&background=206bc4&color=fff)"></span>
+                                                        style="background-image: url(https://ui-avatars.com/api/?name={{ urlencode($document->user->nom_complet ?? 'N/A') }}&background=2fb344&color=fff)"></span>
                                                     <div class="flex-fill">
                                                         <div class="font-weight-medium">
                                                             {{ $document->user->nom ?? 'N/A' }}
@@ -427,234 +633,6 @@
                             </div>
                         </div>
 
-                        {{-- Modal de détails du document  --}}
-                        @if ($showModal)
-                            <div class="modal modal-blur fade show" style="display: block;" tabindex="-1"
-                                role="dialog" aria-modal="true">
-                                <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title">Détails du Document</h5>
-                                            <button type="button" class="btn-close" wire:click="closeModal"
-                                                aria-label="Close"></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            @if ($selectedDocument)
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <h6>Informations Bénéficiaire</h6>
-                                                        <table class="table table-sm">
-                                                            <tr>
-                                                                <td><strong>Code:</strong></td>
-                                                                <td>{{ $selectedDocument->code_beneficiaire }}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>Nom:</strong></td>
-                                                                <td>{{ $selectedDocument->user->nom ?? 'N/A' }}
-                                                                    {{ $selectedDocument->user->prenom ?? '' }}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>Carnet:</strong></td>
-                                                                <td>{{ $selectedDocument->carnet_id }}</td>
-                                                            </tr>
-                                                        </table>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <h6>Informations Document</h6>
-                                                        <table class="table table-sm">
-                                                            <tr>
-                                                                <td><strong>Type:</strong></td>
-                                                                <td>{{ ucfirst(str_replace('_', ' ', $selectedDocument->typeDocument)) }}
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>Date émission:</strong></td>
-                                                                <td>{{ $selectedDocument->date_emission ? \Carbon\Carbon::parse($selectedDocument->date_emission)->format('d/m/Y') : 'N/A' }}
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>Date expiration:</strong></td>
-                                                                <td>{{ $selectedDocument->date_expiration ? \Carbon\Carbon::parse($selectedDocument->date_expiration)->format('d/m/Y') : 'N/A' }}
-                                                                </td>
-                                                            </tr>
-                                                        </table>
-                                                    </div>
-                                                </div>
-
-                                                <hr>
-
-                                                <h6>Structure Sanitaire</h6>
-                                                <table class="table table-sm">
-                                                    <tr>
-                                                        <td><strong>Nom:</strong></td>
-                                                        <td>{{ $selectedDocument->structureSanitaire->nomStructure ?? 'N/A' }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td><strong>Type:</strong></td>
-                                                        <td>{{ ucfirst(str_replace('_', ' ', $selectedDocument->structureSanitaire->typeStructure ?? '')) }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td><strong>Adresse:</strong></td>
-                                                        <td>{{ $selectedDocument->structureSanitaire->adresse ?? 'N/A' }}
-                                                        </td>
-                                                    </tr>
-                                                </table>
-
-                                                <hr>
-
-                                                <!-- Détails spécifiques selon le type -->
-                                                @switch($selectedDocument->typeDocument)
-                                                    @case('bon_pharmacie')
-                                                        <h6>Médicaments</h6>
-                                                        @if ($selectedDocument->bonPharmacies->count() > 0)
-                                                            <div class="table-responsive">
-                                                                <table class="table table-sm">
-                                                                    <thead>
-                                                                        <tr>
-                                                                            <th>Médicament</th>
-                                                                            <th>Unité</th>
-                                                                            <th>Montant</th>
-                                                                            <th>Taux</th>
-                                                                        </tr>
-                                                                    </thead>
-                                                                    <tbody>
-                                                                        @foreach ($selectedDocument->bonPharmacies as $bon)
-                                                                            <tr>
-                                                                                <td>{{ $bon->medicament }}</td>
-                                                                                <td>{{ $bon->unite }}</td>
-                                                                                <td>{{ number_format($bon->montant, 2) }} €</td>
-                                                                                <td>{{ $bon->taux }}%</td>
-                                                                            </tr>
-                                                                        @endforeach
-                                                                    </tbody>
-                                                                </table>
-                                                            </div>
-                                                        @else
-                                                            <p class="text-muted">Aucun médicament enregistré</p>
-                                                        @endif
-                                                    @break
-
-                                                    @case('attestation')
-                                                        <h6>Prestations</h6>
-                                                        @if ($selectedDocument->attestations->count() > 0)
-                                                            <div class="table-responsive">
-                                                                <table class="table table-sm">
-                                                                    <thead>
-                                                                        <tr>
-                                                                            <th>Nature Prestation</th>
-                                                                            <th>Montant</th>
-                                                                            <th>Part MS</th>
-                                                                            <th>Part Bénéficiaire</th>
-                                                                        </tr>
-                                                                    </thead>
-                                                                    <tbody>
-                                                                        @foreach ($selectedDocument->attestations as $attestation)
-                                                                            <tr>
-                                                                                <td>{{ $attestation->naturePrestation }}</td>
-                                                                                <td>{{ number_format($attestation->montants, 2) }}
-                                                                                    €</td>
-                                                                                <td>{{ number_format($attestation->partMs, 2) }} €
-                                                                                </td>
-                                                                                <td>{{ number_format($attestation->partBeneficiaire, 2) }}
-                                                                                    €</td>
-                                                                            </tr>
-                                                                        @endforeach
-                                                                    </tbody>
-                                                                </table>
-                                                            </div>
-                                                        @else
-                                                            <p class="text-muted">Aucune prestation enregistrée</p>
-                                                        @endif
-                                                    @break
-
-                                                    @case('lettre_garantie')
-                                                        <h6>Services Garantis</h6>
-                                                        @if ($selectedDocument->lettre_garantie->count() > 0)
-                                                            <div class="table-responsive">
-                                                                <table class="table table-sm">
-                                                                    <thead>
-                                                                        <tr>
-                                                                            <th>Acte/Service</th>
-                                                                            <th>Date Garantie</th>
-                                                                            <th>Montant</th>
-                                                                            <th>Part MS</th>
-                                                                            <th>Part Bénéficiaire</th>
-                                                                        </tr>
-                                                                    </thead>
-                                                                    <tbody>
-                                                                        @foreach ($selectedDocument->lettre_garantie as $lettre)
-                                                                            <tr>
-                                                                                <td>{{ $lettre->acte_service_garantie }}</td>
-                                                                                <td>{{ $lettre->date_garantie ? \Carbon\Carbon::parse($lettre->date_garantie)->format('d/m/Y') : 'N/A' }}
-                                                                                </td>
-                                                                                <td>{{ number_format($lettre->montants, 2) }} €
-                                                                                </td>
-                                                                                <td>{{ number_format($lettre->partMs, 2) }} €</td>
-                                                                                <td>{{ number_format($lettre->partBeneficiaire, 2) }}
-                                                                                    €</td>
-                                                                            </tr>
-                                                                        @endforeach
-                                                                    </tbody>
-                                                                </table>
-                                                            </div>
-                                                        @else
-                                                            <p class="text-muted">Aucun service garanti enregistré</p>
-                                                        @endif
-                                                    @break
-                                                @endswitch
-                                            @endif
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary"
-                                                wire:click="closeModal">Fermer</button>
-                                            <button type="button" class="btn btn-primary"
-                                                wire:click="downloadPdf({{ $selectedDocument->id ?? 0 }})">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="24"
-                                                    height="24" viewBox="0 0 24 24" stroke-width="2"
-                                                    stroke="currentColor" fill="none" stroke-linecap="round"
-                                                    stroke-linejoin="round">
-                                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                                    <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
-                                                    <polyline points="7,11 12,16 17,11" />
-                                                    <line x1="12" y1="4" x2="12" y2="16" />
-                                                </svg>
-                                                Télécharger PDF
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="modal-backdrop fade show"></div>
-                        @endif
-                        @if (session()->has('success'))
-                            <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24"
-                                    height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
-                                    fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                    <path d="M5 12l5 5l10 -10" />
-                                </svg>
-                                {{ session('success') }}
-                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                            </div>
-                        @endif
-
-                        @if (session()->has('error'))
-                            <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24"
-                                    height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
-                                    fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                    <circle cx="12" cy="12" r="9" />
-                                    <line x1="12" y1="8" x2="12" y2="12" />
-                                    <line x1="12" y1="16" x2="12.01" y2="16" />
-                                </svg>
-                                {{ session('error') }}
-                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                            </div>
-                        @endif
                     </div>
                 </div>
             </div>

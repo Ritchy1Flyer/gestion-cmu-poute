@@ -19,6 +19,304 @@
             flex-direction: column;
         }
     </style>
+
+
+    <style>
+        :root {
+            --tblr-primary: #2fb344;
+            --tblr-primary-rgb: 47, 179, 68;
+            --senegal-green: #00853f;
+            --senegal-yellow: #fdef42;
+            --senegal-red: #e31e24;
+        }
+
+        .health-card-container {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .health-card {
+            background: var(--tblr-card-bg, #ffffff);
+            border-radius: var(--tblr-border-radius-lg, 12px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            height: 320px;
+            border: none;
+        }
+
+        .health-card:hover {
+            transform: translateY(-5px) rotateX(5deg);
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.2),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Bande décorative Sénégal */
+        .senegal-accent {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg,
+                    var(--senegal-green) 0%,
+                    var(--senegal-yellow) 50%,
+                    var(--senegal-red) 100%);
+            z-index: 2;
+        }
+
+        /* Logo section */
+        .logo-badge {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg,
+                    var(--tblr-primary) 0%,
+                    #4ade80 100%);
+            border-radius: var(--tblr-border-radius, 6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 4px 12px rgba(var(--tblr-primary-rgb), 0.3);
+        }
+
+        .org-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--tblr-primary);
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+
+        .org-subtitle {
+            font-size: 11px;
+            color: var(--tblr-muted, #6c757d);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Drapeau Sénégal */
+        .senegal-flag {
+            width: 40px;
+            height: 26px;
+            border-radius: var(--tblr-border-radius, 6px);
+            overflow: hidden;
+            display: flex;
+            box-shadow: var(--tblr-box-shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.05));
+            border: 1px solid var(--tblr-border-color, #dee2e6);
+        }
+
+        .flag-green {
+            flex: 1;
+            background: var(--senegal-green);
+        }
+
+        .flag-yellow {
+            flex: 1;
+            background: var(--senegal-yellow);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flag-red {
+            flex: 1;
+            background: var(--senegal-red);
+        }
+
+        .flag-star {
+            color: var(--senegal-green);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Photo et QR */
+        .patient-photo {
+            width: 70px;
+            height: 85px;
+            background: var(--tblr-bg-surface-secondary, #f8f9fa);
+            border-radius: var(--tblr-border-radius, 6px);
+            border: 3px solid var(--tblr-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--tblr-muted, #6c757d);
+            font-size: 24px;
+            margin-bottom: 8px;
+            box-shadow: var(--tblr-box-shadow, 0 1px 3px rgba(0, 0, 0, 0.1));
+        }
+
+        .qr-badge {
+            width: 35px;
+            height: 35px;
+            background: var(--tblr-dark, #1e293b);
+            border-radius: var(--tblr-border-radius, 6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        /* Nom du patient */
+        .patient-name {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--tblr-body-color, #1e293b);
+            margin-bottom: 4px;
+            line-height: 1.2;
+        }
+
+        /* Code bénéficiaire */
+        .beneficiary-badge {
+            background: linear-gradient(135deg,
+                    var(--tblr-primary) 0%,
+                    #1e7e34 100%);
+            color: white;
+            padding: 8px 12px;
+            border-radius: var(--tblr-border-radius, 6px);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-align: center;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(var(--tblr-primary-rgb), 0.3);
+        }
+
+        /* Couverture */
+        .coverage-item {
+            text-align: center;
+        }
+
+        .coverage-percentage {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--tblr-primary);
+            line-height: 1;
+        }
+
+        .coverage-label {
+            font-size: 9px;
+            color: var(--tblr-muted, #6c757d);
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        /* Validité */
+        .validity-label {
+            font-size: 9px;
+            color: var(--tblr-muted, #6c757d);
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .validity-date {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--tblr-body-color, #1e293b);
+        }
+
+        /* Informations personnelles */
+        .info-label {
+            font-size: 10px;
+            color: var(--tblr-muted, #6c757d);
+            font-weight: 500;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .info-value {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--tblr-body-color, #1e293b);
+        }
+
+        /* Animations */
+        .health-card {
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) rotateX(-10deg);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        /* Effet de brillance */
+        .health-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.2),
+                    transparent);
+            transition: left 0.5s ease;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .health-card:hover::after {
+            left: 100%;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .health-card {
+                height: 340px;
+            }
+
+            .patient-photo {
+                width: 60px;
+                height: 75px;
+            }
+
+            .patient-name {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .health-card {
+                height: 360px;
+            }
+
+            .logo-badge {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+
+            .org-title {
+                font-size: 16px;
+            }
+
+            .senegal-flag {
+                width: 32px;
+                height: 20px;
+            }
+        }
+    </style>
 @endsection
 
 @section('contenu')
@@ -27,9 +325,9 @@
             <div class="container-xl">
                 <div class="row g-2 align-items-center">
                     <div class="col">
-                        <h2 class="page-title">
-                            Bonjour {{ Auth::user()->nom_complet }} 👋
-                        </h2>
+                        <h1 class="page-title">
+                            Bienvenue sur l’espace des bénéficiaires de la CMU de Pout, {{ Auth::user()->nom_complet }} 👋
+                        </h1>
                         <div class="text-muted mt-1">Voici un aperçu de vos services médicaux</div>
                     </div>
                     <div class="col-auto ms-auto d-print-none">
@@ -43,6 +341,32 @@
                                     <line x1="5" y1="12" x2="19" y2="12" />
                                 </svg>
                                 Nouvelle demande
+                            </a>
+                            <a href="#" class="btn btn-primary btn-5 d-none d-sm-inline-block" data-bs-toggle="modal"
+                                data-bs-target="#modal-report">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="icon icon-tabler icons-tabler-outline icon-tabler-credit-card-pay">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M12 19h-6a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v4.5" />
+                                    <path d="M3 10h18" />
+                                    <path d="M16 19h6" />
+                                    <path d="M19 16l3 3l-3 3" />
+                                    <path d="M7.005 15h.005" />
+                                    <path d="M11 15h2" />
+                                </svg>
+                                Ma Carte
+                            </a>
+                            <a href="#" class="btn btn-primary btn-6 d-sm-none btn-icon" data-bs-toggle="modal"
+                                data-bs-target="#modal-report" aria-label="Create new report">
+
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="icon icon-2">
+                                    <path d="M12 5l0 14" />
+                                    <path d="M5 12l14 0" />
+                                </svg>
                             </a>
                         </div>
                     </div>
@@ -446,7 +770,7 @@
                     </div>
                 </div> --}}
 
-                <div class="row">
+                <div class="row mb-4">
                     <div class="col-md-8">
                         <div class="card h-100">
                             <div class="card-header">
@@ -611,6 +935,153 @@
                         </div>
                     </div>
 
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="ratio ratio-21x9">
+                                <div>
+                                    <div id="map" class="w-100 h-100 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
+                {{-- Carte Beneficiaire --}}
+                <div class="modal modal-blur fade" id="modal-report" tabindex="-1" role="dialog" aria-hidden="true">
+                    <div class="modal-dialog " role="document">
+                        <div class="modal-content">
+                            <div class="health-card-container">
+                                <div class="card health-card">
+                                    <!-- Bande décorative Sénégal -->
+                                    <div class="senegal-accent"></div>
+
+                                    <div class="card-body p-4 h-100 d-flex flex-column">
+                                        <!-- Header avec logo et drapeau -->
+                                        <div class="d-flex justify-content-between align-items-start mb-3">
+                                            <div class="d-flex align-items-center gap-3">
+                                                <div class="logo-badge">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                        class="icon icon-tabler icons-tabler-outline icon-tabler-activity">
+                                                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                                        <path d="M3 12h4l3 8l4 -16l3 8h4" />
+                                                    </svg>
+                                                </div>
+                                                <div>
+                                                    <div class="org-title">CMU POUT</div>
+                                                    <div class="org-subtitle">Carte de Santé</div>
+                                                </div>
+                                            </div>
+                                            <div class="senegal-flag">
+                                                <div class="flag-green"></div>
+                                                <div class="flag-yellow">
+                                                    <div class="flag-star">★</div>
+                                                </div>
+                                                <div class="flag-red"></div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Section principale -->
+                                        <div class="row g-3 flex-fill">
+                                            <div class="col-auto">
+                                                <div class="d-flex flex-column align-items-center">
+                                                    <div class="patient-photo">
+                                                        @if ($beneficiaire->photoProfil)
+                                                            <img src="{{ asset('storage/' . $beneficiaire->photoProfil) }}"
+                                                                alt="Photo de profil">
+                                                        @else
+                                                            {{ strtoupper(substr($$beneficiaire->photoProfil->user->nom_complet ?? 'D', 0, 1) . substr($carnet->adherent->user->prenom ?? 'J', 0, 1)) }}
+                                                        @endif
+                                                    </div>
+                                                    <div class="qr-badge">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                            class="icon icon-tabler icons-tabler-outline icon-tabler-qrcode">
+                                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                                            <path
+                                                                d="M4 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />
+                                                            <path d="M7 17l0 .01" />
+                                                            <path
+                                                                d="M14 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />
+                                                            <path d="M7 7l0 .01" />
+                                                            <path
+                                                                d="M4 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />
+                                                            <path d="M17 7l0 .01" />
+                                                            <path d="M14 14l3 0" />
+                                                            <path d="M20 14l0 .01" />
+                                                            <path d="M14 14l0 3" />
+                                                            <path d="M14 20l3 0" />
+                                                            <path d="M17 17l3 0" />
+                                                            <path d="M20 17l0 3" />
+                                                        </svg>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col">
+                                                <div class="patient-name">{{ $beneficiaire->user->nom_complet }}
+                                                </div>
+
+                                                <!-- Informations personnelles -->
+                                                <div class="row g-2 mb-3">
+                                                    <div class="col-6">
+                                                        <div class="info-label">Né le</div>
+                                                        <div class="info-value">
+                                                            {{ $beneficiaire->user->date_naissance->format('d/m/Y') }}
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-6">
+                                                        <div class="info-label">Lieu</div>
+                                                        <div class="info-value">{{ $beneficiaire->lieu_naissance }}
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-6">
+                                                        <div class="info-label">Téléphone</div>
+                                                        <div class="info-value">{{ $beneficiaire->user->telephone }}</div>
+                                                    </div>
+                                                    <div class="col-6">
+                                                        <div class="info-label">Adresse</div>
+                                                        <div class="info-value">{{ $beneficiaire->user->adresse }}</div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Code bénéficiaire -->
+                                                <div class="beneficiary-badge">
+                                                    {{ $beneficiaire->code_beneficiaire }}</div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Footer avec couverture et validité -->
+                                        <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                                            <div class="d-flex gap-4">
+                                                <div class="coverage-item">
+                                                    <div class="coverage-percentage">80%</div>
+                                                    <div class="coverage-label">Soins publics</div>
+                                                </div>
+                                                <div class="coverage-item">
+                                                    <div class="coverage-percentage">50%</div>
+                                                    <div class="coverage-label">Pharmacie</div>
+                                                </div>
+                                                <div class="coverage-item">
+                                                    <div class="coverage-percentage">100%</div>
+                                                    <div class="coverage-label">Urgences</div>
+                                                </div>
+                                            </div>
+                                            <div class="text-end">
+                                                <div class="validity-label">Validé</div>
+                                                <div class="validity-date">Illimitée</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                {{-- Fin Carte Beneficiaire --}}
+
+
             </div>
         @endsection

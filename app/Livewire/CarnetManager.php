@@ -57,11 +57,11 @@ class CarnetManager extends Component
     }
 
     // Méthodes de mise à jour des filtres
-    public function updatedQuickSearch()
-    {
-        $this->resetPage();
-        $this->loadSearchSuggestions();
-    }
+    // public function updatedQuickSearch()
+    // {
+    //     $this->resetPage();
+    //     $this->loadSearchSuggestions();
+    // }
 
     public function updatedFilterStatus()
     {
@@ -89,32 +89,32 @@ class CarnetManager extends Component
     }
 
     // Gestion des suggestions de recherche
-    public function loadSearchSuggestions()
-    {
-        if (strlen($this->quickSearch) >= 2) {
-            $this->suggestions = Carnet::with('adherent.user')
-                ->whereHas('adherent.user', function (Builder $q) {
-                    $q->where('nom', 'LIKE', "%{$this->quickSearch}%")
-                        ->orWhere('prenom', 'LIKE', "%{$this->quickSearch}%");
-                })
-                ->orWhere('numero_carnet', 'LIKE', "%{$this->quickSearch}%")
-                ->limit(5)
-                ->get()
-                ->map(function ($carnet) {
-                    return [
-                        'id' => $carnet->id,
-                        'text' => $carnet->adherent->user->nom . ' ' . $carnet->adherent->user->prenom,
-                        'numero' => $carnet->numero_carnet,
-                        'type' => 'carnet'
-                    ];
-                })
-                ->toArray();
-            $this->showSuggestions = count($this->suggestions) > 0;
-        } else {
-            $this->suggestions = [];
-            $this->showSuggestions = false;
-        }
-    }
+    // public function loadSearchSuggestions()
+    // {
+    //     if (strlen($this->quickSearch) >= 2) {
+    //         $this->suggestions = Carnet::with('adherent.user')
+    //             ->whereHas('adherent.user', function (Builder $q) {
+    //                 $q->where('nom', 'LIKE', "%{$this->quickSearch}%")
+    //                     ->orWhere('prenom', 'LIKE', "%{$this->quickSearch}%");
+    //             })
+    //             ->orWhere('numero_carnet', 'LIKE', "%{$this->quickSearch}%")
+    //             ->limit(5)
+    //             ->get()
+    //             ->map(function ($carnet) {
+    //                 return [
+    //                     'id' => $carnet->id,
+    //                     'text' => $carnet->adherent->user->nom . ' ' . $carnet->adherent->user->prenom,
+    //                     'numero' => $carnet->numero_carnet,
+    //                     'type' => 'carnet'
+    //                 ];
+    //             })
+    //             ->toArray();
+    //         $this->showSuggestions = count($this->suggestions) > 0;
+    //     } else {
+    //         $this->suggestions = [];
+    //         $this->showSuggestions = false;
+    //     }
+    // }
 
     public function selectSuggestion($suggestion)
     {

@@ -11,13 +11,11 @@ class BonDePharmacie extends Model
         'medicament',
         'unite',
         'montant',
-        'taux'
     ];
 
     protected $casts = [
         'unite' => 'decimal:2',
         'montant' => 'decimal:2',
-        'taux' => 'decimal:2',
     ];
 
     public function document()

@@ -14,11 +14,10 @@ import "@tabler/core/js/tabler-theme.js";
 import jsVectorMap from "jsvectormap";
 import "jsvectormap/dist/maps/world.js";
 import "jsvectormap/dist/maps/world-merc.js";
-//import "./toast";
-//import "./deleteConfirmation";
-//import './pageLoader';
 import "./scroll-fix";
 import "./graphique/admin/evolutions-users";
+import "./graphique/gerant/evolution-cotisation";
+import "./map/maps";
 
 // ================================
 // CONFIGURATION GLOBALE

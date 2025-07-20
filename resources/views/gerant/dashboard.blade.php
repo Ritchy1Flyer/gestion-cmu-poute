@@ -24,7 +24,7 @@
                                     <path d="M4.5 12.5l8 8a4.94 4.94 0 0 0 7 -7l-8 -8a4.94 4.94 0 0 0 -7 7" />
                                     <path d="M8.5 8.5l7 7" />
                                 </svg>
-                                Demandes Pharmacie
+                                Historique des Bons de pharmacie
                             </a>
                         </div>
                     </div>
@@ -139,17 +139,18 @@
                             <div class="card-body">
                                 <div class="d-flex">
                                     <h3 class="card-title">Évolution des Cotisations</h3>
-                                    <div class="ms-auto">
+                                    {{-- <div class="ms-auto">
                                         <div class="dropdown">
                                             <a class="dropdown-toggle text-muted" href="#"
                                                 data-bs-toggle="dropdown">6 derniers mois</a>
-                                            <div class="dropdown-menu dropdown-menu-end">
-                                                <a class="dropdown-item active" href="#">6 derniers mois</a>
-                                                <a class="dropdown-item" href="#">3 derniers mois</a>
-                                                <a class="dropdown-item" href="#">Ce mois</a>
-                                            </div>
+
+                                            <a class="dropdown-item active" href="#" data-filter="6">6 derniers
+                                                mois</a>
+                                            <a class="dropdown-item" href="#" data-filter="3">3 derniers
+                                                mois</a>
+                                            <a class="dropdown-item" href="#" data-filter="1">Ce mois</a>
                                         </div>
-                                    </div>
+                                    </div> --}}
                                 </div>
                                 <div id="chart-cotisations" style="height: 300px;"></div>
                             </div>
@@ -281,94 +282,8 @@
     </div>
 
     @push('scripts')
-        <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
         <script>
-            // Graphique des cotisations
-            document.addEventListener("DOMContentLoaded", function() {
-                // Données par défaut si pas de données du serveur
-                var cotisationsData = {!! json_encode(
-                    $chartData['cotisations'] ?? [
-                        ['mois' => 'Jan', 'montant' => 180000],
-                        ['mois' => 'Fév', 'montant' => 220000],
-                        ['mois' => 'Mar', 'montant' => 195000],
-                        ['mois' => 'Avr', 'montant' => 240000],
-                        ['mois' => 'Mai', 'montant' => 210000],
-                        ['mois' => 'Jun', 'montant' => 260000],
-                    ],
-                ) !!};
-
-                // Configuration du graphique
-                var options = {
-                    chart: {
-                        type: 'area',
-                        height: 300,
-                        toolbar: {
-                            show: false
-                        },
-                        zoom: {
-                            enabled: false
-                        }
-                    },
-                    series: [{
-                        name: 'Cotisations (FCFA)',
-                        data: cotisationsData.map(function(item) {
-                            return item.montant;
-                        })
-                    }],
-                    xaxis: {
-                        categories: cotisationsData.map(function(item) {
-                            return item.mois;
-                        }),
-                        labels: {
-                            style: {
-                                colors: '#6c757d'
-                            }
-                        }
-                    },
-                    yaxis: {
-                        labels: {
-                            formatter: function(value) {
-                                return new Intl.NumberFormat('fr-FR').format(value) + ' FCFA';
-                            },
-                            style: {
-                                colors: '#6c757d'
-                            }
-                        }
-                    },
-                    colors: ['#2fb344'],
-                    fill: {
-                        type: 'gradient',
-                        gradient: {
-                            shadeIntensity: 1,
-                            opacityFrom: 0.7,
-                            opacityTo: 0.3,
-                            stops: [0, 100]
-                        }
-                    },
-                    stroke: {
-                        curve: 'smooth',
-                        width: 2
-                    },
-                    grid: {
-                        borderColor: '#e9ecef',
-                        strokeDashArray: 4
-                    },
-                    tooltip: {
-                        y: {
-                            formatter: function(value) {
-                                return new Intl.NumberFormat('fr-FR').format(value) + ' FCFA';
-                            }
-                        }
-                    },
-                    dataLabels: {
-                        enabled: false
-                    }
-                };
-
-                // Rendu du graphique
-                var chart = new ApexCharts(document.querySelector("#chart-cotisations"), options);
-                chart.render();
-            });
+            window.cotisationsChartData = {!! json_encode($chartData['cotisations'] ?? []) !!};
 
             // Fonctions pour les actions rapides sur les demandes
             function approveRequest(id) {

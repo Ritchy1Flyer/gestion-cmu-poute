@@ -60,11 +60,11 @@ class AdherentPrincipalManager extends Component
     }
 
     // Méthodes de filtrage (identiques à la version précédente)
-    public function updatedGlobalSearch()
-    {
-        $this->resetPage();
-        $this->loadSearchSuggestions();
-    }
+    // public function updatedGlobalSearch()
+    // {
+    //     $this->resetPage();
+    //     $this->loadSearchSuggestions();
+    // }
 
     public function updatedStatusFilter()
     {
@@ -117,33 +117,33 @@ class AdherentPrincipalManager extends Component
         $this->resetPage();
     }
 
-    public function loadSearchSuggestions()
-    {
-        if (strlen($this->globalSearch) >= 2) {
-            $this->suggestions = Adherent::with(['user'])
-                ->whereHas('user', function (Builder $q) {
-                    $q->where('nom', 'LIKE', "%{$this->globalSearch}%")
-                        ->orWhere('prenom', 'LIKE', "%{$this->globalSearch}%")
-                        ->orWhere('email', 'LIKE', "%{$this->globalSearch}%");
-                })
-                ->orWhere('telephone', 'LIKE', "%{$this->globalSearch}%")
-                ->limit(5)
-                ->get()
-                ->map(function ($adherent) {
-                    return [
-                        'id' => $adherent->id,
-                        'name' => $adherent->user->nom . ' ' . $adherent->user->prenom,
-                        'email' => $adherent->user->email,
-                        'telephone' => $adherent->telephone
-                    ];
-                })->toArray();
+    // public function loadSearchSuggestions()
+    // {
+    //     if (strlen($this->globalSearch) >= 2) {
+    //         $this->suggestions = Adherent::with(['user'])
+    //             ->whereHas('user', function (Builder $q) {
+    //                 $q->where('nom', 'LIKE', "%{$this->globalSearch}%")
+    //                     ->orWhere('prenom', 'LIKE', "%{$this->globalSearch}%")
+    //                     ->orWhere('email', 'LIKE', "%{$this->globalSearch}%");
+    //             })
+    //             ->orWhere('telephone', 'LIKE', "%{$this->globalSearch}%")
+    //             ->limit(5)
+    //             ->get()
+    //             ->map(function ($adherent) {
+    //                 return [
+    //                     'id' => $adherent->id,
+    //                     'name' => $adherent->user->nom . ' ' . $adherent->user->prenom,
+    //                     'email' => $adherent->user->email,
+    //                     'telephone' => $adherent->telephone
+    //                 ];
+    //             })->toArray();
 
-            $this->showSuggestions = count($this->suggestions) > 0;
-        } else {
-            $this->suggestions = [];
-            $this->showSuggestions = false;
-        }
-    }
+    //         $this->showSuggestions = count($this->suggestions) > 0;
+    //     } else {
+    //         $this->suggestions = [];
+    //         $this->showSuggestions = false;
+    //     }
+    // }
 
     public function selectSuggestion($suggestion)
     {

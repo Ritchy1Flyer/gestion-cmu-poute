@@ -15,9 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('document_id')->constrained('documents')->onDelete('cascade');
             $table->string('medicament');
-            $table->decimal('unite', 10, 2);
+            $table->integer('unite');
             $table->decimal('montant', 10, 2);
-            $table->decimal('taux', 5, 2);
             $table->timestamps();
         });
     }

@@ -22,7 +22,7 @@
         <div class="container container-tight py-4">
             <div class="text-center mb-4">
                 {{-- logo cmu --}}
-                <a href="#" aria-label="Tabler" class="navbar-brand navbar-brand-autodark">
+                <a href="{{ route('home') }}" aria-label="Tabler" class="navbar-brand navbar-brand-autodark">
                     <img src="{{ asset('images/logo-cmu.png') }}" alt="logo-cmu" class="navbar-brand-image">
                 </a>
             </div>

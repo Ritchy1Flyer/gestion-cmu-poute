@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "Pharmacie non conventionnée",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "id": null, "Nom": "Pharmacie Mame Binta Diop Macoumba" }, "geometry": { "type": "Point", "coordinates": [ -17.060738781603856, 14.77089981050009 ] } }
+]
+}

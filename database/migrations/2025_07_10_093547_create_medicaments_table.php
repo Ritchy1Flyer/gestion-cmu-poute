@@ -22,7 +22,7 @@ return new class extends Migration
             $table->decimal('prix_maj', 10, 2); // Prix MAJ
             $table->decimal('tarif_ref_sen_csu', 10, 2)->nullable(); // Tarif référence SEN-CSU
             $table->decimal('taux_pec_sen_csu', 5, 2)->nullable(); // Taux PEC
-            $table->integer('stock_quantity')->default(0); // ✅ Champ manquant ajouté
+            $table->integer('stock_quantity')->default(100); // ✅ Champ manquant ajouté
             $table->boolean('requires_prescription')->default(false); // Nécessite ordonnance
             $table->boolean('is_available')->default(true);
             $table->timestamps();

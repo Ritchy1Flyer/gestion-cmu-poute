@@ -53,7 +53,7 @@
 
     </div>
 
-    <!-- END PAGE MODALS -->
+
     <div class="settings">
         <a href="#" class="btn btn-floating btn-icon btn-primary" data-bs-toggle="offcanvas"
             data-bs-target="#offcanvasSettings" aria-controls="offcanvasSettings" aria-label="Theme Builder">
@@ -368,8 +368,7 @@
             </div>
         </form>
     </div>
-    {{-- @yield('scripts') --}}
-    <!-- BEGIN PAGE SCRIPTS -->
+
 
 
 
@@ -1494,7 +1493,6 @@
     {{-- Livewire Scripts --}}
     @livewireScripts
     @stack('scripts')
-
 
 </body>
 

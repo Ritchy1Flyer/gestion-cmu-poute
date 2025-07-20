@@ -767,7 +767,7 @@
                                                                 <div class="invalid-feedback">{{ $message }}</div>
                                                             @enderror
                                                         </div>
-                                                        <div class="col-md-3">
+                                                        {{-- <div class="col-md-3">
                                                             <label class="form-label">Taux</label>
                                                             <div class="input-group">
                                                                 <input type="number" step="0.01" class="form-control"
@@ -775,7 +775,7 @@
                                                                     placeholder="0.00">
                                                                 <span class="input-group-text">%</span>
                                                             </div>
-                                                        </div>
+                                                        </div> --}}
                                                     @break
 
                                                     @case('attestation')

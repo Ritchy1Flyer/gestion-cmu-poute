@@ -125,7 +125,6 @@ class DocumentForm extends Component
                     'medicament' => '',
                     'unite' => '',
                     'montant' => '',
-                    'taux' => ''
                 ];
                 break;
             case TypeDocument::ATTESTATION_DE_SOINS->value:

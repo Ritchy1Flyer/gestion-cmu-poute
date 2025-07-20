@@ -89,7 +89,7 @@ class User extends Authenticatable
      */
     public function getNomCompletAttribute(): string
     {
-        return $this->nom . ' ' . $this->prenom;
+        return $this->prenom . ' ' . $this->nom;
     }
 
     /**
