@@ -53,10 +53,7 @@ Route::prefix('documents')->name('documents.')->group(function () {
     Route::get('/', [BeneficiaireDocumentController::class, 'index'])->name('index');
     Route::get('/{document}', [BeneficiaireDocumentController::class, 'show'])->name('show');
 });
-//*************************************************************************************************************888 */
-
-
-
+//**************************************************************************************************************/
 
 require __DIR__ . '/admin.php';
 

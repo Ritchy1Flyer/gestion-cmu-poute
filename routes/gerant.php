@@ -45,7 +45,6 @@ Route::name('gerant.')->group(function () {
     Route::get('prestaions/edit',  [DocumentController::class, 'edit'])->name('prestation.edit');
 
 
-
     //*****************Documents*********************** */
     Route::get('/document/{document}/pdf', [DocumentController::class, 'show'])
         ->name('prestation.pdf');
