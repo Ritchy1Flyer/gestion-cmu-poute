@@ -292,7 +292,7 @@ class DocumentsList extends Component
 
         // Calcul basé sur les attestations
         $total += Document::join('attestation_soins', 'documents.id', '=', 'attestation_soins.document_id')
-            ->sum('attestation_soins.montants');
+            ->sum('attestation_soins.montant');
 
         // Calcul basé sur les bons de pharmacie
         $total += Document::join('bon_de_pharmacies', 'documents.id', '=', 'bon_de_pharmacies.document_id')
@@ -300,7 +300,7 @@ class DocumentsList extends Component
 
         // Calcul basé sur les lettres de garantie
         $total += Document::join('lettre_de_garanties', 'documents.id', '=', 'lettre_de_garanties.document_id')
-            ->sum('lettre_de_garanties.montants');
+            ->sum('lettre_de_garanties.montant');
 
         return $total;
     }

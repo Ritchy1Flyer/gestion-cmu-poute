@@ -48,6 +48,7 @@ Route::name('gerant.')->group(function () {
     //*****************Documents*********************** */
     Route::get('/document/{document}/pdf', [DocumentController::class, 'show'])
         ->name('prestation.pdf');
+    Route::get('/rapports', [DocumentController::class, 'rapports'])->name('rapport.index');
 });
 
 Route::prefix('carnets')->name('carnet.')->group(function () {

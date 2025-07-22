@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('document_id')->constrained('documents')->onDelete('cascade');
             $table->string('acte_service_garantie');
             $table->date('date_garantie');
-            $table->decimal('montants', 10, 2)->nullable();
+            $table->decimal('montant', 10, 2)->nullable();
             $table->decimal('partMs', 5, 2);
             $table->decimal('partBeneficiaire', 5, 2);
             $table->timestamps();

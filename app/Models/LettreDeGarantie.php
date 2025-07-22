@@ -10,7 +10,7 @@ class LettreDeGarantie extends Model
         'document_id',
         'acte_service_garantie',
         'date_garantie',
-        'montants',
+        'montant',
         'partMs',
         'partBeneficiaire',
     ];

@@ -3,7 +3,46 @@
 @section('title', 'Impression Bon de Pharmacie')
 
 @section('css')
+    <style>
+        .signature-section {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 2rem;
+            margin-top: 3rem;
+        }
 
+        .signature-box {
+            border: 1px dashed #9ca3af;
+            border-radius: 6px;
+            padding: 2rem;
+            text-align: center;
+            background: #fafafa;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .signature-title {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 1rem;
+        }
+
+        .signature-placeholder {
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .president-signature {
+            background: #f0f9ff;
+            border-color: #0ea5e9;
+        }
+
+        .president-info {
+            color: #0369a1;
+            font-weight: 600;
+        }
+    </style>
 @endsection
 
 @section('contenu')
@@ -87,6 +126,7 @@
                             </div>
                             <div class="col-6 text-end">
                                 <p class="h3">{{ $document->user->nom_complet ?? 'N/A' }}</p>
+                                <p class="h3">{{ $document->code_beneficiaire ?? 'N/A' }}</p>
                                 <address>
                                     {{ $document->structureSanitaire->typeStructure }}<br />
                                     {{ $document->structureSanitaire->nomStructure }}<br />
@@ -129,6 +169,27 @@
 
                         <div>
                             <p class="h3">Part du beneficiaire : {{ $document->part_mutuelle }} FCFA</p>
+                        </div>
+
+                        <div class="signature-section">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="signature-title">Signature du Bénéficiaire</div>
+                                    <div class="signature-box">
+                                        <div class="signature-placeholder">
+                                            Signature et date
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="signature-title">Signature du Président CMU</div>
+                                    <div class="signature-box president-signature">
+                                        <div class="president-info">Dr. [Nom du Président]</div>
+                                        <div class="signature-placeholder">Président de la CMU</div>
+                                        <div class="signature-placeholder">{{ now()->format('d/m/Y') }}</div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <p class="text-secondary text-center mt-5">Norme de sécurité : Présentation de la carte CMU

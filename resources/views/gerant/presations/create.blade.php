@@ -33,6 +33,32 @@
             animation: slideIn 0.3s ease-out;
         }
     </style>
+    <style>
+        .dynamic-field-item {
+            transition: all 0.3s ease;
+        }
+
+        .dynamic-field-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dynamic-field-item {
+            animation: fadeIn 0.3s ease-out;
+        }
+    </style>
 @endsection
 
 

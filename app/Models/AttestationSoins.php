@@ -15,7 +15,7 @@ class AttestationSoins extends Model
     protected $fillable = [
         'document_id',
         'naturePrestation',
-        'montants',
+        'montant',
         'partMs',
         'partBeneficiaire',
     ];

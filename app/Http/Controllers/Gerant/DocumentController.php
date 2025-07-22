@@ -51,6 +51,11 @@ class DocumentController extends Controller
         return view($view, compact('document'));
     }
 
+    public function rapports()
+    {
+        return view('gerant.rapport.index');
+    }
+
 
 
 

@@ -2,7 +2,6 @@
 
 namespace App\Livewire;
 
-
 use App\Models\AttestationSoins;
 use App\Models\Beneficiaire;
 use App\Models\BonDePharmacie;
@@ -12,7 +11,7 @@ use Livewire\Component;
 use App\Models\Document;
 use App\Models\User;
 use App\Enums\Prestations\TypeDocument;
-
+use Livewire\Attributes\On;
 
 class DocumentForm extends Component
 {
@@ -43,21 +42,31 @@ class DocumentForm extends Component
     public $structures = [];
     public $beneficiaireFound = false;
 
-    protected $rules = [
-        'document.code_beneficiaire' => 'required',
-        'document.typeDocument' => 'required',
-        'structureSanitaire.typeStructure' => 'required',
-        'structureSanitaire.nomStructure' => 'required',
-        'structureSanitaire.adresse' => 'required',
-        'dynamicFields.*.medicament' => 'required_if:document.typeDocument,' . TypeDocument::BON_DE_PHARMACIE->value,
-        'dynamicFields.*.unite' => 'required_if:document.typeDocument,' . TypeDocument::BON_DE_PHARMACIE->value,
-        'dynamicFields.*.montant' => 'required_if:document.typeDocument,' . TypeDocument::BON_DE_PHARMACIE->value . '|numeric',
-        'dynamicFields.*.naturePrestation' => 'required_if:document.typeDocument,' . TypeDocument::ATTESTATION_DE_SOINS->value,
-        'dynamicFields.*.montants' => 'required_if:document.typeDocument,' . TypeDocument::ATTESTATION_DE_SOINS->value . ',' . TypeDocument::LETTRE_DE_GARANTIE->value . '|numeric',
-        'dynamicFields.*.acte_service_garantie' => 'required_if:document.typeDocument,' . TypeDocument::LETTRE_DE_GARANTIE->value,
-    ];
+    protected function rules()
+    {
+        $rules = [
+            'document.code_beneficiaire' => 'required',
+            'document.typeDocument' => 'required',
+            'structureSanitaire.typeStructure' => 'required',
+            'structureSanitaire.nomStructure' => 'required',
+            'structureSanitaire.adresse' => 'required',
+        ];
 
+        // Règles dynamiques selon le type de document
+        if ($this->document['typeDocument'] === TypeDocument::BON_DE_PHARMACIE->value) {
+            $rules['dynamicFields.*.medicament'] = 'required';
+            $rules['dynamicFields.*.unite'] = 'required';
+            $rules['dynamicFields.*.montant'] = 'required|numeric|min:0';
+        } elseif ($this->document['typeDocument'] === TypeDocument::ATTESTATION_DE_SOINS->value) {
+            $rules['dynamicFields.*.naturePrestation'] = 'required';
+            $rules['dynamicFields.*.montant'] = 'required|numeric|min:0';
+        } elseif ($this->document['typeDocument'] === TypeDocument::LETTRE_DE_GARANTIE->value) {
+            $rules['dynamicFields.*.acte_service_garantie'] = 'required';
+            $rules['dynamicFields.*.montant'] = 'required|numeric|min:0';
+        }
 
+        return $rules;
+    }
 
     public function mount()
     {
@@ -74,7 +83,7 @@ class DocumentForm extends Component
         }
     }
 
-    // Méthode spécifique pour écouter les changements du type de document
+    // Méthode pour écouter les changements du type de document
     public function updatedDocumentTypeDocument()
     {
         $this->resetDynamicFields();
@@ -83,8 +92,8 @@ class DocumentForm extends Component
             $this->addField();
         }
 
-        // Forcer le re-render du composant
-        $this->render();
+        // Dispatch un événement pour forcer le re-rendering
+        $this->dispatch('document-type-changed', $this->document['typeDocument']);
     }
 
     public function searchBeneficiaire()
@@ -118,38 +127,37 @@ class DocumentForm extends Component
 
     public function addField()
     {
-        $defaultField = [];
-        switch ($this->document['typeDocument']) {
-            case TypeDocument::BON_DE_PHARMACIE->value:
-                $defaultField = [
-                    'medicament' => '',
-                    'unite' => '',
-                    'montant' => '',
-                ];
-                break;
-            case TypeDocument::ATTESTATION_DE_SOINS->value:
-                $defaultField = [
-                    'naturePrestation' => '',
-                    'montant' => '',
-                    'partMs' => '',
-                    'partBeneficiaire' => ''
-                ];
-                break;
-            case TypeDocument::LETTRE_DE_GARANTIE->value:
-                $defaultField = [
-                    'acte_service_garantie' => '',
-                    'date_garantie' => '',
-                    'montant' => '',
-                    'partMs' => '',
-                    'partBeneficiaire' => ''
-                ];
-                break;
-        }
+        $defaultField = $this->getDefaultFieldStructure();
+
         if (!empty($defaultField)) {
             $this->dynamicFields[] = $defaultField;
         }
     }
 
+    private function getDefaultFieldStructure()
+    {
+        return match ($this->document['typeDocument']) {
+            TypeDocument::BON_DE_PHARMACIE->value => [
+                'medicament' => '',
+                'unite' => '',
+                'montant' => '',
+            ],
+            TypeDocument::ATTESTATION_DE_SOINS->value => [
+                'naturePrestation' => '',
+                'montant' => '',
+                'partMs' => '',
+                'partBeneficiaire' => '',
+            ],
+            TypeDocument::LETTRE_DE_GARANTIE->value => [
+                'acte_service_garantie' => '',
+                'date_garantie' => '',
+                'montant' => '',
+                'partMs' => '',
+                'partBeneficiaire' => '',
+            ],
+            default => [],
+        };
+    }
 
     public function removeField($index)
     {
@@ -166,37 +174,46 @@ class DocumentForm extends Component
             return;
         }
 
-        // Créer d'abord la structure sanitaire
-        $structure = StructuresSanitaire::create($this->structureSanitaire);
+        try {
+            // Créer d'abord la structure sanitaire
+            $structure = StructuresSanitaire::create($this->structureSanitaire);
 
-        // Préparer les données du document avec les IDs récupérés
-        $documentData = array_merge($this->document, [
-            'structure_sanitaire_id' => $structure->id,
-            'user_id' => $this->beneficiaireInfo['user_id'],
-            'carnet_id' => $this->beneficiaireInfo['carnet_id'],
-        ]);
+            // Préparer les données du document avec les IDs récupérés
+            $documentData = array_merge($this->document, [
+                'structure_sanitaire_id' => $structure->id,
+                'user_id' => $this->beneficiaireInfo['user_id'],
+                'carnet_id' => $this->beneficiaireInfo['carnet_id'],
+            ]);
 
-        // Créer le document
-        $document = Document::create($documentData);
+            // Créer le document
+            $document = Document::create($documentData);
 
-        // Créer les champs dynamiques selon le type
-        foreach ($this->dynamicFields as $field) {
-            $field['document_id'] = $document->id;
+            // Créer les champs dynamiques selon le type
+            $this->createDynamicFields($document->id);
 
-            switch ($this->document['typeDocument']) {
-                case TypeDocument::BON_DE_PHARMACIE->value: // Correction: était 'bon_pharmacies'
-                    BonDePharmacie::create($field);
-                    break;
-                case TypeDocument::ATTESTATION_DE_SOINS->value:
-                    AttestationSoins::create($field);
-                    break;
-                case TypeDocument::LETTRE_DE_GARANTIE->value:
-                    LettreDeGarantie::create($field);
-                    break;
-            }
+            session()->flash('success', 'Document créé avec succès!');
+            $this->resetForm();
+        } catch (\Exception $e) {
+            session()->flash('error', 'Erreur lors de la création du document: ' . $e->getMessage());
         }
+    }
 
-        session()->flash('success', 'Document créé avec succès!');
+    private function createDynamicFields($documentId)
+    {
+        foreach ($this->dynamicFields as $field) {
+            $field['document_id'] = $documentId;
+
+            match ($this->document['typeDocument']) {
+                TypeDocument::BON_DE_PHARMACIE->value => BonDePharmacie::create($field),
+                TypeDocument::ATTESTATION_DE_SOINS->value => AttestationSoins::create($field),
+                TypeDocument::LETTRE_DE_GARANTIE->value => LettreDeGarantie::create($field),
+                default => null,
+            };
+        }
+    }
+
+    private function resetForm()
+    {
         $this->reset(['document', 'structureSanitaire', 'dynamicFields', 'beneficiaireInfo']);
         $this->beneficiaireFound = false;
         $this->mount();
