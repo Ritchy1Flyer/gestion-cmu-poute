@@ -1,5 +1,7 @@
 @extends('layouts.default-dasbord')
 
+@section('title', 'Mes Bons de Pharmacies')
+
 @section('contenu')
     <div class="page-wrapper">
         <div class="page-header d-print-none">

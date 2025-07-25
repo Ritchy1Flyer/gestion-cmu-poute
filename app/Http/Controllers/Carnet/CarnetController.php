@@ -4,15 +4,9 @@ namespace App\Http\Controllers\Carnet;
 
 use App\Enums\Profil;
 use App\Http\Controllers\Controller;
-use App\Models\Adherent;
-use App\Models\AdherentPrincipal;
 use App\Models\Beneficiaire;
 use App\Models\Carnet;
-use App\Models\User;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
+
 
 class CarnetController extends Controller
 {

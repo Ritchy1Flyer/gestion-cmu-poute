@@ -118,7 +118,7 @@
                                         <p class="strong mb-1">{{ $item->naturePrestation }}</p>
                                         <div class="text-secondary"></div>
                                     </td>
-                                    <td class="text-center">{{ $item->montants }}</td>
+                                    <td class="text-center">{{ $item->montant }}</td>
                                     <td class="text-end">{{ $item->partMs }}</td>
                                     <td class="text-end">{{ $item->partBeneficiaire }}</td>
                                 </tr>

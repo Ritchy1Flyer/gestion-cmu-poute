@@ -119,7 +119,7 @@
                                         <p class="strong mb-1">{{ $item->acte_service_garantie }}</p>
                                         <div class="text-secondary"></div>
                                     </td>
-                                    <td class="text-center">{{ $item->montants }}</td>
+                                    <td class="text-center">{{ $item->montant }}</td>
                                     <td class="text-end">{{ $item->partMs }}</td>
                                     <td class="text-end">{{ $item->partBeneficiaire }}</td>
                                     <td class="text-end">{{ $item->date_garantie->format('d/m/Y') }}</td>

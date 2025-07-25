@@ -115,36 +115,45 @@
                                                             d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
                                                     </svg>
                                                 </span>
-                                                <div class="flex-fill">
-                                                    <div class="font-weight-medium">{{ $document->typeDocument }}</div>
+                                                <div class="flex-fill ">
+                                                    <div class="font-weight-medium fw-bold">{{ $document->typeDocument }}
+                                                    </div>
                                                     @if ($document->niveauPrestation)
-                                                        <div class="text-muted">{{ $document->niveauPrestation }}</div>
+                                                        <div class="text-muted fw-bold">{{ $document->niveauPrestation }}
+                                                        </div>
                                                     @endif
                                                 </div>
                                             </div>
                                         </td>
                                         <td>
                                             @if ($document->structureSanitaire)
-                                                <div>{{ $document->structureSanitaire->nom }}</div>
-                                                <div class="text-muted">{{ $document->structureSanitaire->ville }}</div>
+                                                <div class="fw-bold">{{ $document->structureSanitaire->nomStructure }}</div>
+                                                <div class="text-muted fw-bold">{{ $document->structureSanitaire->adresse }}
+                                                </div>
+                                                <div class="text-primary small fw-bold">
+                                                    {{ $document->structureSanitaire->typeStructure ?? 'Type non spécifié' }}
+                                                </div>
                                             @else
                                                 <span class="text-muted">Non spécifiée</span>
                                             @endif
                                         </td>
+
                                         <td>
-                                            <div>{{ $document->date_emission->format('d/m/Y') }}</div>
-                                            <div class="text-muted">{{ $document->date_emission->format('H:i') }}</div>
+                                            <div class=" fw-bold">{{ $document->date_emission->format('d/m/Y') }}</div>
+                                            <div class="text-muted fw-bold">{{ $document->date_emission->format('H:i') }}
+                                            </div>
                                         </td>
                                         <td>
                                             @if ($document->date_expiration)
                                                 <div
-                                                    class="{{ $document->date_expiration->isPast() ? 'text-danger' : '' }}">
+                                                    class="{{ $document->date_expiration->isPast() ? 'text-danger' : '' }} fw-bold">
                                                     {{ $document->date_expiration->format('d/m/Y') }}
                                                 </div>
-                                                <div class="text-muted">{{ $document->date_expiration->format('H:i') }}
+                                                <div class="text-muted fw-bold">
+                                                    {{ $document->date_expiration->format('H:i') }}
                                                 </div>
                                             @else
-                                                <span class="text-muted">Pas d'expiration</span>
+                                                <span class="text-muted fw-bold">Pas d'expiration</span>
                                             @endif
                                         </td>
                                         <td>
@@ -177,10 +186,10 @@
                                         <td colspan="6" class="text-center py-4">
                                             <div class="empty">
                                                 <div class="empty-img">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-lg text-muted"
-                                                        width="24" height="24" viewBox="0 0 24 24"
-                                                        stroke-width="2" stroke="currentColor" fill="none"
-                                                        stroke-linecap="round" stroke-linejoin="round">
+                                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                                        class="icon icon-lg text-muted" width="24" height="24"
+                                                        viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+                                                        fill="none" stroke-linecap="round" stroke-linejoin="round">
                                                         <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                                                         <path d="M14 3v4a1 1 0 0 0 1 1h4" />
                                                         <path

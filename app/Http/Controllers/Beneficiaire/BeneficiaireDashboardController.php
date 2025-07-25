@@ -193,4 +193,9 @@ class BeneficiaireDashboardController extends Controller
             'date_expiration' => $carnet->date_expiration,
         ];
     }
+
+    public function info_cmu()
+    {
+        return view('beneficiaire.sensibilisation-cmu');
+    }
 }

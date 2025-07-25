@@ -1,6 +1,5 @@
 <div class="page-wrapper">
     <!-- Header avec filtres -->
-    <!-- Header avec filtres -->
     <div class="page-header d-print-none">
         <div class="container-xl">
             <div class="row g-2 align-items-center">
@@ -18,6 +17,34 @@
                 </div>
                 <div class="col-auto ms-auto d-print-none">
                     <div class="btn-list">
+                        <!-- Bouton Import -->
+                        <div class="dropdown">
+                            <button class="btn btn-info dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
+                                    viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
+                                    <polyline points="7,11 12,16 17,11" />
+                                    <line x1="12" y1="4" x2="12" y2="16" />
+                                </svg>
+                                Import
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                        data-bs-target="#importModal">Importer des données</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="#"
+                                        wire:click="downloadTemplate('adherents')">Télécharger template adhérents</a>
+                                </li>
+                                <li><a class="dropdown-item" href="#"
+                                        wire:click="downloadTemplate('beneficiaires')">Télécharger template
+                                        bénéficiaires</a></li>
+                            </ul>
+                        </div>
+
                         <button wire:click="exportPDF" class="btn btn-primary">
                             <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
                                 viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
@@ -44,6 +71,90 @@
         </div>
     </div>
 
+    <!-- Messages de notification -->
+    @if (session()->has('success'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24" height="24"
+                viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M5 12l5 5l10 -10" />
+            </svg>
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
+
+    @if (session()->has('error'))
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24" height="24"
+                viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <circle cx="12" cy="12" r="9" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            {{ session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
+
+    <!-- Modal d'import -->
+    <div class="modal fade" id="importModal" tabindex="-1" aria-labelledby="importModalLabel" aria-hidden="true"
+        wire:ignore.self>
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="importModalLabel">Importer des données</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form wire:submit.prevent="importData">
+                        <div class="mb-3">
+                            <label for="importType" class="form-label">Type de données à importer</label>
+                            <select wire:model="importType" class="form-select" id="importType">
+                                <option value="adherents">Adhérents</option>
+                                <option value="beneficiaires">Bénéficiaires</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="importFile" class="form-label">Fichier Excel/CSV</label>
+                            <input wire:model="importFile" type="file" class="form-control" id="importFile"
+                                accept=".xlsx,.xls,.csv">
+                            @error('importFile')
+                                <div class="text-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="alert alert-info">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24"
+                                height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+                                fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <circle cx="12" cy="12" r="9" />
+                                <line x1="12" y1="8" x2="12" y2="12" />
+                                <line x1="12" y1="16" x2="12.01" y2="16" />
+                            </svg>
+                            <strong>Important :</strong> Assurez-vous que votre fichier respecte le format du template.
+                            Vous pouvez télécharger le template approprié depuis le menu déroulant "Import".
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" wire:click="importData" class="btn btn-primary">
+                        <span wire:loading wire:target="importData" class="spinner-border spinner-border-sm me-2"
+                            role="status"></span>
+                        Importer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reste du contenu existant... -->
     <!-- Filtres -->
     <div class="page-body">
         <div class="container-xl">
@@ -86,6 +197,7 @@
                 </div>
             </div>
 
+            <!-- Le reste du contenu reste identique... -->
             <!-- Statistiques principales -->
             <div class="row row-deck row-cards mb-4">
                 <div class="col-sm-6 col-lg-3">
@@ -436,10 +548,9 @@
 
                 // Graphique prestations par type
                 const prestationsData = @json($prestationsParType);
-                console.log('Prestations data:', prestationsData); // Pour debug
+                console.log('Prestations data:', prestationsData);
 
                 if (prestationsData.length > 0) {
-                    // Nettoyer le conteneur avant de créer le nouveau graphique
                     const prestationsContainer = document.querySelector("#chart-prestations");
                     if (prestationsContainer) {
                         prestationsContainer.innerHTML = '';
@@ -526,7 +637,6 @@
                         prestationsChart.render();
                     }
                 } else {
-                    // Afficher un message si pas de données
                     const prestationsContainer = document.querySelector("#chart-prestations");
                     if (prestationsContainer) {
                         prestationsContainer.innerHTML =

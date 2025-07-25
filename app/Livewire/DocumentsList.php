@@ -445,25 +445,25 @@ class DocumentsList extends Component
             $query->where(function ($q) {
                 if ($this->montantMin) {
                     $q->whereHas('attestations', function ($subQ) {
-                        $subQ->where('montants', '>=', $this->montantMin);
+                        $subQ->where('montant', '>=', $this->montantMin);
                     })
                         ->orWhereHas('bonPharmacies', function ($subQ) {
                             $subQ->where('montant', '>=', $this->montantMin);
                         })
                         ->orWhereHas('lettre_garantie', function ($subQ) {
-                            $subQ->where('montants', '>=', $this->montantMin);
+                            $subQ->where('montant', '>=', $this->montantMin);
                         });
                 }
 
                 if ($this->montantMax) {
                     $q->whereHas('attestations', function ($subQ) {
-                        $subQ->where('montants', '<=', $this->montantMax);
+                        $subQ->where('montant', '<=', $this->montantMax);
                     })
                         ->orWhereHas('bonPharmacies', function ($subQ) {
                             $subQ->where('montant', '<=', $this->montantMax);
                         })
                         ->orWhereHas('lettre_garantie', function ($subQ) {
-                            $subQ->where('montants', '<=', $this->montantMax);
+                            $subQ->where('montant', '<=', $this->montantMax);
                         });
                 }
             });

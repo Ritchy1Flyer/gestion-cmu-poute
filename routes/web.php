@@ -39,6 +39,7 @@ Route::delete('/cotisations/{cotisation}', [CotisationController::class, 'destro
 //..........................................................................................................
 //**************Beneficiare*********************///
 Route::get('/accueil-beneficiaire', [BeneficiaireDashboardController::class, 'index'])->name('accueil.beneficiaire');
+Route::get('/infos-cmu', [BeneficiaireDashboardController::class, 'info_cmu'])->name('info_cmu.beneficiaire');
 
 // Ajoutez ces routes pour les beneficiaires
 //Route::middleware(['auth'])->group(function () {

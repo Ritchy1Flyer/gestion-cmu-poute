@@ -3,22 +3,33 @@
 namespace App\Livewire;
 
 use Livewire\Component;
+use Livewire\WithFileUploads;
 use App\Models\Adherent;
 use App\Models\Beneficiaire;
-use App\Models\Document;
 use App\Models\AttestationSoins;
 use App\Models\BonDePharmacie;
 use App\Models\LettreDeGarantie;
 use App\Models\Cotisation;
+use App\Exports\ReportsExport;
+use App\Imports\AdherentsImport;
+use App\Imports\BeneficiairesImport;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class ReportsManager extends Component
 {
+    use WithFileUploads;
+
     public $dateDebut;
     public $dateFin;
     public $typeRapport = 'general';
     public $periodePredefinie = '';
+
+    // Upload files
+    public $importFile;
+    public $importType = 'adherents';
 
     // Statistiques
     public $totalAdherents = 0;
@@ -256,14 +267,121 @@ class ReportsManager extends Component
 
     public function exportPDF()
     {
-        // Logique d'export PDF
-        session()->flash('success', 'Export PDF en cours de développement');
+        try {
+            $data = [
+                'totalAdherents' => $this->totalAdherents,
+                'totalBeneficiaires' => $this->totalBeneficiaires,
+                'totalPrestations' => $this->totalPrestations,
+                'montantTotalPrestations' => $this->montantTotalPrestations,
+                'evolutionAdherents' => $this->evolutionAdherents,
+                'evolutionBeneficiaires' => $this->evolutionBeneficiaires,
+                'prestationsParType' => $this->prestationsParType,
+                'cotisationsStats' => $this->cotisationsStats,
+                'topStructures' => $this->topStructures,
+            ];
+
+            $pdf = Pdf::loadView('gerant.rapport.rapport-mutuelle', [
+                'data' => $data,
+                'dateDebut' => $this->dateDebut,
+                'dateFin' => $this->dateFin
+            ]);
+
+            $filename = 'rapport-mutuelle-' . $this->dateDebut . '-' . $this->dateFin . '.pdf';
+
+            return response()->streamDownload(function () use ($pdf) {
+                echo $pdf->output();
+            }, $filename);
+        } catch (\Exception $e) {
+            session()->flash('error', 'Erreur lors de la génération du PDF: ' . $e->getMessage());
+        }
     }
+
 
     public function exportExcel()
     {
-        // Logique d'export Excel
-        session()->flash('success', 'Export Excel en cours de développement');
+        try {
+            $data = [
+                'totalAdherents' => $this->totalAdherents,
+                'totalBeneficiaires' => $this->totalBeneficiaires,
+                'totalPrestations' => $this->totalPrestations,
+                'montantTotalPrestations' => $this->montantTotalPrestations,
+                'evolutionAdherents' => $this->evolutionAdherents,
+                'evolutionBeneficiaires' => $this->evolutionBeneficiaires,
+                'prestationsParType' => $this->prestationsParType,
+                'cotisationsStats' => $this->cotisationsStats,
+                'topStructures' => $this->topStructures,
+            ];
+
+            $filename = 'rapport-mutuelle-' . $this->dateDebut . '-' . $this->dateFin . '.xlsx';
+
+            // Utiliser l'export simple pour éviter les erreurs de compatibilité
+            return Excel::download(new \App\Exports\SimpleReportsExport($data, $this->dateDebut, $this->dateFin), $filename);
+        } catch (\Exception $e) {
+            session()->flash('error', 'Erreur lors de la génération du fichier Excel: ' . $e->getMessage());
+            \Log::error('Export Excel Error: ' . $e->getMessage());
+        }
+    }
+
+    public function importData()
+    {
+        $this->validate([
+            'importFile' => 'required|file|mimes:xlsx,xls,csv|max:10240', // 10MB max
+            'importType' => 'required|in:adherents,beneficiaires'
+        ]);
+
+        try {
+            DB::beginTransaction();
+
+            if ($this->importType === 'adherents') {
+                Excel::import(new AdherentsImport, $this->importFile->path());
+                $message = 'Adhérents importés avec succès!';
+            } else {
+                Excel::import(new BeneficiairesImport, $this->importFile->path());
+                $message = 'Bénéficiaires importés avec succès!';
+            }
+
+            DB::commit();
+
+            // Recharger les données
+            $this->loadData();
+
+            session()->flash('success', $message);
+            $this->importFile = null;
+        } catch (\Exception $e) {
+            DB::rollBack();
+            session()->flash('error', 'Erreur lors de l\'importation: ' . $e->getMessage());
+        }
+    }
+
+    public function downloadTemplate($type)
+    {
+        if ($type === 'adherents') {
+            $headers = [
+                ['nom', 'prenom', 'email', 'date_naissance', 'date_entree', 'num_cni', 'lieu_naissance', 'telephone', 'adresse'],
+                ['Doe', 'John', 'john.doe@example.com', '1990-01-01', '2024-01-01', '123456789', 'Dakar', '771234567', '123 Rue Example']
+            ];
+            $filename = 'template-adherents.xlsx';
+        } else {
+            $headers = [
+                ['nom', 'prenom', 'email', 'date_naissance', 'date_entree', 'numero_carnet', 'code_beneficiaire', 'lieu_naissance', 'telephone', 'adresse'],
+                ['Doe', 'Jane', 'jane.doe@example.com', '1995-01-01', '2024-01-01', 'CARNET001', 'BEN001', 'Dakar', '771234568', '456 Rue Example']
+            ];
+            $filename = 'template-beneficiaires.xlsx';
+        }
+
+        return Excel::download(new class($headers) implements \Maatwebsite\Excel\Concerns\FromArray {
+            private $data;
+
+            public function __construct($data)
+            {
+                $this->data = $data;
+            }
+
+            public function array(): array
+            {
+                return $this->data;
+            }
+        }, $filename);
     }
 
     public function render()

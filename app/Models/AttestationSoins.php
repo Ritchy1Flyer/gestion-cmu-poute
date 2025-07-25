@@ -40,11 +40,11 @@ class AttestationSoins extends Model
      */
     public function getMontantBeneficiaireAttribute(): float
     {
-        return $this->montants * ($this->partBeneficiaire / 100);
+        return $this->montant * ($this->partBeneficiaire / 100);
     }
 
     public function getMontantMsAttribute(): float
     {
-        return $this->montants * ($this->partMs / 100);
+        return $this->montant * ($this->partMs / 100);
     }
 }
