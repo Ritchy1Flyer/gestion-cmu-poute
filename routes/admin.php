@@ -7,7 +7,7 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Password;
 
-Route::name('admin.')->group(function () {
+Route::middleware(['auth', 'admin'])->name('admin.')->group(function () {
     Route::get('/accueil', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::resource('users', UserController::class);
     Route::patch('users/{user}/verify', [UserController::class, 'verify'])->name('users.verify');

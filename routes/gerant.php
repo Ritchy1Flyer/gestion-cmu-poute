@@ -10,7 +10,7 @@ use App\Http\Controllers\Gerant\GerantPharmacyRequestController;
 use App\Http\Controllers\Paiement\CotisationController;
 use Illuminate\Support\Facades\Route;
 
-Route::name('gerant.')->group(function () {
+Route::middleware(['auth'])->name('gerant.')->group(function () {
 
     Route::get('/dashboard', [GerantDashboardController::class, 'index'])->name('dashboard');
     Route::get('/notifications', [GerantDashboardController::class, 'getNotifications'])->name('notifications');
@@ -52,7 +52,7 @@ Route::name('gerant.')->group(function () {
     Route::get('/rapports', [DocumentController::class, 'rapports'])->name('rapport.index');
 });
 
-Route::prefix('carnets')->name('carnet.')->group(function () {
+Route::middleware(['auth'])->prefix('carnets')->name('carnet.')->group(function () {
     // Routes CRUD principales
     Route::get('/', [CarnetController::class, 'index'])->name('index');
     Route::get('/{id}', [CarnetController::class, 'show'])->name('show');

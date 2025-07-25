@@ -20,11 +20,11 @@ Route::post('/login', [AuthController::class, 'login'])->name('login');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Profil utilisateur
-Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
-Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-Route::patch('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
-
-Route::get('dashdoard', [DashboardController::class, 'index'])->name('dashboard');
+Route::middleware(['auth'])->group(function () {
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::patch('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+});
 
 // Mot de passe oublié - Utiliser notre contrôleur personnalisé
 Route::get('forgot-password', [ForgotPasswordController::class, 'showLinkRequestForm'])
@@ -32,25 +32,24 @@ Route::get('forgot-password', [ForgotPasswordController::class, 'showLinkRequest
 Route::post('forgot-password', [ForgotPasswordController::class, 'sendResetLinkEmail'])
     ->name('password.email');
 
-
-// Route de suppression de cotisation
-Route::delete('/cotisations/{cotisation}', [CotisationController::class, 'destroy'])->name('cotisations.destroy');
+Route::get('dashdoard', [DashboardController::class, 'index'])->name('dashboard');
 
 //..........................................................................................................
 //**************Beneficiare*********************///
-Route::get('/accueil-beneficiaire', [BeneficiaireDashboardController::class, 'index'])->name('accueil.beneficiaire');
-Route::get('/infos-cmu', [BeneficiaireDashboardController::class, 'info_cmu'])->name('info_cmu.beneficiaire');
-
+Route::middleware(['auth'])->group(function () {
+    Route::get('/accueil-beneficiaire', [BeneficiaireDashboardController::class, 'index'])->name('accueil.beneficiaire');
+    Route::get('/infos-cmu', [BeneficiaireDashboardController::class, 'info_cmu'])->name('info_cmu.beneficiaire');
+});
 // Ajoutez ces routes pour les beneficiaires
-//Route::middleware(['auth'])->group(function () {
-Route::prefix('mes-demandes-pharmacie')->name('pharmacy-requests-users.')->group(function () {
+
+Route::middleware(['auth'])->prefix('mes-demandes-pharmacie')->name('pharmacy-requests-users.')->group(function () {
     Route::get('/', [BeneficiairePharmacieController::class, 'index'])->name('index');
     Route::get('/nouvelle', [BeneficiairePharmacieController::class, 'create'])->name('create');
     Route::get('/{pharmacyRequest}', [BeneficiairePharmacieController::class, 'show'])->name('show');
 });
 //});
 // Ajoutez ces routes pour les beneficiaires
-Route::prefix('documents')->name('documents.')->group(function () {
+Route::middleware(['auth',])->prefix('documents')->name('documents.')->group(function () {
     Route::get('/', [BeneficiaireDocumentController::class, 'index'])->name('index');
     Route::get('/{document}', [BeneficiaireDocumentController::class, 'show'])->name('show');
 });

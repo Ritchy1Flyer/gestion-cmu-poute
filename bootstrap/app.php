@@ -3,7 +3,8 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
-use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\IsAdmin;
+use App\Http\Middleware\IsGerant;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -13,7 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
-            'admin' => AdminMiddleware::class,
+            'admin' =>  App\Http\Middleware\IsAdmin::class,
+            'gerant' => App\Http\Middleware\Gerant::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
