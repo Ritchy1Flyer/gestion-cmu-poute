@@ -315,10 +315,10 @@ class CarnetManager extends Component
                             });
                     })->orWhere(function (Builder $subQ) {
                         // Carnet Élève actif: >= 1 bénéficiaire
-                        $subQ->where('type_carnet', CarnetType::ELEVE)
+                        $subQ->where('type_carnet', CarnetType::FAMILIAL)
                             ->whereHas('beneficiaires', function (Builder $bQ) {
                                 $bQ->select(DB::raw('count(*)'))
-                                    ->havingRaw('count(*) >= 1');
+                                    ->havingRaw('count(*) >= 3');
                             });
                     });
                 } elseif ($statusToFilter === 'inactif') {
@@ -331,15 +331,15 @@ class CarnetManager extends Component
                             });
                     })->orWhere(function (Builder $subQ) {
                         // Carnet Élève inactif: < 1 bénéficiaire (0 bénéficiaires)
-                        $subQ->where('type_carnet', CarnetType::ELEVE)
+                        $subQ->where('type_carnet', CarnetType::FAMILIAL)
                             ->whereDoesntHave('beneficiaires', function (Builder $bQ) {
                                 $bQ->select(DB::raw('count(*)'))
-                                    ->havingRaw('count(*) >= 1');
+                                    ->havingRaw('count(*) >= 3');
                             });
                     });
                 } elseif ($statusToFilter === 'inconnu') {
                     // Carnets dont le type n'est pas géré par la logique 'actif'/'inactif'
-                    $q->whereNotIn('type_carnet', [CarnetType::FAMILIAL, CarnetType::ELEVE]);
+                    $q->whereNotIn('type_carnet', [CarnetType::FAMILIAL, CarnetType::FAMILIAL]);
                 }
             });
         }

@@ -42,7 +42,8 @@ Route::name('gerant.')->group(function () {
     Route::post('/document', [DocumentController::class, 'store'])->name('document.store');
     Route::get('prestaions/',  [DocumentController::class, 'index'])->name('prestation.index');
     Route::get('prestaions/create',  [DocumentController::class, 'create'])->name('prestation.create');
-    Route::get('prestaions/edit',  [DocumentController::class, 'edit'])->name('prestation.edit');
+    Route::get('/documents/{document}/edit',  [DocumentController::class, 'edit'])->name('prestation.edit');
+
 
 
     //*****************Documents*********************** */

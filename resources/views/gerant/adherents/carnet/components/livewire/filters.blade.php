@@ -19,7 +19,7 @@
                 <div class="card-body">
                     <div class="row g-3">
                         <!-- Statut du carnet -->
-                        <div class="col-md-3">
+                        <div class="col-md-4">
                             <label class="form-label">Statut</label>
                             <select class="form-select" wire:model.live="filterStatus">
                                 <option value="">Tous les statuts</option>
@@ -29,7 +29,7 @@
                         </div>
 
                         <!-- Nombre de bénéficiaires -->
-                        <div class="col-md-3">
+                        <div class="col-md-4">
                             <label class="form-label">Nombre de bénéficiaires</label>
                             <select class="form-select" wire:model.live="filterBeneficiaires">
                                 <option value="">Tous</option>
@@ -40,16 +40,16 @@
                         </div>
 
                         <!-- Date de création -->
-                        <div class="col-md-3">
+                        <div class="col-md-4">
                             <label class="form-label">Créé depuis</label>
                             <input type="date" class="form-control" wire:model.live="filterDateFrom">
                         </div>
 
-                        <!-- Date d'expiration -->
+                        {{-- <!-- Date d'expiration -->
                         <div class="col-md-3">
                             <label class="form-label">Expire avant</label>
                             <input type="date" class="form-control" wire:model.live="filterDateTo">
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
             </div>

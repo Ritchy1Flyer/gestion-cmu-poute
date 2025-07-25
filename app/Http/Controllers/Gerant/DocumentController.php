@@ -26,10 +26,13 @@ class DocumentController extends Controller
         return view('gerant.presations.create');
     }
 
-    public function edit()
+    public function edit(Document $document)
     {
-        return view('gerant.presations.edit');
+        return view('gerant.presations.edit', compact('document'));
     }
+
+
+
 
     public function show(Document $document)
     {

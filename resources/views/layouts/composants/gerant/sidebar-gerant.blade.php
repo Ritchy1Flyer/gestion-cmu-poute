@@ -494,7 +494,7 @@
                     </div>
 
                 </li> --}}
-
+                {{-- 
                 <li class="nav-item dropdown {{ request()->routeIs('') ? 'active' : '' }}">
                     <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"
                         data-bs-auto-close="false" role="button" aria-expanded="false">
@@ -539,7 +539,7 @@
 
                     </div>
 
-                </li>
+                </li> --}}
             </ul>
             <!-- END NAVBAR MENU -->
         </div>

@@ -6,8 +6,8 @@ enum CarnetType: string
 {
     // case INDIVIDUEL = 'individuel';
     case FAMILIAL = 'familial';
-        // case ENTREPRISE = 'entreprise';
-    case ELEVE = 'eleve';
+    // case ENTREPRISE = 'entreprise';
+    // case ELEVE = 'eleve';
 
     public function label(): string
     {
@@ -15,7 +15,7 @@ enum CarnetType: string
             // self::INDIVIDUEL => 'Carnet Individuel',
             self::FAMILIAL => 'Carnet Familial',
             // self::ENTREPRISE => 'Carnet Entreprise',
-            self::ELEVE => 'Carnet Étudiant',
+            // self::ELEVE => 'Carnet Étudiant',
         };
     }
 
@@ -25,7 +25,7 @@ enum CarnetType: string
             // self::INDIVIDUEL => 'Carnet pour une personne seule',
             self::FAMILIAL => 'Carnet pour une famille (jusqu\'à 18 personnes)',
             // self::ENTREPRISE => 'Carnet pour les employés d\'une entreprise',
-            self::ELEVE => 'Carnet à tarif réduit pour les étudiants',
+            // self::ELEVE => 'Carnet à tarif réduit pour les étudiants',
         };
     }
 
@@ -35,7 +35,7 @@ enum CarnetType: string
             // self::INDIVIDUEL => 'primary',
             self::FAMILIAL => 'success',
             // self::ENTREPRISE => 'warning',
-            self::ELEVE => 'info',
+            // self::ELEVE => 'info',
         };
     }
 }

@@ -349,7 +349,7 @@
                             </div>
 
                             <!-- Filtre par créateur -->
-                            <div class="col-md-3">
+                            {{-- <div class="col-md-3">
                                 <label class="form-label">Créé par</label>
                                 <select class="form-select" wire:model.live="createdByFilter">
                                     <option value="">Tous</option>
@@ -358,7 +358,7 @@
                                         </option>
                                     @endforeach
                                 </select>
-                            </div>
+                            </div> --}}
                         </div>
                     </div>
                 </div>
@@ -546,7 +546,8 @@
                                                             Actions
                                                         </button>
                                                         <div class="dropdown-menu dropdown-menu-end">
-                                                            <a class="dropdown-item" href="#"
+                                                            <a class="dropdown-item"
+                                                                href="{{ route('gerant.prestation.edit', $document->id) }}"
                                                                 wire:click="editDocument({{ $document->id }})">
                                                                 <svg xmlns="http://www.w3.org/2000/svg"
                                                                     class="icon dropdown-item-icon" width="24"
@@ -564,7 +565,7 @@
                                                                 </svg>
                                                                 Modifier
                                                             </a>
-                                                            <a class="dropdown-item"
+                                                            {{-- <a class="dropdown-item"
                                                                 href="{{ route('gerant.prestation.pdf', $document->id) }}"
                                                                 target="_blank">
                                                                 <svg xmlns="http://www.w3.org/2000/svg"
@@ -580,8 +581,8 @@
                                                                         d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
                                                                 </svg>
                                                                 Télécharger PDF
-                                                            </a>
-                                                            <div class="dropdown-divider"></div>
+                                                            </a> --}}
+                                                            {{-- <div class="dropdown-divider"></div>
                                                             <a class="dropdown-item text-danger" href="#"
                                                                 wire:click="confirmDelete({{ $document->id }})"
                                                                 wire:confirm="Êtes-vous sûr de vouloir supprimer ce document ?">
@@ -605,7 +606,7 @@
                                                                         d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
                                                                 </svg>
                                                                 Supprimer
-                                                            </a>
+                                                            </a> --}}
                                                         </div>
                                                     </div>
                                                 </div>

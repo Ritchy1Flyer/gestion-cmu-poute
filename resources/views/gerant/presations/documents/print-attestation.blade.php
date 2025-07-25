@@ -70,7 +70,7 @@
         <!-- END PAGE HEADER -->
 
         <!-- BEGIN PAGE BODY -->
-        <div class="page-body">
+        <div class="page-body  ">
             <div class="container-xl">
                 <div class="card card-lg">
                     <div class="card-body">
@@ -86,8 +86,8 @@
                             </div>
                             <div class="col-6 text-end">
                                 <p class="h3">{{ $document->user->nom_complet ?? 'N/A' }}</p>
-                                <p class="h4">{{ $document->user->code_beneficiaire ?? 'N/A' }}</p>
-                                <address>
+                                <p class="h4">{{ $document->code_beneficiaire ?? 'N/A' }}</p>
+                                <address class="h4">
                                     {{ $document->structureSanitaire->typeStructure }}<br />
                                     {{ $document->structureSanitaire->nomStructure }}<br />
                                     {{ $document->structureSanitaire->adresse }}<br />

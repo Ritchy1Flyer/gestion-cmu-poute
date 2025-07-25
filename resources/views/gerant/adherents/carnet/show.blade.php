@@ -562,9 +562,9 @@
                                         {{ $carnet->date_creation?->format('d/m/Y') ?? '15 Janvier 2024' }}</p>
                                 </div>
                                 <div class="col-sm-6">
-                                    <p class="mb-1"><strong>Validité:</strong>
-                                        {{ $carnet->date_expiration?->format('d/m/Y') ?? '31 Décembre 2024' }}</p>
-                                    <p class="mb-1"><strong>Région:</strong> {{ $carnet->region ?? 'Dakar' }}</p>
+                                    {{-- <p class="mb-1"><strong>Validité:</strong>
+                                        {{ $carnet->date_expiration?->format('d/m/Y') ?? '31 Décembre 2024' }}</p> --}}
+                                    <p class="mb-1"><strong>Région:</strong> {{ $carnet->region ?? 'Thiés' }}</p>
                                 </div>
                             </div>
                         </div>
@@ -770,26 +770,11 @@
                                                 <span class="text-muted small fw-medium">Date de naissance</span>
                                             </div>
                                             <span class="text-dark fw-medium">
-                                                {{ $carnet->adherent->date_naissance?->format('d/m/Y') ?? '15 Mars 1980' }}
+                                                {{ $carnet->adherent->user->date_naissance?->format('d/m/Y') ?? '15 Mars 1980' }}
                                             </span>
                                         </div>
 
-                                        <div class="info-item mb-3">
-                                            <div class="d-flex align-items-center mb-1">
-                                                <svg class="icon icon-sm text-muted me-2" width="16" height="16"
-                                                    viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
-                                                    fill="none">
-                                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                                    <rect x="2" y="3" width="20" height="14" rx="2" />
-                                                    <line x1="8" y1="21" x2="16" y2="21" />
-                                                    <line x1="12" y1="17" x2="12" y2="21" />
-                                                </svg>
-                                                <span class="text-muted small fw-medium">Profession</span>
-                                            </div>
-                                            <span class="text-dark fw-medium">
-                                                {{ $carnet->adherent->profession ?? 'Commerçant' }}
-                                            </span>
-                                        </div>
+
 
                                         <div class="info-item mb-3">
                                             <div class="d-flex align-items-center mb-1">
@@ -833,9 +818,9 @@
                                                 </svg>
                                                 <span class="text-muted small fw-medium">Téléphone</span>
                                             </div>
-                                            <a href="tel:{{ $carnet->adherent->telephone ?? '+221771234567' }}"
+                                            <a href="tel:{{ $carnet->adherent->user->telephone ?? '+221771234567' }}"
                                                 class="text-dark fw-medium text-decoration-none">
-                                                {{ $carnet->adherent->telephone ?? '+221 77 123 45 67' }}
+                                                {{ $carnet->adherent->user->telephone ?? '+221 77 123 45 67' }}
                                             </a>
                                         </div>
 
@@ -870,7 +855,7 @@
                                                 <span class="text-muted small fw-medium">Adresse</span>
                                             </div>
                                             <span class="text-dark fw-medium">
-                                                {{ $carnet->adherent->adresse ?? 'Parcelles Assainies, Dakar' }}
+                                                {{ $carnet->adherent->user->adresse ?? 'Parcelles Assainies, Dakar' }}
                                             </span>
                                         </div>
                                     </div>
@@ -1107,14 +1092,7 @@
                                 </table>
                             </div>
                             <div class="card-footer bg-light">
-                                <div class="row">
-                                    <div class="col-sm-6">
-                                        <strong>Total payé en 2024:</strong> <span class="text-success">75 000 FCFA</span>
-                                    </div>
-                                    <div class="col-sm-6 text-sm-end">
-                                        <strong>Solde en attente:</strong> <span class="text-danger">25 000 FCFA</span>
-                                    </div>
-                                </div>
+
                             </div>
                         </div>
                     </div>
@@ -1253,15 +1231,7 @@
                                 </table>
                             </div>
                             <div class="card-footer bg-light">
-                                <div class="row">
-                                    <div class="col-sm-6">
-                                        <strong>Total prestations 2024:</strong> <span class="text-primary">81 300
-                                            FCFA</span>
-                                    </div>
-                                    <div class="col-sm-6 text-sm-end">
-                                        <strong>Plafond restant:</strong> <span class="text-success">168 700 FCFA</span>
-                                    </div>
-                                </div>
+
                             </div>
                         </div>
                     </div>

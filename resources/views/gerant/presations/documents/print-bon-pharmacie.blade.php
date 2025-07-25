@@ -127,7 +127,7 @@
                             <div class="col-6 text-end">
                                 <p class="h3">{{ $document->user->nom_complet ?? 'N/A' }}</p>
                                 <p class="h3">{{ $document->code_beneficiaire ?? 'N/A' }}</p>
-                                <address>
+                                <address class="h3">
                                     {{ $document->structureSanitaire->typeStructure }}<br />
                                     {{ $document->structureSanitaire->nomStructure }}<br />
                                     {{ $document->structureSanitaire->adresse }}<br />
