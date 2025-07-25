@@ -18,6 +18,7 @@ import "./scroll-fix";
 import "./graphique/admin/evolutions-users";
 import "./graphique/gerant/evolution-cotisation";
 import "./map/maps";
+import "./graphique/rapport/graphe";
 
 // ================================
 // CONFIGURATION GLOBALE

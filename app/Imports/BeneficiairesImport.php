@@ -26,7 +26,7 @@ class BeneficiairesImport implements ToModel, WithHeadingRow, WithValidation, Wi
             'nom' => $row['nom'],
             'prenom' => $row['prenom'],
             'email' => $row['email'],
-            'profil' => Profil::BENEFICIAIRE,
+            'profil' => Profil::Default,
             'date_naissance' => $this->parseDate($row['date_naissance']),
             'adresse' => $row['adresse'] ?? '',
             'telephone' => $row['telephone'] ?? '',

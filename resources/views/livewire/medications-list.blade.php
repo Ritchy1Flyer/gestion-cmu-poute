@@ -6,7 +6,7 @@
                     <div class="page-pretitle">Administration</div>
                     <h2 class="page-title">Gestion des médicaments</h2>
                 </div>
-                @if (auth()->user()->profil_enum === \App\Enums\Profil::Admin)
+                @if (auth()->user()->profil === \App\Enums\Profil::Admin)
                     <div class="col-auto ms-auto d-print-none">
                         <div class="btn-list">
                             <a href="{{ route('admin.medications.import') }}" class="btn btn-outline-primary">

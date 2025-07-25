@@ -25,7 +25,7 @@ class AdherentsImport implements ToModel, WithHeadingRow, WithValidation, WithBa
             'nom' => $row['nom'],
             'prenom' => $row['prenom'],
             'email' => $row['email'],
-            'profil' => Profil::ADHERENT,
+            'profil' => Profil::Adherant,
             'date_naissance' => $this->parseDate($row['date_naissance']),
             'adresse' => $row['adresse'] ?? '',
             'telephone' => $row['telephone'] ?? '',

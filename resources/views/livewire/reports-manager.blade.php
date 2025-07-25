@@ -18,7 +18,7 @@
                 <div class="col-auto ms-auto d-print-none">
                     <div class="btn-list">
                         <!-- Bouton Import -->
-                        <div class="dropdown">
+                        {{-- <div class="dropdown">
                             <button class="btn btn-info dropdown-toggle" type="button" data-bs-toggle="dropdown">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
                                     viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
@@ -43,7 +43,7 @@
                                         wire:click="downloadTemplate('beneficiaires')">Télécharger template
                                         bénéficiaires</a></li>
                             </ul>
-                        </div>
+                        </div> --}}
 
                         <button wire:click="exportPDF" class="btn btn-primary">
                             <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24"
@@ -480,7 +480,7 @@
         </div>
     </div>
 
-    @push('scripts')
+    {{-- @push('scripts')
         <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
         <script>
             document.addEventListener('livewire:navigated', function() {
@@ -645,5 +645,12 @@
                 }
             }
         </script>
-    @endpush
+    @endpush --}}
+
+    <script>
+        window.evolutionAdherents = @json($evolutionAdherents);
+        window.evolutionBeneficiaires = @json($evolutionBeneficiaires);
+        window.prestationsParType = @json($prestationsParType);
+    </script>
+
 </div>
