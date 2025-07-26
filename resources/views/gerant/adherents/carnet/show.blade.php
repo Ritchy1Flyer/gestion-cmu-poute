@@ -1039,6 +1039,7 @@
                                             <th>Période</th>
                                             <th>Montant</th>
                                             <th>Date de paiement</th>
+                                            <th>Date de Expiration</th>
                                             <th>Mode de paiement</th>
                                             <th>Statut</th>
                                             <th>Actions</th>
@@ -1053,6 +1054,8 @@
                                                         FCFA</span></td>
                                                 <td class="fw-bold">
                                                     {{ $cotisation->date_paiement?->format('d/m/Y') ?? '-' }}</td>
+                                                <td class="fw-bold">
+                                                    {{ $cotisation->date_expiration?->format('d/m/Y') ?? '-' }}</td>
                                                 <td class="fw-bold">
                                                     @if ($cotisation->mode_paiement)
                                                         @php
