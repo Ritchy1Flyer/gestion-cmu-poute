@@ -1,4 +1,5 @@
 @extends('layouts.default-dasbord')
+
 @section('title', 'Détails de la Demande - ' . $pharmacyRequest->request_number)
 
 @section('contenu')
@@ -37,7 +38,8 @@
                             @endphp
 
                             @if ($hasPendingMedications)
-                                <button type="button" class="btn btn-success" id="approve-all-btn">
+                                <button type="button" class="btn btn-success" data-bs-toggle="modal"
+                                    data-bs-target="#approveAllModal">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="24" height="24"
                                         viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
                                         stroke-linecap="round" stroke-linejoin="round">
@@ -46,7 +48,8 @@
                                     </svg>
                                     Approuver tout
                                 </button>
-                                <button type="button" class="btn btn-danger" id="reject-all-btn">
+                                <button type="button" class="btn btn-danger" data-bs-toggle="modal"
+                                    data-bs-target="#rejectAllModal">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="24" height="24"
                                         viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
                                         stroke-linecap="round" stroke-linejoin="round">
@@ -251,8 +254,7 @@
                                                             class="badge bg-success">{{ $ligneDemande->quantite_approuvee ?? 0 }}</span>
                                                     </td>
                                                     <td>{{ number_format($ligneDemande->prix_unitaire_au_moment_demande, 0, ',', ' ') }}
-                                                        FCFA
-                                                    </td>
+                                                        FCFA</td>
                                                     <td>
                                                         <strong>{{ number_format($ligneDemande->prix_unitaire_au_moment_demande * ($ligneDemande->quantite_approuvee ?? $ligneDemande->quantite_demandee), 0, ',', ' ') }}
                                                             FCFA</strong>
@@ -383,46 +385,107 @@
         </div>
     </div>
 
+    <!-- Modal d'approbation globale -->
+    <div class="modal modal-blur fade" id="approveAllModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="modal-title">Approuver tous les médicaments</div>
+                    <div class="text-muted">Cette action approuvera automatiquement tous les médicaments en attente avec
+                        les quantités demandées.</div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-link link-secondary me-auto"
+                        data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-success" id="confirm-approve-all-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="24" height="24"
+                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M5 12l5 5l10 -10" />
+                        </svg>
+                        Approuver tout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de rejet global -->
+    <div class="modal modal-blur fade" id="rejectAllModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="modal-title">Rejeter tous les médicaments</div>
+                    <div class="text-muted">Cette action rejetera tous les médicaments en attente. Cette action est
+                        irréversible.</div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-link link-secondary me-auto"
+                        data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-danger" id="confirm-reject-all-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="24" height="24"
+                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M18 6l-12 12" />
+                            <path d="M6 6l12 12" />
+                        </svg>
+                        Rejeter tout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             let currentMedicationId = null;
             const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
-            // Gestion des boutons d'approbation
+            // Gestion des boutons d'approbation individuelle
             document.querySelectorAll('.approve-btn').forEach(button => {
                 button.addEventListener('click', function() {
                     const medicationId = this.getAttribute('data-medication-id');
                     const requestedQuantity = this.getAttribute('data-requested-quantity');
                     const stockQuantity = this.getAttribute('data-stock-quantity');
+
                     approveMedication(medicationId, requestedQuantity, stockQuantity);
                 });
             });
 
-            // Gestion des boutons de rejet
+            // Gestion des boutons de rejet individuel
             document.querySelectorAll('.reject-btn').forEach(button => {
                 button.addEventListener('click', function() {
                     const medicationId = this.getAttribute('data-medication-id');
+
                     rejectMedication(medicationId);
                 });
             });
 
-            // Bouton approuver tout
-            const approveAllBtn = document.getElementById('approve-all-btn');
-            if (approveAllBtn) {
-                approveAllBtn.addEventListener('click', function() {
-                    if (confirm('Êtes-vous sûr de vouloir approuver tous les médicaments en attente ?')) {
-                        approveAll();
-                    }
+            // Bouton confirmer approbation globale
+            const confirmApproveAllBtn = document.getElementById('confirm-approve-all-btn');
+            if (confirmApproveAllBtn) {
+                confirmApproveAllBtn.addEventListener('click', function() {
+                    // Ajouter un indicateur de chargement
+                    this.innerHTML =
+                        '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Approbation...';
+                    this.disabled = true;
+
+                    approveAll();
                 });
             }
 
-            // Bouton rejeter tout
-            const rejectAllBtn = document.getElementById('reject-all-btn');
-            if (rejectAllBtn) {
-                rejectAllBtn.addEventListener('click', function() {
-                    if (confirm('Êtes-vous sûr de vouloir rejeter tous les médicaments en attente ?')) {
-                        rejectAll();
-                    }
+            // Bouton confirmer rejet global
+            const confirmRejectAllBtn = document.getElementById('confirm-reject-all-btn');
+            if (confirmRejectAllBtn) {
+                confirmRejectAllBtn.addEventListener('click', function() {
+                    // Ajouter un indicateur de chargement
+                    this.innerHTML =
+                        '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Rejet...';
+                    this.disabled = true;
+
+                    rejectAll();
                 });
             }
 
@@ -454,14 +517,25 @@
                     .then(response => response.json())
                     .then(data => {
                         if (data.success) {
-                            location.reload();
+                            // Fermer la modal
+                            bootstrap.Modal.getInstance(document.getElementById('approveAllModal')).hide();
+
+                            // Afficher un message de succès
+                            showSuccessMessage('Tous les médicaments ont été approuvés avec succès !');
+
+                            // Recharger la page après un court délai
+                            setTimeout(() => {
+                                location.reload();
+                            }, 1500);
                         } else {
-                            alert('Erreur: ' + data.message);
+                            showErrorMessage('Erreur: ' + data.message);
+                            resetApproveAllButton();
                         }
                     })
                     .catch(error => {
                         console.error('Error:', error);
-                        alert('Une erreur est survenue');
+                        showErrorMessage('Une erreur est survenue lors de l\'approbation');
+                        resetApproveAllButton();
                     });
             }
 
@@ -478,23 +552,93 @@
                     .then(response => response.json())
                     .then(data => {
                         if (data.success) {
-                            location.reload();
+                            // Fermer la modal
+                            bootstrap.Modal.getInstance(document.getElementById('rejectAllModal')).hide();
+
+                            // Afficher un message de succès
+                            showSuccessMessage('Tous les médicaments ont été rejetés');
+
+                            // Recharger la page après un court délai
+                            setTimeout(() => {
+                                location.reload();
+                            }, 1500);
                         } else {
-                            alert('Erreur: ' + data.message);
+                            showErrorMessage('Erreur: ' + data.message);
+                            resetRejectAllButton();
                         }
                     })
                     .catch(error => {
                         console.error('Error:', error);
-                        alert('Une erreur est survenue');
+                        showErrorMessage('Une erreur est survenue lors du rejet');
+                        resetRejectAllButton();
                     });
             }
 
-            // Gestion du formulaire d'approbation
+            function resetApproveAllButton() {
+                const btn = document.getElementById('confirm-approve-all-btn');
+                btn.innerHTML =
+                    '<svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 12l5 5l10 -10" /></svg>Approuver tout';
+                btn.disabled = false;
+            }
+
+            function resetRejectAllButton() {
+                const btn = document.getElementById('confirm-reject-all-btn');
+                btn.innerHTML =
+                    '<svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg>Rejeter tout';
+                btn.disabled = false;
+            }
+
+            function showSuccessMessage(message) {
+                // Créer une alerte de succès temporaire
+                const alertHtml = `
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <div class="d-flex">
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M5 12l5 5l10 -10" />
+                        </svg>
+                    </div>
+                    <div>${message}</div>
+                </div>
+            </div>
+        `;
+
+                // Insérer l'alerte au début du container
+                const container = document.querySelector('.container-xl');
+                container.insertAdjacentHTML('afterbegin', alertHtml);
+            }
+
+            function showErrorMessage(message) {
+                // Créer une alerte d'erreur temporaire
+                const alertHtml = `
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <div class="d-flex">
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <path d="M12 9v4" />
+                            <path d="M12 17h.01" />
+                        </svg>
+                    </div>
+                    <div>${message}</div>
+                </div>
+                <a class="btn-close" data-bs-dismiss="alert" aria-label="close"></a>
+            </div>
+        `;
+
+                // Insérer l'alerte au début du container
+                const container = document.querySelector('.container-xl');
+                container.insertAdjacentHTML('afterbegin', alertHtml);
+            }
+
+            // Gestion du formulaire d'approbation individuelle
             document.getElementById('approve-form').addEventListener('submit', function(e) {
                 e.preventDefault();
+
                 const quantity = document.getElementById('approve-quantity').value;
                 const notes = document.getElementById('approve-notes').value;
-
                 const url =
                     `{{ route('gerant.pharmacy-requests.update-medication-status', [$pharmacyRequest->id, ':medicationId']) }}`
                     .replace(':medicationId', currentMedicationId);
@@ -514,24 +658,27 @@
                     .then(response => response.json())
                     .then(data => {
                         if (data.success) {
-                            location.reload();
+                            bootstrap.Modal.getInstance(document.getElementById('approve-modal'))
+                        .hide();
+                            showSuccessMessage('Médicament approuvé avec succès !');
+                            setTimeout(() => {
+                                location.reload();
+                            }, 1000);
                         } else {
-                            alert('Erreur: ' + data.message);
+                            showErrorMessage('Erreur: ' + data.message);
                         }
                     })
                     .catch(error => {
                         console.error('Error:', error);
-                        alert('Une erreur est survenue');
+                        showErrorMessage('Une erreur est survenue');
                     });
-
-                bootstrap.Modal.getInstance(document.getElementById('approve-modal')).hide();
             });
 
-            // Gestion du formulaire de rejet
+            // Gestion du formulaire de rejet individuel
             document.getElementById('reject-form').addEventListener('submit', function(e) {
                 e.preventDefault();
-                const notes = document.getElementById('reject-notes').value;
 
+                const notes = document.getElementById('reject-notes').value;
                 const url =
                     `{{ route('gerant.pharmacy-requests.update-medication-status', [$pharmacyRequest->id, ':medicationId']) }}`
                     .replace(':medicationId', currentMedicationId);
@@ -550,18 +697,21 @@
                     .then(response => response.json())
                     .then(data => {
                         if (data.success) {
-                            location.reload();
+                            bootstrap.Modal.getInstance(document.getElementById('reject-modal')).hide();
+                            showSuccessMessage('Médicament rejeté');
+                            setTimeout(() => {
+                                location.reload();
+                            }, 1000);
                         } else {
-                            alert('Erreur: ' + data.message);
+                            showErrorMessage('Erreur: ' + data.message);
                         }
                     })
                     .catch(error => {
                         console.error('Error:', error);
-                        alert('Une erreur est survenue');
+                        showErrorMessage('Une erreur est survenue');
                     });
-
-                bootstrap.Modal.getInstance(document.getElementById('reject-modal')).hide();
             });
         });
     </script>
+
 @endsection

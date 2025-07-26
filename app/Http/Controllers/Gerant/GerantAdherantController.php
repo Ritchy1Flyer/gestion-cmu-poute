@@ -92,7 +92,7 @@ class GerantAdherantController extends Controller
             ]);
 
             // Génération du numéro de carnet
-            $prefixe = '#POUT-';
+            $prefixe = '#CMU-';
             $annee = Carbon::now()->year;
             $nbCarnets = Carnet::whereYear('created_at', $annee)->count() + 1;
             $numero = str_pad($nbCarnets, 3, '0', STR_PAD_LEFT);

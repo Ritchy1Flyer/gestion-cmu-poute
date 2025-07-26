@@ -240,7 +240,8 @@
                                     <tr>
                                         <th>Médicament</th>
                                         <th>Classe thérapeutique</th>
-                                        <th>Prix</th>
+                                        <th>Prix CMU</th>
+                                        <th>Prix Pharmacie</th>
                                         <th>Statut</th>
                                         <th>Prescription</th>
                                         <th class="w-1"></th>
@@ -273,6 +274,8 @@
                                             </td>
                                             <td>{{ number_format($medication->tarif_ref_sen_csu, 0, ',', ' ') }} FCFA
                                             </td>
+                                            <td>{{ number_format($medication->prix_maj, 0, ',', ' ') }} FCFA</td>
+
                                             <td>
                                                 @if ($medication->is_available)
                                                     <span class="badge bg-success">Disponible</span>
@@ -289,10 +292,10 @@
                                             </td>
                                             <td>
                                                 <div class="btn-list flex-nowrap">
-                                                    <a href="{{ route('admin.medications.show', $medication) }}"
+                                                    {{-- <a href="{{ route('admin.medications.show', $medication) }}"
                                                         class="btn btn-sm btn-outline-primary">
                                                         Voir
-                                                    </a>
+                                                    </a> --}}
                                                     @if (auth()->user()->profil_enum === \App\Enums\Profil::Admin)
                                                         <div class="dropdown">
                                                             <button class="btn btn-sm dropdown-toggle align-text-top"

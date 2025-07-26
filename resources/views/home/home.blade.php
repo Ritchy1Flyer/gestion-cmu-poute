@@ -26,8 +26,8 @@
         }
 
         .hero-section {
-            background: linear-gradient(135deg, rgba(47, 179, 68, 0.7) 0%, rgba(30, 126, 52, 0.7) 100%),
-                url({{ asset('images/home/levieux.jpg') }}) center/cover;
+            background: linear-gradient(135deg, rgba(47, 179, 68, 0.4) 0%, rgba(30, 126, 52, 0.4) 100%),
+                url({{ asset('images/home/womwn.jpg') }}) center/cover;
             min-height: 100vh;
             position: relative;
         }
@@ -159,13 +159,15 @@
                             <div class="row mb-4">
                                 <div class="col-12 d-flex justify-content-center">
                                     <a href="{{ route('login') }}" class="btn btn-primary btn-lg">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="icon me-2" width="24"
-                                            height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
-                                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="icon icon-tabler icons-tabler-outline icon-tabler-login-2">
                                             <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                                             <path
-                                                d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" />
-                                            <path d="M20 12h-13l3 -3m0 6l-3 -3" />
+                                                d="M9 8v-2a2 2 0 0 1 2 -2h7a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-2" />
+                                            <path d="M3 12h13l-3 -3" />
+                                            <path d="M13 15l3 -3" />
                                         </svg>
                                         Se connecter
                                     </a>

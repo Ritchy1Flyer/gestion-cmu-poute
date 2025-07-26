@@ -1,5 +1,5 @@
 @php
-    $isPharmacyActive = request()->routeIs('pharmacy-requests-users.index', 'pharmacy-requests-users.create');
+    $isPharmacyActive = request()->routeIs('pharmacy-requests-users.*', 'pharmacy-requests-users.create');
 @endphp
 <div class="sticky-top">
     <header class="navbar navbar-expand-md sticky-top d-print-none">
