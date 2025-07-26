@@ -48,8 +48,8 @@ class GerantAdherantController extends Controller
         $validated = $request->validate([
             'nom' => 'required|string|max:255',
             'prenom' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'date_naissance' => 'required|date|before:-21 years', // Correction: 21 ans
+            'email' => 'nullable|email|unique:users,email',
+            'date_naissance' => 'required|date|before:-21 years',
             'lieu_naissance' => 'required|string|max:30',
             'adresse' => 'required|string|max:100',
             'telephone' => 'required|string|max:20|unique:users,telephone',
@@ -57,6 +57,7 @@ class GerantAdherantController extends Controller
             'photoProfil' => 'nullable|image|mimes:jpeg,png,jpg|max:4048',
             'type_carnet' => 'required|in:' . implode(',', array_column(CarnetType::cases(), 'value')),
         ]);
+
 
         try {
             // Gestion de la photo
@@ -72,14 +73,15 @@ class GerantAdherantController extends Controller
             $user = User::create([
                 'nom' => $validated['nom'],
                 'prenom' => $validated['prenom'],
-                'email' => $validated['email'],
+                'email' => $validated['email'] ?? null,
                 'profil' => Profil::Adherant,
                 'telephone' => $validated['telephone'],
                 'adresse' => $validated['adresse'],
-                'date_naissance' => $validated['date_naissance'], // Correction: était $validated['adresse']
+                'date_naissance' => $validated['date_naissance'],
                 'password' => Hash::make($password),
                 'email_verified_at' => now(),
             ]);
+
 
             // Création de l'adhérent principal
             $adherent = Adherent::create([
@@ -132,7 +134,9 @@ class GerantAdherantController extends Controller
             ]);
 
             // Envoi de la notification
-            $user->notify(new UserRegistered($user, $password));
+            if (!empty($user->email)) {
+                $user->notify(new UserRegistered($user, $password));
+            }
 
             return redirect()->back()->with('success', 'Compte Adhérent Principal créé avec succès!');
         } catch (\Exception $e) {

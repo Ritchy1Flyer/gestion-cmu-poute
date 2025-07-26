@@ -112,7 +112,8 @@
                                                 <ul class="mb-0">
                                                     <li>Un numéro de carnet sera automatiquement généré</li>
                                                     <li>Un code bénéficiaire unique sera attribué</li>
-                                                    <li>L'adhérent recevra ses identifiants par email</li>
+                                                    <li>L'adhérent recevra ses identifiants par email s'il en dispose une
+                                                    </li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -182,7 +183,7 @@
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="mb-3">
-                                                <label class="form-label required">
+                                                <label class="form-label">
                                                     <span class="text-danger">*</span> Email
                                                 </label>
                                                 <div class="input-group">
@@ -200,7 +201,7 @@
                                                     <input type="email"
                                                         class="form-control @error('email') is-invalid @enderror"
                                                         name="email" value="{{ old('email') }}"
-                                                        placeholder="exemple@email.com" required>
+                                                        placeholder="exemple@email.com">
                                                 </div>
                                                 @error('email')
                                                     <div class="invalid-feedback">{{ $message }}</div>

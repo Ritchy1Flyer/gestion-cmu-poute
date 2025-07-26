@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('prenom');
             $profil = array_column(Profil::cases(), 'value');
             $table->enum('profil', $profil);
-            $table->string('email')->unique();
+            $table->string('email')->unique()->nullable();
             $table->string('adresse')->nullable();
             $table->date('date_naissance')->nullable();
             $table->string('telephone', 20)->nullable();
