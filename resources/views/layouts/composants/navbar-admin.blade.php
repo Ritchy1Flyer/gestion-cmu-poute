@@ -7,7 +7,7 @@
         </button>
         <!-- END NAVBAR TOGGLER -->
         <div class="navbar-nav flex-row order-md-last">
-            <div class="d-none d-md-flex">
+            {{-- <div class="d-none d-md-flex">
                 <div class="nav-item">
                     <a href="?theme=dark" class="nav-link px-0 hide-theme-dark" title="Enable dark mode"
                         data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -178,7 +178,7 @@
 
                     </div>
                 </div>
-            </div>
+            </div> --}}
             <div class="nav-item dropdown">
                 <a href="#" class="nav-link d-flex lh-1 p-0 px-2" data-bs-toggle="dropdown"
                     aria-label="Open user menu">

@@ -18,9 +18,9 @@
                     </div>
                     <div class="col-auto ms-auto d-print-none">
                         <div class="btn-list">
-                            <a href="{{ route('admin.medications.show', $medication) }}" class="btn">
+                            {{-- <a href="{{ route('admin.medications.show', $medication) }}" class="btn">
                                 Voir le médicament
-                            </a>
+                            </a> --}}
                             <a href="{{ route('admin.medications.index') }}" class="btn">
                                 Retour à la liste
                             </a>

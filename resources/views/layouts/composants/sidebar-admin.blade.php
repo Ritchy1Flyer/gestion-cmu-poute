@@ -98,7 +98,7 @@
                 </li>
 
 
-                <li class="nav-item dropdown">
+                {{-- <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#navbar-help" data-bs-toggle="dropdown"
                         data-bs-auto-close="false" role="button" aria-expanded="false">
 
@@ -138,7 +138,7 @@
                         </a>
                     </div>
 
-                </li>
+                </li> --}}
             </ul>
             <!-- END NAVBAR MENU -->
         </div>
